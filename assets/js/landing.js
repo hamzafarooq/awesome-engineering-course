@@ -1,0 +1,212 @@
+/* Home page widgets: "watch the agent grow", count-up stats, the terminal. Only acts if the elements exist. */
+(function () {
+  "use strict";
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const timers = new Set();
+  const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; };
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const onceVisible = (node, fn) => {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); fn(); } }, { threshold: 0.35 });
+    io.observe(node);
+  };
+
+  /* ------------------------------------------------------- watch the agent grow */
+
+  const CHAPTERS = [
+    { n: 0, t: "Foundations", add: "A model and one tool: it can tell the time.", br: "A model alone can't look anything up.", href: "chapters/00-foundations/index.html" },
+    { n: 1, t: "Harness Engineering", add: "Context, tools and a loop, with a trace of every step.", br: "It guessed a delivery date.", href: "chapters/01-harness-engineering/index.html" },
+    { n: 2, t: "Loop Engineering", add: "Receipts, budgets, an evidence check and safe retries.", br: "It said the refund failed. $89 went out.", href: "chapters/02-loop-engineering/index.html" },
+    { n: 3, t: "Context Engineering", add: "Search that finds the current page, and only what's needed.", br: "It quoted last year's 60-day policy.", href: "chapters/03-context-engineering.html" },
+    { n: 4, t: "Tool Design", add: "Tools the model can't misuse, served over MCP.", br: "It picked the wrong tool for the job.", href: "chapters/04-tool-design.html" },
+    { n: 5, t: "Memory Architecture", add: "Memory that expires on time and forgets on request.", br: "It forgot the customer between messages.", href: "chapters/05-memory-architecture.html" },
+    { n: 6, t: "Orchestration Patterns", add: "A front desk, three specialists and a reviewer.", br: "One agent, far too many rules.", href: "chapters/06-orchestration-patterns.html" },
+    { n: 7, t: "Guardrails & Permissions", add: "Injection defences, with the important rules in code.", br: "A ticket told it to refund everything.", href: "chapters/07-guardrails-and-permissions.html" },
+    { n: 8, t: "Evals for Agents", add: "A golden dataset and a judge you can trust, in CI.", br: "A prompt tweak quietly broke three tickets.", href: "chapters/08-evals-for-agents.html" },
+    { n: 9, t: "Human-in-the-Loop", add: "Approval gates, hand-offs and a review queue.", br: "$438 needs a person, not a guess.", href: "chapters/09-human-in-the-loop-design.html" },
+    { n: 10, t: "Observability & Tracing", add: "Traces for the whole team, dashboards and alerts.", br: "Why did the bill double?", href: "chapters/10-observability-and-tracing.html" },
+  ];
+
+  // The diagram. Every group carries data-ch: it appears when that chapter is reached.
+  const GROW_SVG = `
+<svg viewBox="0 0 600 410" xmlns="http://www.w3.org/2000/svg">
+  <g data-ch="8"><rect x="372" y="6" width="150" height="26" rx="13" fill="#FFF1EC"/><text x="447" y="23" class="lbl" text-anchor="middle">evals · pass^3 ▮▮▮</text></g>
+
+  <g data-ch="1">
+    <rect x="118" y="44" width="364" height="306" rx="16" fill="none" stroke="#1D7581" stroke-width="1.3" stroke-dasharray="6 6"/>
+    <text x="134" y="64" class="mono" style="fill:#1D7581">harness</text>
+  </g>
+
+  <g data-ch="0"><rect x="8" y="176" width="86" height="40" rx="12" fill="#EEF4F3"/><text x="51" y="200" class="lbl" text-anchor="middle">customer</text></g>
+  <g data-ch="0"><path d="M94 196 L240 196" stroke="#111414" stroke-width="1.2"/></g>
+  <g data-ch="7"><path d="M104 182 l12 -5 l12 5 v10 c0 8 -6 13 -12 16 c-6 -3 -12 -8 -12 -16 z" fill="#111414"/><text x="116" y="230" class="mono" text-anchor="middle" style="fill:#111414">guard</text></g>
+
+  <g data-ch="0">
+    <rect x="240" y="150" width="96" height="96" rx="14" fill="#FF6A4D"/>
+    <text x="288" y="203" class="lbl" text-anchor="middle" style="fill:#fff">MODEL</text>
+  </g>
+  <g data-ch="6"><text x="288" y="220" class="mono" text-anchor="middle" style="fill:#fff">front desk</text></g>
+
+  <g data-ch="0"><rect x="150" y="300" width="118" height="26" rx="8" class="box"/><text x="209" y="317" class="lbl" text-anchor="middle">get_current_time</text><path d="M244 240 L222 300" stroke="#111414" stroke-width="1.1"/></g>
+
+  <g data-ch="1">
+    <path d="M336 175 L380 108" stroke="#111414" stroke-width="1.1"/><path d="M336 190 L380 143" stroke="#111414" stroke-width="1.1"/><path d="M336 205 L380 178" stroke="#111414" stroke-width="1.1"/>
+    <rect x="380" y="95" width="90" height="26" rx="8" class="box"/><text x="425" y="112" class="lbl" text-anchor="middle">lookup_order</text>
+    <rect x="380" y="130" width="90" height="26" rx="8" class="box"/><text x="425" y="147" class="lbl" text-anchor="middle">check_stock</text>
+    <rect x="380" y="165" width="90" height="26" rx="8" class="box"/><text x="425" y="182" class="lbl" text-anchor="middle">search_help</text>
+    <path d="M262 246 C 262 282, 314 282, 314 246" fill="none" stroke="#FF6A4D" stroke-width="1.4"/>
+    <text x="134" y="340" class="mono">traces/*.jsonl</text>
+  </g>
+  <g data-ch="4"><rect x="372" y="86" width="106" height="160" rx="10" fill="none" stroke="#111414" stroke-dasharray="3 4"/><text x="425" y="240" class="mono" text-anchor="middle">mcp server</text></g>
+
+  <g data-ch="2">
+    <rect x="380" y="200" width="90" height="22" rx="6" fill="#E4F1EF"/><text x="425" y="215" class="lbl" text-anchor="middle" style="fill:#165E68">issue_refund ✓</text>
+    <rect x="134" y="76" width="96" height="24" rx="12" fill="#F6F5F1" stroke="#CDD1CE"/><text x="182" y="92" class="lbl" text-anchor="middle">budget $0.50</text>
+    <circle cx="494" cy="196" r="11" fill="#EFEAF8" stroke="#8A6BC1"/><text x="494" y="200" class="lbl" text-anchor="middle" style="fill:#5B3F92">✓</text>
+  </g>
+
+  <g data-ch="3">
+    <rect x="140" y="118" width="64" height="44" rx="6" fill="#fff" stroke="#CDD1CE"/><rect x="134" y="112" width="64" height="44" rx="6" fill="#fff" stroke="#111414"/>
+    <text x="166" y="138" class="lbl" text-anchor="middle">help ✓</text><text x="166" y="176" class="mono" text-anchor="middle">current only</text>
+  </g>
+
+  <g data-ch="5">
+    <ellipse cx="186" cy="226" rx="24" ry="6" fill="#fff" stroke="#111414"/><path d="M162 226 v24 a24 6 0 0 0 48 0 v-24" fill="#fff" stroke="#111414"/>
+    <text x="186" y="274" class="mono" text-anchor="middle">memory</text>
+  </g>
+
+  <g data-ch="6">
+    <rect x="240" y="104" width="96" height="26" rx="8" fill="#FFF1EC" stroke="#FF6A4D"/><text x="288" y="121" class="lbl" text-anchor="middle">reviewer</text>
+    <rect x="300" y="290" width="54" height="22" rx="6" fill="#FFF1EC" stroke="#FF6A4D"/><text x="327" y="305" class="lbl" text-anchor="middle">orders</text>
+    <rect x="360" y="290" width="54" height="22" rx="6" fill="#FFF1EC" stroke="#FF6A4D"/><text x="387" y="305" class="lbl" text-anchor="middle">billing</text>
+    <rect x="420" y="290" width="54" height="22" rx="6" fill="#FFF1EC" stroke="#FF6A4D"/><text x="447" y="305" class="lbl" text-anchor="middle">product</text>
+    <path d="M320 246 L327 290 M330 240 L387 290 M336 232 L447 290" stroke="#FF6A4D" stroke-width="1"/>
+  </g>
+
+  <g data-ch="0"><path d="M336 196 L512 196" stroke="#111414" stroke-width="1.2"/><rect x="512" y="176" width="82" height="40" rx="12" fill="#1D7581"/><text x="553" y="200" class="lbl" text-anchor="middle" style="fill:#fff">reply</text></g>
+
+  <g data-ch="9">
+    <circle cx="549" cy="262" r="10" fill="#111414"/><path d="M531 296 c0 -14 8 -22 18 -22 s18 8 18 22 z" fill="#111414"/>
+    <text x="549" y="314" class="mono" text-anchor="middle">approves</text><text x="549" y="328" class="mono" text-anchor="middle">&gt; $100</text>
+  </g>
+
+  <g data-ch="10">
+    <rect x="118" y="362" width="364" height="40" rx="10" fill="#111414"/>
+    <path d="M134 390 L160 384 L186 388 L212 372 L238 380 L264 376 L290 386 L316 368" fill="none" stroke="#6FD3C3" stroke-width="1.6"/>
+    <text x="466" y="387" class="mono" text-anchor="end" style="fill:#E8ECEA">traces · cost · alerts</text>
+  </g>
+</svg>`;
+
+  function mountGrow(root) {
+    root.innerHTML = "";
+    const chips = el("div", "grow-chips");
+    const body = el("div", "grow-body");
+    const stage = el("div", "grow-stage");
+    stage.innerHTML = GROW_SVG;
+    const info = el("div", "grow-info");
+    body.append(stage, info);
+    root.append(chips, body);
+
+    const groups = [...stage.querySelectorAll("[data-ch]")];
+    const buttons = CHAPTERS.map(c => {
+      const b = el("button", "grow-chip");
+      b.type = "button";
+      b.append(el("b", null, String(c.n)), document.createTextNode(c.t.split(" ")[0].replace("&", "")));
+      b.addEventListener("click", () => { stop(); show(c.n); });
+      chips.append(b);
+      return b;
+    });
+    const play = el("button", "grow-play", "▶ Play all");
+    play.type = "button";
+    play.addEventListener("click", () => { stop(); autoplay(0); });
+    chips.append(play);
+
+    let current = -1, auto = null;
+    function show(n) {
+      groups.forEach(g => {
+        const ch = +g.dataset.ch;
+        g.classList.toggle("in", ch <= n);
+        g.classList.toggle("new", ch === n && n !== current);
+      });
+      buttons.forEach((b, i) => { b.setAttribute("aria-pressed", String(i === n)); b.classList.toggle("done", i < n); });
+      const c = CHAPTERS[n];
+      info.innerHTML = "";
+      const progress = el("div", "gi-progress"); const bar = el("i"); bar.style.width = `${((n + 1) / CHAPTERS.length) * 100}%`; progress.append(bar);
+      const go = el("a", "gi-go", n <= 2 ? `Open Chapter ${n} →` : `See the outline →`); go.href = c.href;
+      info.append(el("span", "gi-n", `Chapter ${n}`), el("span", "gi-t", c.t), el("span", "gi-break", `It breaks: ${c.br}`),
+                  el("span", "gi-add", `You add: ${c.add}`), progress, go);
+      current = n;
+    }
+    function stop() { if (auto) { clearTimeout(auto); timers.delete(auto); auto = null; } }
+    function autoplay(from) {
+      show(from);
+      if (from < CHAPTERS.length - 1) auto = later(() => autoplay(from + 1), reduce ? 0 : 2300);
+    }
+    show(0);
+    if (!reduce) onceVisible(root, () => { if (current === 0) autoplay(0); });
+    else show(CHAPTERS.length - 1);
+  }
+
+  /* --------------------------------------------------------------- count up */
+
+  function mountCount(node) {
+    const target = +node.dataset.count;
+    if (reduce) return;
+    node.textContent = "0";
+    onceVisible(node, () => {
+      const start = performance.now(), dur = 900;
+      const tick = now => {
+        const p = Math.min(1, (now - start) / dur);
+        node.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1 && document.body.contains(node)) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* --------------------------------------------------------------- terminal */
+
+  const TERM = [
+    ["cmd", "$ pytest -k step3"], ["dim", "collected 18 items / 12 deselected / 6 selected"],
+    ["bad", "FAILED test_step3_refund_claim_needs_a_refund_receipt"],
+    ["bad", "FAILED test_step3_follow_up_promise_needs_a_handoff"],
+    ["bad", "FAILED test_step3_bad_reply_goes_back_for_one_rewrite"],
+    ["bad", "6 failed"], ["dim", ""], ["dim", "# write unbacked_claims() in starter/agent.py ..."], ["dim", ""],
+    ["cmd", "$ pytest -k step3"], ["good", "......   6 passed"], ["dim", ""],
+    ["cmd", "$ python starter/agent.py --ticket T-02 --fault timeout_after_commit"],
+    ["", "I've refunded $89.00 to your card (RF-20001)."],
+    ["good", "store: 1 refund, $89.00. Paid once."],
+  ];
+
+  function mountTerm(root) {
+    const pre = root.querySelector(".term-body");
+    if (reduce) { pre.innerHTML = TERM.map(([k, t]) => `<span class="t-${k}">${t}</span>`).join("\n"); return; }
+    let started = false;
+    const run = () => {
+      if (!document.body.contains(root)) return;
+      pre.innerHTML = "";
+      let t = 0;
+      TERM.forEach(([kind, text]) => {
+        later(() => {
+          const line = el("span", kind ? `t-${kind}` : "");
+          pre.append(line, "\n");
+          if (kind === "cmd") { [...text].forEach((ch, i) => later(() => { line.textContent += ch; }, i * 28)); }
+          else line.textContent = text;
+        }, t);
+        t += kind === "cmd" ? text.length * 28 + 450 : (kind === "bad" || kind === "good" ? 260 : 380);
+      });
+      later(() => { const c = el("span", "t-caret", " "); pre.append(c); }, t);
+      later(run, t + 4200);
+    };
+    onceVisible(root, () => { if (!started) { started = true; run(); } });
+  }
+
+  function mountAll() {
+    timers.forEach(clearTimeout); timers.clear();
+    document.querySelectorAll("[data-grow]").forEach(mountGrow);
+    document.querySelectorAll("[data-count]").forEach(mountCount);
+    document.querySelectorAll("[data-term]").forEach(mountTerm);
+  }
+  if (window.document$ && typeof window.document$.subscribe === "function") window.document$.subscribe(mountAll);
+  else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAll);
+  else mountAll();
+})();
