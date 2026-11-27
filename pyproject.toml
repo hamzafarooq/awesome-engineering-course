@@ -1,7 +1,8 @@
 [project]
 name = "awesome-engineering-course"
 version = "0.1.0"
-description = "Agent Engineering: Ten Concepts, From One Agent to Multi-Agent Systems"
+description = "Awesome Agent Engineering Course: ten concepts, from one agent to multi-agent systems"
+license = { text = "Apache-2.0 (code); lessons under CC BY-NC 4.0, see LICENSE-CONTENT" }
 requires-python = ">=3.10"
 dependencies = [
     "anthropic>=2.6",

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap");
 /* Home page (docs/index.md). Everything is scoped to .lp-* / .grow / .term so chapter pages are untouched. */
 
 .md-typeset .lp-hero {
@@ -233,3 +233,82 @@
 .lp-cta { background: #111414; }
 .lp-cta .lp-btn--primary { background: #fff; border-color: #fff; color: var(--ink); }
 .lp-cta .lp-btn--primary:hover { color: var(--ink); }
+
+/* ---------------------------------------------------------- logos, proof, student voices */
+.md-typeset .lp-logos { list-style: none; margin: .4rem 0 0 !important; padding: 0; flex-basis: 100%;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.4rem 3.2rem; }
+.md-typeset .lp-logos li { margin: 0 !important; display: flex; align-items: center; gap: .45rem; }
+.md-typeset .lp-logos li::before { content: none; }
+.md-typeset .lp-logos img { height: 26px; width: auto; filter: grayscale(1); opacity: .62; transition: opacity .2s, filter .2s; }
+.md-typeset .lp-logos li:hover img { filter: none; opacity: 1; }
+.md-typeset .lp-logos .l-walmart img, .md-typeset .lp-logos .l-manning img { height: 22px; }
+.md-typeset .lp-logos .l-umn img { height: 36px; }
+.md-typeset .lp-logos .l-manning span { font-size: .95rem; font-weight: 600; letter-spacing: .14em; color: #8A9090; }
+.md-typeset .lp-proof { flex-basis: 100%; text-align: center; margin: 1rem 0 0; font-size: .82rem; color: var(--ink-2); }
+.md-typeset .lp-proof b { color: var(--ink); }
+
+.md-typeset .lp-voice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.md-typeset .lp-voice { margin: 0; padding: 1.2rem 1.3rem 1.1rem; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+.md-typeset .lp-voice blockquote { margin: 0; padding: 0; border: 0; color: var(--ink); }
+.md-typeset .lp-voice blockquote p { margin: 0; font-family: "Source Serif 4", Georgia, serif; font-size: 1rem; line-height: 1.5; }
+.md-typeset .lp-voice blockquote p::before { content: "“"; } .md-typeset .lp-voice blockquote p::after { content: "”"; }
+.md-typeset .lp-voice figcaption { display: flex; gap: .5rem; align-items: baseline; font-size: .74rem; color: var(--ink-3); font-style: normal; }
+.md-typeset .lp-voice figcaption b { color: var(--ink); }
+@media screen and (max-width: 76.1875em) { .md-typeset .lp-voice-grid { grid-template-columns: 1fr; } }
+@media screen and (max-width: 44.9375em) { .md-typeset .lp-logos { gap: 1rem 1.8rem; } .md-typeset .lp-logos img { height: 20px; } }
+
+/* hero card as a tiny agent run; team photo round (2026-11-27) */
+.md-typeset .lp-run { gap: .3rem; font-family: var(--mono); }
+.md-typeset .lp-run span { font-family: var(--mono); }
+.md-typeset .lp-run-head { font-size: .7rem !important; color: var(--ink) !important; font-weight: 700; margin-bottom: .15rem; }
+.md-typeset .lp-run-line { display: flex; align-items: center; gap: .5rem; font-size: .66rem !important; color: var(--ink-2) !important; }
+.md-typeset .lp-run-line i { width: .55rem; height: .55rem; border-radius: 50%; flex: none; }
+.md-typeset .lp-run-line i.ok { background: var(--teal); }
+.md-typeset .lp-run-line i.chk { background: #8A6BC1; }
+.md-typeset .lp-team-photo img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; max-width: 340px; margin: 0 auto; display: block; }
+.md-typeset ul.lp-logos { display: flex !important; }
+.md-typeset .lp-voice, .md-typeset .lp-voice blockquote p { text-align: left; }
+.md-typeset .lp-voice figcaption { justify-content: flex-start; }
+.md-typeset .lp-team-photo img { box-shadow: none; border: 6px solid #fff; outline: 1px solid var(--line); }
+
+/* ---------------------------------------------------------- 2026 type: Instrument Serif + Geist + Geist Mono */
+:root { --sans: "Geist", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; --serif: "Instrument Serif", Georgia, serif; }
+body, input, .md-typeset { font-family: var(--sans); }
+.md-typeset .lp-title2, .md-typeset .lp-h2, .lp-cta h2, .md-typeset .lp-card2 b, .md-typeset .lp-voice blockquote p, .md-typeset .lp-strip-name {
+  font-family: var(--serif) !important; font-weight: 400 !important; letter-spacing: -0.01em !important; }
+.md-typeset .lp-title2 { font-size: clamp(2.9rem, 5.6vw, 4.6rem); line-height: 1; }
+.md-typeset .lp-h2, .lp-cta h2 { font-size: clamp(2.1rem, 3.8vw, 3.1rem) !important; line-height: 1.04 !important; }
+.md-typeset .lp-voice blockquote p { font-size: 1.15rem; line-height: 1.4; }
+
+/* ---------------------------------------------------------- hero art: pops and turns to colour on hover */
+.md-typeset .lp-art-stack { position: relative; border-radius: 20px; overflow: hidden;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.md-typeset .lp-art-stack img { display: block; width: 100%; height: auto; border-radius: 0 !important; }
+.md-typeset .lp-art-color { position: absolute; inset: 0; opacity: 0; transform: scale(1.03); transition: opacity .5s var(--ease), transform .6s var(--ease); }
+.md-typeset .lp-hero2:hover .lp-art-stack, .md-typeset .lp-hero2-art:focus-within .lp-art-stack { transform: translateY(-6px) scale(1.02) rotate(-0.6deg); box-shadow: 0 40px 80px -36px rgba(17,20,20,.55); }
+.md-typeset .lp-hero2:hover .lp-art-color { opacity: 1; transform: scale(1); }
+.md-typeset .lp-card2 { transition: transform .45s var(--ease); }
+.md-typeset .lp-hero2:hover .lp-card2 { transform: translate(-6px, -4px); }
+@media (hover: none) { .md-typeset .lp-art-color { animation: lp-color-peek 6s var(--ease) 2s infinite; } }
+@keyframes lp-color-peek { 0%, 35%, 100% { opacity: 0; } 50%, 80% { opacity: 1; } }
+
+/* ---------------------------------------------------------- logos in colour + leaders marquee */
+.md-typeset .lp-logos img { filter: none; opacity: 1; }
+.md-typeset .lp-logos .l-manning span { color: var(--ink); }
+.md-typeset .lp-strip-label--2 { margin-top: 1.6rem; }
+.lp-marquee { flex-basis: 100%; overflow: hidden; display: flex; gap: 3rem; margin-top: .6rem; padding: .6rem 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.md-typeset ul.lp-marquee-track { display: flex !important; flex: none; align-items: center; gap: 3rem; margin: 0 !important; padding: 0; list-style: none;
+  animation: lp-marquee 70s linear infinite; }
+.md-typeset .lp-marquee-track li { margin: 0 !important; flex: none; }
+.md-typeset .lp-marquee-track li::before { content: none; }
+.md-typeset .lp-marquee-track img { height: 30px; width: auto; max-width: 150px; object-fit: contain; display: block; }
+.lp-marquee:hover .lp-marquee-track { animation-play-state: paused; }
+@keyframes lp-marquee { to { transform: translateX(calc(-100% - 3rem)); } }
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset ul.lp-marquee-track { animation: none; flex-wrap: wrap; justify-content: center; }
+  .lp-marquee { -webkit-mask-image: none; mask-image: none; } .lp-marquee .lp-marquee-track[aria-hidden] { display: none !important; }
+  .md-typeset .lp-art-color { animation: none; }
+}
+.md-typeset .lp-title2 { max-width: 19ch; font-size: clamp(2.7rem, 4.9vw, 4.1rem); }

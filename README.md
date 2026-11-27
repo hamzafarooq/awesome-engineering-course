@@ -97,4 +97,7 @@ Pushing to `main` publishes the site to GitHub Pages ([`.github/workflows/site.y
 
 ## License
 
-Code: Apache-2.0. Lessons and illustrations: CC BY-NC 4.0 (to be confirmed).
+- **Code** (everything in `chapters/`, `shared/` and `scripts/`): [Apache License 2.0](LICENSE). Use it, change it, ship it, including commercially.
+- **Lessons** (the text, videos, illustrations and diagrams in `docs/`): [Creative Commons Attribution-NonCommercial 4.0](LICENSE-CONTENT). Share and adapt them with credit to Hamza Farooq, but don't sell them or use them in paid training.
+
+Copyright 2026 Hamza Farooq and Traversaal.ai.
