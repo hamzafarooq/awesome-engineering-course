@@ -281,17 +281,10 @@ body, input, .md-typeset { font-family: var(--sans); }
 .md-typeset .lp-h2, .lp-cta h2 { font-size: clamp(2.1rem, 3.8vw, 3.1rem) !important; line-height: 1.04 !important; }
 .md-typeset .lp-voice blockquote p { font-size: 1.15rem; line-height: 1.4; }
 
-/* ---------------------------------------------------------- hero art: pops and turns to colour on hover */
-.md-typeset .lp-art-stack { position: relative; border-radius: 20px; overflow: hidden;
-  transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+/* ---------------------------------------------------------- hero art: halftone dots pop under the cursor */
+.md-typeset .lp-art-stack { position: relative; border-radius: 20px; overflow: hidden; cursor: crosshair; }
 .md-typeset .lp-art-stack img { display: block; width: 100%; height: auto; border-radius: 0 !important; }
-.md-typeset .lp-art-color { position: absolute; inset: 0; opacity: 0; transform: scale(1.03); transition: opacity .5s var(--ease), transform .6s var(--ease); }
-.md-typeset .lp-hero2:hover .lp-art-stack, .md-typeset .lp-hero2-art:focus-within .lp-art-stack { transform: translateY(-6px) scale(1.02) rotate(-0.6deg); box-shadow: 0 40px 80px -36px rgba(17,20,20,.55); }
-.md-typeset .lp-hero2:hover .lp-art-color { opacity: 1; transform: scale(1); }
-.md-typeset .lp-card2 { transition: transform .45s var(--ease); }
-.md-typeset .lp-hero2:hover .lp-card2 { transform: translate(-6px, -4px); }
-@media (hover: none) { .md-typeset .lp-art-color { animation: lp-color-peek 6s var(--ease) 2s infinite; } }
-@keyframes lp-color-peek { 0%, 35%, 100% { opacity: 0; } 50%, 80% { opacity: 1; } }
+.md-typeset .lp-art-stack canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* ---------------------------------------------------------- logos in colour + leaders marquee */
 .md-typeset .lp-logos img { filter: none; opacity: 1; }
@@ -309,6 +302,19 @@ body, input, .md-typeset { font-family: var(--sans); }
 @media (prefers-reduced-motion: reduce) {
   .md-typeset ul.lp-marquee-track { animation: none; flex-wrap: wrap; justify-content: center; }
   .lp-marquee { -webkit-mask-image: none; mask-image: none; } .lp-marquee .lp-marquee-track[aria-hidden] { display: none !important; }
-  .md-typeset .lp-art-color { animation: none; }
 }
 .md-typeset .lp-title2 { max-width: 19ch; font-size: clamp(2.7rem, 4.9vw, 4.1rem); }
+
+/* "built, written and taught" logos, now inside the team section */
+.md-typeset .lp-team-logos { margin: .4rem 0 1.4rem; }
+.md-typeset .lp-team-logos-label { display: block; text-align: left; margin-bottom: .6rem; }
+.md-typeset ul.lp-logos--team { justify-content: flex-start; gap: 1rem 2.2rem; }
+.md-typeset .lp-logos--team img { height: 22px; }
+.md-typeset .lp-logos--team .l-umn img { height: 30px; }
+.md-typeset .lp-logos--team .l-walmart img, .md-typeset .lp-logos--team .l-manning img { height: 19px; }
+
+/* leaders logos: three rows, the middle one runs the other way */
+.lp-marquee + .lp-marquee { margin-top: 0; }
+.md-typeset .lp-marquee ul.lp-marquee-track { animation-duration: 48s; }
+.md-typeset .lp-marquee--rev ul.lp-marquee-track { animation-direction: reverse; animation-duration: 54s; }
+.md-typeset .lp-marquee:nth-of-type(3) ul.lp-marquee-track { animation-duration: 60s; }

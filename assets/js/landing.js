@@ -200,11 +200,80 @@
     onceVisible(root, () => { if (!started) { started = true; run(); } });
   }
 
+
+  /* -------------------------------------------- hero: halftone dots pop under the cursor */
+
+  // The halftone image was printed on a 6 px grid at 900 px wide (see the build notes).
+  // This overlay redraws only the dots near the pointer: bigger, and in the colours of
+  // the colourised robot, easing back when the pointer moves away.
+  function mountHalftone(stack) {
+    const SRC_W = 900, CELL = 6, RADIUS = 110, GROW = 1.6;
+    const img = stack.querySelector("img");
+    const canvas = el("canvas"); stack.append(canvas);
+    const ctx = canvas.getContext("2d");
+    const data = new Image(); data.src = stack.dataset.halftone;
+    let cols, rows, lum, rgb, pop, ptr = null, raf = 0;
+
+    data.onload = () => {
+      cols = Math.ceil(SRC_W / CELL); rows = Math.ceil((data.naturalHeight * SRC_W / data.naturalWidth) / CELL);
+      const off = document.createElement("canvas"); off.width = cols; off.height = rows;
+      const o = off.getContext("2d"); o.drawImage(data, 0, 0, cols, rows);
+      const px = o.getImageData(0, 0, cols, rows).data;
+      lum = new Float32Array(cols * rows); rgb = new Array(cols * rows); pop = new Float32Array(cols * rows);
+      for (let i = 0; i < cols * rows; i++) {
+        const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
+        lum[i] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        // push the colour a little richer so it reads against the ink
+        const m = (r + g + b) / 3, k = 1.35;
+        rgb[i] = `rgb(${clamp(m + (r - m) * k)},${clamp(m + (g - m) * k)},${clamp(m + (b - m) * k)})`;
+      }
+    };
+    const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+
+    function size() {
+      const r = stack.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function frame() {
+      raf = 0;
+      if (!lum || !document.body.contains(stack)) return;
+      const w = stack.clientWidth, s = w / SRC_W, cell = CELL * s, reach = RADIUS;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let busy = false;
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const i = y * cols + x, cx = (x + 0.5) * cell, cy = (y + 0.5) * cell;
+          let target = 0;
+          if (ptr) { const d = Math.hypot(cx - ptr.x, cy - ptr.y); if (d < reach) target = 1 - d / reach; }
+          pop[i] += (target - pop[i]) * 0.18;
+          if (pop[i] < 0.02) { pop[i] = target > 0 ? pop[i] : 0; if (!target) continue; }
+          busy = busy || Math.abs(target - pop[i]) > 0.01 || pop[i] > 0.02;
+          const f = pop[i] * pop[i] * (3 - 2 * pop[i]);              // smoothstep
+          const base = Math.max(0.12 + 0.45 * f, 1 - lum[i]) * cell * 0.7;   // pale dots grow too, so their colour shows
+          const r = base * (1 + GROW * f);
+          ctx.globalAlpha = Math.min(1, 0.15 + f);
+          ctx.fillStyle = rgb[i];
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.2832); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (busy || ptr) raf = requestAnimationFrame(frame);
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    stack.addEventListener("pointermove", e => { const r = stack.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; kick(); });
+    stack.addEventListener("pointerleave", () => { ptr = null; kick(); });
+    window.addEventListener("resize", () => { size(); kick(); });
+    if (img.complete) size(); else img.addEventListener("load", size);
+    size();
+  }
+
   function mountAll() {
     timers.forEach(clearTimeout); timers.clear();
     document.querySelectorAll("[data-grow]").forEach(mountGrow);
     document.querySelectorAll("[data-count]").forEach(mountCount);
     document.querySelectorAll("[data-term]").forEach(mountTerm);
+    if (!reduce) document.querySelectorAll("[data-halftone]").forEach(mountHalftone);
   }
   if (window.document$ && typeof window.document$.subscribe === "function") window.document$.subscribe(mountAll);
   else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAll);
