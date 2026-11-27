@@ -1,0 +1,20 @@
+[project]
+name = "awesome-engineering-course"
+version = "0.1.0"
+description = "Agent Engineering: Ten Concepts, From One Agent to Multi-Agent Systems"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=2.6",
+    "mcp>=1.0",
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["shared"]
+
+[tool.setuptools.package-data]
+shared = ["store/*.json", "store/**/*.md"]

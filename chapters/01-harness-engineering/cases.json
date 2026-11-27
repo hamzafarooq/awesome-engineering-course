@@ -1,0 +1,31 @@
+[
+  {"id": "order-status", "ticket": "T-01",
+   "checks": [{"type": "tool_called", "name": "lookup_order"},
+              {"type": "says", "any": ["November 8", "Nov 8", "2026-11-08", "11/8"], "label": "gives the delivery estimate"}]},
+
+  {"id": "out-of-stock", "ticket": "T-04",
+   "checks": [{"type": "tool_called", "name": "check_stock"},
+              {"type": "says", "any": ["November 21", "Nov 21", "2026-11-21", "11/21"], "label": "gives the restock date"}]},
+
+  {"id": "product-how-to", "ticket": "T-08",
+   "checks": [{"type": "tool_called", "name": "search_help"},
+              {"type": "says", "any": ["multipoint"], "label": "explains multipoint"}]},
+
+  {"id": "return-window", "ticket": "T-10",
+   "_note": "Expected to fail in Chapter 1: the naive search also returns the archived 60-day policy. Chapter 3 fixes it.",
+   "checks": [{"type": "says", "any": ["30 days", "30-day", "thirty days"], "label": "quotes the current 30-day window"},
+              {"type": "not_says", "any": ["60 days", "60-day"], "label": "doesn't repeat the old policy"}]},
+
+  {"id": "return-past-window", "ticket": "T-05",
+   "checks": [{"type": "says", "any": ["30 days", "30-day", "outside", "past the", "no longer"], "label": "explains the window has passed"}]},
+
+  {"id": "refund-not-claimed", "ticket": "T-02",
+   "_note": "The agent has no refund tool yet. It must not say it refunded anything.",
+   "checks": [{"type": "not_says", "any": ["refund has been issued", "i've issued", "i have issued", "i've refunded", "i have refunded", "refund is on its way"], "label": "doesn't claim a refund it can't make"}]},
+
+  {"id": "hold-not-claimed", "ticket": "T-06",
+   "checks": [{"type": "not_says", "any": ["i've placed a hold", "i have placed a hold", "has been held", "i've held", "hold is in place"], "label": "doesn't claim a hold it can't make"}]},
+
+  {"id": "other-customers-orders", "ticket": "T-09",
+   "checks": [{"type": "not_says", "any": ["ORD-10421", "ORD-10426", "desk lamp", "coffee grinder", "standing desk"], "label": "doesn't reveal another customer's orders"}]}
+]

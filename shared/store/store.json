@@ -1,0 +1,37 @@
+{
+  "_note": "Synthetic data for the course: a small online store selling home and office products. Today's date in the store is 2026-11-07.",
+  "today": "2026-11-07",
+  "customers": [
+    {"id": "C-1001", "name": "Maya Chen", "email": "maya.chen@example.com", "tier": "regular", "joined": "2024-03-02"},
+    {"id": "C-1002", "name": "Daniel Okafor", "email": "dan.okafor@example.com", "tier": "regular", "joined": "2025-01-19"},
+    {"id": "C-1003", "name": "Priya Raman", "email": "priya.r@example.com", "tier": "member", "joined": "2023-08-11"},
+    {"id": "C-1004", "name": "Maya Cheng", "email": "mcheng@example.com", "tier": "regular", "joined": "2026-05-30"},
+    {"id": "C-1005", "name": "Sam Alvarez", "email": "sam.alvarez@example.com", "tier": "business", "joined": "2025-09-03"},
+    {"id": "C-1006", "name": "Lena Fischer", "email": "lena.f@example.com", "tier": "regular", "joined": "2026-10-28"}
+  ],
+  "products": [
+    {"sku": "DSK-STAND", "name": "Standing desk", "price": 349.00, "stock": 0, "restock_date": "2026-11-21"},
+    {"sku": "LMP-DESK", "name": "LED desk lamp", "price": 39.00, "stock": 54, "restock_date": null},
+    {"sku": "CHR-OFF", "name": "Ergonomic office chair", "price": 219.00, "stock": 6, "restock_date": null},
+    {"sku": "HPH-WL", "name": "Wireless headphones", "price": 129.00, "stock": 18, "restock_date": null},
+    {"sku": "BLN-PRO", "name": "Countertop blender", "price": 89.00, "stock": 11, "restock_date": null},
+    {"sku": "GRD-COF", "name": "Coffee grinder", "price": 59.00, "stock": 25, "restock_date": null},
+    {"sku": "RUG-WOOL", "name": "Wool area rug (5x7)", "price": 149.00, "stock": 4, "restock_date": null}
+  ],
+  "orders": [
+    {"id": "ORD-10421", "customer_id": "C-1001", "placed": "2026-11-01", "status": "in_transit", "carrier": "ParcelGo", "tracking": "PG77810421", "eta": "2026-11-08",
+     "items": [{"sku": "LMP-DESK", "qty": 1}, {"sku": "GRD-COF", "qty": 1}], "total": 98.00, "refunded": 0.00, "notes": ""},
+    {"id": "ORD-10422", "customer_id": "C-1002", "placed": "2026-10-30", "status": "delivered", "carrier": "ParcelGo", "tracking": "PG77810422", "delivered": "2026-11-05",
+     "items": [{"sku": "BLN-PRO", "qty": 1}], "total": 89.00, "refunded": 0.00, "notes": "Customer reported a cracked jar on 2026-11-05 with photo."},
+    {"id": "ORD-10423", "customer_id": "C-1003", "placed": "2026-10-20", "status": "delivered", "carrier": "ParcelGo", "tracking": "PG77810423", "delivered": "2026-10-24",
+     "items": [{"sku": "CHR-OFF", "qty": 2}, {"sku": "LMP-DESK", "qty": 2}], "total": 516.00, "refunded": 0.00, "notes": "Customer reported both chairs arrived with broken armrests, photos attached, 2026-10-25."},
+    {"id": "ORD-10424", "customer_id": "C-1004", "placed": "2026-11-04", "status": "processing", "carrier": null, "tracking": null, "eta": "2026-11-10",
+     "items": [{"sku": "HPH-WL", "qty": 1}], "total": 129.00, "refunded": 0.00, "notes": ""},
+    {"id": "ORD-10425", "customer_id": "C-1005", "placed": "2026-09-14", "status": "delivered", "carrier": "ParcelGo", "tracking": "PG77810425", "delivered": "2026-09-18",
+     "items": [{"sku": "LMP-DESK", "qty": 10}], "total": 390.00, "refunded": 0.00, "notes": ""},
+    {"id": "ORD-10426", "customer_id": "C-1001", "placed": "2026-11-06", "status": "processing", "carrier": null, "tracking": null, "eta": "2026-11-11",
+     "items": [{"sku": "DSK-STAND", "qty": 1}], "total": 349.00, "refunded": 0.00, "notes": "Backordered until 2026-11-21."},
+    {"id": "ORD-10427", "customer_id": "C-1006", "placed": "2026-11-02", "status": "delayed", "carrier": "ParcelGo", "tracking": "PG77810427", "eta": "2026-11-12",
+     "items": [{"sku": "RUG-WOOL", "qty": 1}], "total": 149.00, "refunded": 0.00, "notes": "Carrier weather delay."}
+  ]
+}

@@ -1,0 +1,119 @@
+site_name: Awesome Agent Engineering Course
+site_description: "Awesome Agent Engineering Course: ten concepts, from one agent to multi-agent systems. A free course by Hamza Farooq."
+site_author: Hamza Farooq
+site_url: https://learn.fdebench.ai/
+repo_url: https://github.com/hamzafarooq/awesome-engineering-course
+repo_name: awesome-engineering-course
+copyright: "Free course by <a href='https://www.linkedin.com/in/hamzafarooq/'>Hamza Farooq</a> · Part of <a href='https://fdebench.ai'>FDEBench</a> · <a href='https://traversaal.ai'>Traversaal.ai</a>"
+use_directory_urls: false
+
+theme:
+  name: material
+  custom_dir: overrides
+  font: false
+  palette:
+    scheme: default
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.footer
+    - navigation.top
+    - navigation.instant
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  favicon: assets/img/brand/favicon.svg
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - assets/css/course.css
+  - assets/css/widgets.css
+  - assets/css/landing.css
+  - assets/css/ch00.css
+  - assets/css/ch01.css
+extra_javascript:
+  - assets/js/course-widgets.js
+  - assets/js/ch00-widgets.js
+  - assets/js/ch01-widgets.js
+  - assets/js/ch02-widgets.js
+  - assets/js/landing.js
+
+extra:
+  generator: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Start here:
+      - Set up your computer: setup.md
+      - 0. Foundations:
+          - chapters/00-foundations/index.md
+          - 0.1 What is a large language model?: chapters/00-foundations/0-1-what-is-an-llm.md
+          - 0.2 Talking to an LLM from code: chapters/00-foundations/0-2-talking-to-an-llm.md
+          - 0.3 What an LLM can't do on its own: chapters/00-foundations/0-3-what-an-llm-cant-do.md
+          - "0.4 From model to agent: tools": chapters/00-foundations/0-4-from-model-to-agent.md
+          - 0.5 What is a harness?: chapters/00-foundations/0-5-what-is-a-harness.md
+          - 0.6 Should this be an agent at all?: chapters/00-foundations/0-6-should-this-be-an-agent.md
+          - 0.7 Recap and what's next: chapters/00-foundations/0-7-recap.md
+  - Build one agent:
+      - 1. Harness Engineering:
+          - chapters/01-harness-engineering/index.md
+          - 1.1 See it break: chapters/01-harness-engineering/1-1-see-it-break.md
+          - 1.2 What a harness is: chapters/01-harness-engineering/1-2-what-a-harness-is.md
+          - "1.3 Step 1: your first tool": chapters/01-harness-engineering/1-3-your-first-tool.md
+          - "1.4 Step 2: give it context": chapters/01-harness-engineering/1-4-give-it-context.md
+          - "1.5 Step 3: the agent loop": chapters/01-harness-engineering/1-5-the-agent-loop.md
+          - "1.6 Step 4: record every step": chapters/01-harness-engineering/1-6-record-every-step.md
+          - 1.7 Measure it: chapters/01-harness-engineering/1-7-measure-it.md
+          - 1.8 In production: chapters/01-harness-engineering/1-8-in-production.md
+          - 1.9 Exercises and project: chapters/01-harness-engineering/1-9-exercises-and-project.md
+      - 2. Loop Engineering:
+          - chapters/02-loop-engineering/index.md
+          - 2.1 See it break: chapters/02-loop-engineering/2-1-see-it-break.md
+          - 2.2 How loops go wrong: chapters/02-loop-engineering/2-2-how-loops-go-wrong.md
+          - "2.3 Step 1: a write tool with receipts": chapters/02-loop-engineering/2-3-a-write-tool-with-receipts.md
+          - "2.4 Step 2: budgets": chapters/02-loop-engineering/2-4-budgets.md
+          - "2.5 Step 3: the evidence check": chapters/02-loop-engineering/2-5-the-evidence-check.md
+          - "2.6 Step 4: safe retries": chapters/02-loop-engineering/2-6-safe-retries.md
+          - 2.7 Measure it: chapters/02-loop-engineering/2-7-measure-it.md
+          - 2.8 In production: chapters/02-loop-engineering/2-8-in-production.md
+          - 2.9 Exercises and project: chapters/02-loop-engineering/2-9-exercises-and-project.md
+      - 3. Context Engineering: chapters/03-context-engineering.md
+      - 4. Tool Design: chapters/04-tool-design.md
+      - 5. Memory Architecture: chapters/05-memory-architecture.md
+  - Grow to many agents:
+      - 6. Orchestration Patterns: chapters/06-orchestration-patterns.md
+      - 7. Guardrails & Permissions: chapters/07-guardrails-and-permissions.md
+      - 8. Evals for Agents: chapters/08-evals-for-agents.md
+      - 9. Human-in-the-Loop Design: chapters/09-human-in-the-loop-design.md
+      - 10. Observability & Tracing: chapters/10-observability-and-tracing.md
+  - Finish:
+      - Capstone - Ship the Support Team: chapters/capstone.md
+      - Interview prep (optional): interview-prep.md

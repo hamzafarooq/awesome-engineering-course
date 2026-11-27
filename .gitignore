@@ -1,0 +1,25 @@
+# Private planning notes, not for the public repo
+_planning/
+
+# Secrets and local media
+.env
+*.mp4
+
+# Build and run output
+site/
+traces/
+eval-results/
+*.egg-info/
+.pytest_cache/
+__pycache__/
+.venv/
+.DS_Store
+
+# Lesson videos are published with the site (compressed copies, about 9 MB each)
+!docs/assets/video/*.mp4
+
+# Internal handoff notes (funnel, security flags about other repos): never public
+HANDOFF.md
+
+# Archives (e.g. video project exports) never belong in the course repo
+*.zip

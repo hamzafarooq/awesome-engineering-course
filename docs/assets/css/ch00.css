@@ -1,0 +1,70 @@
+/* Chapter 00 widget styles (only what widgets.css doesn't already cover). */
+
+.c0 .sim-head .sim-label { white-space: nowrap; flex: none; }
+
+.c0-actions { margin: .7rem 0 .2rem; align-items: center; }
+.c0-actions .sim-run { margin-top: 0; }
+.w .sim-run:disabled, .w .sim-chip:disabled { opacity: .45; cursor: default; transform: none; }
+
+/* 0.1 next-word toy */
+.c0-text { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; font-size: .95rem; line-height: 1.9; min-height: 2.6rem; }
+.c0-prompt { color: var(--ink-2); margin-right: .3rem; }
+.c0-tok { display: inline-block; margin: 0 .2rem 0 0; padding: 0 .4rem; line-height: 1.5; border: 1px solid var(--coral); border-radius: 6px; background: #FFF1EC; color: var(--ink); animation: sim-in .3s var(--ease); }
+.c0-caret { color: var(--coral); animation: c0-blink 1s steps(2) infinite; }
+@keyframes c0-blink { 50% { opacity: 0; } }
+.c0-opts { display: grid; gap: .3rem; margin-top: .7rem; }
+.c0-opt { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: .6rem; font: inherit; font-size: .8rem; cursor: pointer; text-align: left; padding: .4rem .7rem; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.c0-opt:hover { border-color: var(--coral); }
+.c0-opt i { position: absolute; left: 0; top: 0; bottom: 0; background: #FFE9E3; z-index: 0; }
+.c0-opt span { position: relative; z-index: 1; }
+.c0-opt-t { font-family: var(--mono); font-weight: 700; }
+.c0-opt-p { font-family: var(--mono); font-size: .7rem; color: var(--ink-3); }
+.md-typeset .c0-after { margin: .6rem 0 0; color: var(--ink-2); font-size: .78rem; }
+.md-typeset .c0-after.done { font-weight: 700; color: var(--teal-deep); }
+.md-typeset .c0-runs { list-style: none; margin: .7rem 0 0 !important; padding: 0; display: grid; gap: .25rem; }
+.md-typeset .c0-runs li { margin: 0 !important; }
+.md-typeset .c0-runs li::before { content: none; }
+.c0-run { background: #fff; border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; padding: .3rem .6rem; font-size: .78rem; animation: sim-in .3s var(--ease); }
+
+/* 0.2 request builder */
+.c0-json { font-family: var(--mono); font-size: .68rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); background: var(--bg-soft); border-radius: 8px; padding: .6rem .7rem; }
+.c0-meta { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .7rem; }
+.c0-kv { font-family: var(--mono); font-size: .64rem; padding: .2rem .5rem; border-radius: 999px; background: var(--bg-soft); color: var(--ink-2); }
+.c0-kv b { color: var(--ink); font-weight: 700; }
+
+/* 0.4 handshake */
+.sim-step.c0-model { border-left-color: var(--coral); }
+.sim-step.c0-code { border-left-color: var(--teal); }
+.md-typeset .sim-steps .c0-empty { background: none; border: 0; color: var(--ink-3); padding-left: 0; animation: none; }
+.c0-msgs { display: grid; gap: .35rem; }
+.c0-msg { padding: .4rem .6rem; border-radius: 8px; background: var(--bg-soft); border: 1px solid var(--line); animation: sim-in .3s var(--ease); }
+.c0-msg.empty { font-family: var(--mono); font-size: .7rem; color: var(--ink-3); }
+.c0-msg.r-assistant { background: #FFF1EC; border-color: #FFC9BB; }
+.c0-msg.r-user { background: #F3F9F8; border-color: #CFE3E0; }
+.c0-role { display: block; font-family: var(--mono); font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.c0-content { display: block; font-family: var(--mono); font-size: .7rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.c0-calls { font-family: var(--mono); font-size: .64rem; color: var(--coral); font-weight: 700; margin-top: .2rem; }
+.md-typeset .c0-note { margin: .3rem 0 0; font-size: .74rem; color: var(--teal-deep); }
+
+/* 0.7 flip cards */
+.c0-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.c0-card { position: relative; font: inherit; text-align: left; cursor: pointer; min-height: 7.5rem; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; perspective: 800px; }
+.c0-face { position: absolute; inset: 0; display: flex; align-items: center; padding: .8rem .9rem; border-radius: 12px; backface-visibility: hidden; transition: transform .45s var(--ease); font-size: .82rem; line-height: 1.4; }
+.c0-front { font-weight: 700; color: var(--ink); }
+.c0-front::after { content: "tap to flip"; position: absolute; right: .7rem; bottom: .45rem; font-family: var(--mono); font-size: .56rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 400; }
+.c0-back { background: var(--teal); color: #fff; transform: rotateY(180deg); }
+.c0-card.flipped .c0-front { transform: rotateY(-180deg); }
+.c0-card.flipped .c0-back { transform: rotateY(0); }
+.c0-card:hover { border-color: var(--teal); }
+
+@media (max-width: 760px) {
+  .c0-cards { grid-template-columns: 1fr; }
+  .c0-card { min-height: 5.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c0-face { transition: none; }
+  .c0-caret { animation: none; }
+}
+
+.c0 .sim-steps .sim-kind { display: block; }
+.c0 .sim-verdict:not(.on) { display: none; }

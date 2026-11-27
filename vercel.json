@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "pip3 install mkdocs-material",
+  "buildCommand": "NO_MKDOCS_2_WARNING=1 python3 -m mkdocs build --strict",
+  "outputDirectory": "site",
+  "cleanUrls": false
+}
