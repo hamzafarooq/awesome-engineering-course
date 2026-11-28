@@ -62,5 +62,5 @@ if "--call" in sys.argv and ok:
         check(f"The API call failed ({type(exc).__name__})", False,
               "Check that your key is correct and active in the Anthropic Console.")
 
-print("\nAll set. Head to section 0.1." if ok else "\nFix the items marked ✗ and run this again.")
+print("\nAll set. Head to section 1.1." if ok else "\nFix the items marked ✗ and run this again.")
 sys.exit(0 if ok else 1)

@@ -4,7 +4,7 @@ title: "Chapter 10: Observability & Tracing"
 
 <div class="page-hero" markdown>
 <div markdown>
-<span class="eyebrow">Chapter 10 · Grow to many agents</span>
+<span class="eyebrow">Chapter 10 · Week 4: Ship it</span>
 
 # Observability & Tracing
 
@@ -13,7 +13,7 @@ title: "Chapter 10: Observability & Tracing"
 </div>
 
 !!! note "Being written"
-    This chapter follows the same shape as [Chapter 1](01-harness-engineering/index.md): see it break, understand why, build the fix step by step with tests, measure it, then a project.
+    This chapter follows the same shape as [Chapter 2](02-harness-engineering/index.md): see it break, understand why, build the fix step by step with tests, measure it, then a project.
 
 ## Sections
 

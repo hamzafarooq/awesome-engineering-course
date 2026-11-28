@@ -12,46 +12,45 @@ By [Hamza Farooq](https://www.linkedin.com/in/hamzafarooq/), founder of [Travers
 
 Every page of the course website is a Markdown file in [`docs/`](docs/), and every program is in [`chapters/`](chapters/).
 
-### 0. Foundations ([code](chapters/00-foundations/))
+### 1. Foundations ([code](chapters/01-foundations/))
 
 | Section | Code |
 |---|---|
-| [Overview and setup](docs/chapters/00-foundations/index.md) | |
-| [0.1 What is a large language model?](docs/chapters/00-foundations/0-1-what-is-an-llm.md) | |
-| [0.2 Talking to an LLM from code](docs/chapters/00-foundations/0-2-talking-to-an-llm.md) | [`first_call.py`](chapters/00-foundations/first_call.py), [`no_memory.py`](chapters/00-foundations/no_memory.py) |
-| [0.3 What an LLM can't do on its own](docs/chapters/00-foundations/0-3-what-an-llm-cant-do.md) | |
-| [0.4 From model to agent: tools](docs/chapters/00-foundations/0-4-from-model-to-agent.md) | [`tool_by_hand.py`](chapters/00-foundations/tool_by_hand.py) |
-| [0.5 What is a harness?](docs/chapters/00-foundations/0-5-what-is-a-harness.md) | |
-| [0.6 Should this be an agent at all?](docs/chapters/00-foundations/0-6-should-this-be-an-agent.md) | |
-| [0.7 Recap and what's next](docs/chapters/00-foundations/0-7-recap.md) | |
+| [Overview and setup](docs/chapters/01-foundations/index.md) | |
+| [1.1 What is a large language model?](docs/chapters/01-foundations/1-1-what-is-an-llm.md) | |
+| [1.2 Talking to an LLM from code](docs/chapters/01-foundations/1-2-talking-to-an-llm.md) | [`first_call.py`](chapters/01-foundations/first_call.py), [`no_memory.py`](chapters/01-foundations/no_memory.py) |
+| [1.3 What an LLM can't do on its own](docs/chapters/01-foundations/1-3-what-an-llm-cant-do.md) | |
+| [1.4 From model to agent: tools](docs/chapters/01-foundations/1-4-from-model-to-agent.md) | [`tool_by_hand.py`](chapters/01-foundations/tool_by_hand.py) |
+| [1.5 What is a harness?](docs/chapters/01-foundations/1-5-what-is-a-harness.md) | |
+| [1.6 Should this be an agent at all?](docs/chapters/01-foundations/1-6-should-this-be-an-agent.md) | |
+| [1.7 Recap and what's next](docs/chapters/01-foundations/1-7-recap.md) | |
 
-### 1. Harness Engineering ([code](chapters/01-harness-engineering/))
+### 2. Harness Engineering ([code](chapters/02-harness-engineering/))
 
 | Section | Code |
 |---|---|
-| [Overview](docs/chapters/01-harness-engineering/index.md) | |
-| [1.1 See it break](docs/chapters/01-harness-engineering/1-1-see-it-break.md) | [`baseline.py`](chapters/01-harness-engineering/baseline.py) |
-| [1.2 What a harness is](docs/chapters/01-harness-engineering/1-2-what-a-harness-is.md) | [`system_prompt.md`](chapters/01-harness-engineering/system_prompt.md) |
-| [1.3 Step 1: your first tool](docs/chapters/01-harness-engineering/1-3-your-first-tool.md) | [`starter/agent.py`](chapters/01-harness-engineering/starter/agent.py) |
-| [1.4 Step 2: give it context](docs/chapters/01-harness-engineering/1-4-give-it-context.md) | [`starter/agent.py`](chapters/01-harness-engineering/starter/agent.py) |
-| [1.5 Step 3: the agent loop](docs/chapters/01-harness-engineering/1-5-the-agent-loop.md) | [`starter/agent.py`](chapters/01-harness-engineering/starter/agent.py) |
-| [1.6 Step 4: record every step](docs/chapters/01-harness-engineering/1-6-record-every-step.md) | [`shared/trace.py`](shared/trace.py) |
-| [1.7 Measure it](docs/chapters/01-harness-engineering/1-7-measure-it.md) | [`cases.json`](chapters/01-harness-engineering/cases.json), [`run_evals.py`](chapters/01-harness-engineering/run_evals.py), [`shared/evals.py`](shared/evals.py) |
-| [1.8 In production](docs/chapters/01-harness-engineering/1-8-in-production.md) | |
-| [1.9 Exercises and project](docs/chapters/01-harness-engineering/1-9-exercises-and-project.md) | [`solution/agent.py`](chapters/01-harness-engineering/solution/agent.py), [`test_steps.py`](chapters/01-harness-engineering/test_steps.py) |
+| [Overview](docs/chapters/02-harness-engineering/index.md) | |
+| [2.1 See it break](docs/chapters/02-harness-engineering/2-1-see-it-break.md) | [`baseline.py`](chapters/02-harness-engineering/baseline.py) |
+| [2.2 What a harness is](docs/chapters/02-harness-engineering/2-2-what-a-harness-is.md) | [`system_prompt.md`](chapters/02-harness-engineering/system_prompt.md) |
+| [2.3 Step 1: your first tool](docs/chapters/02-harness-engineering/2-3-your-first-tool.md) | [`starter/agent.py`](chapters/02-harness-engineering/starter/agent.py) |
+| [2.4 Step 2: give it context](docs/chapters/02-harness-engineering/2-4-give-it-context.md) | [`starter/agent.py`](chapters/02-harness-engineering/starter/agent.py) |
+| [2.5 Step 3: the agent loop](docs/chapters/02-harness-engineering/2-5-the-agent-loop.md) | [`starter/agent.py`](chapters/02-harness-engineering/starter/agent.py) |
+| [2.6 Step 4: record every step](docs/chapters/02-harness-engineering/2-6-record-every-step.md) | [`shared/trace.py`](shared/trace.py) |
+| [2.7 Measure it](docs/chapters/02-harness-engineering/2-7-measure-it.md) | [`cases.json`](chapters/02-harness-engineering/cases.json), [`run_evals.py`](chapters/02-harness-engineering/run_evals.py), [`shared/evals.py`](shared/evals.py) |
+| [2.8 In production](docs/chapters/02-harness-engineering/2-8-in-production.md) | |
+| [2.9 Exercises and project](docs/chapters/02-harness-engineering/2-9-exercises-and-project.md) | [`solution/agent.py`](chapters/02-harness-engineering/solution/agent.py), [`test_steps.py`](chapters/02-harness-engineering/test_steps.py) |
 
 ### Chapters being written
 
 | Chapter | Outline |
 |---|---|
-| 2. Loop Engineering | [overview](docs/chapters/02-loop-engineering/index.md) · [2.1](docs/chapters/02-loop-engineering/2-1-see-it-break.md) [`naive_agent.py`](chapters/02-loop-engineering/naive_agent.py) · [2.2](docs/chapters/02-loop-engineering/2-2-how-loops-go-wrong.md) · [2.3](docs/chapters/02-loop-engineering/2-3-a-write-tool-with-receipts.md) · [2.4](docs/chapters/02-loop-engineering/2-4-budgets.md) · [2.5](docs/chapters/02-loop-engineering/2-5-the-evidence-check.md) · [2.6](docs/chapters/02-loop-engineering/2-6-safe-retries.md) · [2.7](docs/chapters/02-loop-engineering/2-7-measure-it.md) [`cases.json`](chapters/02-loop-engineering/cases.json) [`run_evals.py`](chapters/02-loop-engineering/run_evals.py) · [2.8](docs/chapters/02-loop-engineering/2-8-in-production.md) · [2.9](docs/chapters/02-loop-engineering/2-9-exercises-and-project.md): [`starter/agent.py`](chapters/02-loop-engineering/starter/agent.py), [`solution/agent.py`](chapters/02-loop-engineering/solution/agent.py), [`test_steps.py`](chapters/02-loop-engineering/test_steps.py), [`system_prompt.md`](chapters/02-loop-engineering/system_prompt.md) |
-| 3. Context Engineering | [outline](docs/chapters/03-context-engineering.md) |
-| 4. Tool Design | [outline](docs/chapters/04-tool-design.md) |
-| 5. Memory Architecture | [outline](docs/chapters/05-memory-architecture.md) |
-| 6. Orchestration Patterns | [outline](docs/chapters/06-orchestration-patterns.md) |
-| 7. Guardrails & Permissions | [outline](docs/chapters/07-guardrails-and-permissions.md) |
-| 8. Evals for Agents | [outline](docs/chapters/08-evals-for-agents.md) |
-| 9. Human-in-the-Loop Design | [outline](docs/chapters/09-human-in-the-loop-design.md) |
+| 3. Loop Engineering | [overview](docs/chapters/03-loop-engineering/index.md) · [3.1](docs/chapters/03-loop-engineering/3-1-see-it-break.md) [`naive_agent.py`](chapters/03-loop-engineering/naive_agent.py) · [3.2](docs/chapters/03-loop-engineering/3-2-how-loops-go-wrong.md) · [3.3](docs/chapters/03-loop-engineering/3-3-a-write-tool-with-receipts.md) · [3.4](docs/chapters/03-loop-engineering/3-4-budgets.md) · [3.5](docs/chapters/03-loop-engineering/3-5-the-evidence-check.md) · [3.6](docs/chapters/03-loop-engineering/3-6-safe-retries.md) · [3.7](docs/chapters/03-loop-engineering/3-7-measure-it.md) [`cases.json`](chapters/03-loop-engineering/cases.json) [`run_evals.py`](chapters/03-loop-engineering/run_evals.py) · [3.8](docs/chapters/03-loop-engineering/3-8-in-production.md) · [3.9](docs/chapters/03-loop-engineering/3-9-exercises-and-project.md): [`starter/agent.py`](chapters/03-loop-engineering/starter/agent.py), [`solution/agent.py`](chapters/03-loop-engineering/solution/agent.py), [`test_steps.py`](chapters/03-loop-engineering/test_steps.py), [`system_prompt.md`](chapters/03-loop-engineering/system_prompt.md) |
+| 4. Context Engineering | [outline](docs/chapters/04-context-engineering.md) |
+| 5. Tool Design | [outline](docs/chapters/05-tool-design.md) |
+| 6. Memory Architecture | [outline](docs/chapters/06-memory-architecture.md) |
+| 7. Orchestration Patterns | [outline](docs/chapters/07-orchestration-patterns.md) |
+| 8. Guardrails & Human Approval | [outline](docs/chapters/08-guardrails-and-human-approval.md) |
+| 9. Evals for Agents | [outline](docs/chapters/09-evals-for-agents.md) |
 | 10. Observability & Tracing | [outline](docs/chapters/10-observability-and-tracing.md) |
 | Capstone: Ship the Support Team | [outline](docs/chapters/capstone.md) |
 | Interview prep (optional) | [page](docs/interview-prep.md) |
@@ -68,8 +67,8 @@ pip install -e .
 export ANTHROPIC_API_KEY=...                         # or run `ant auth login` once
 
 python scripts/check_setup.py                        # check everything is ready
-python chapters/00-foundations/first_call.py         # your first LLM call
-python chapters/00-foundations/tool_by_hand.py       # an LLM connected to a tool
+python chapters/01-foundations/first_call.py         # your first LLM call
+python chapters/01-foundations/tool_by_hand.py       # an LLM connected to a tool
 ```
 
 ## Shared code
@@ -79,7 +78,7 @@ python chapters/00-foundations/tool_by_hand.py       # an LLM connected to a too
 | [`shared/llm.py`](shared/llm.py) | One place that calls the model: model choice, refusal fallback, cost |
 | [`shared/trace.py`](shared/trace.py) | A small tracer: every run writes `traces/<id>.jsonl` |
 | [`shared/evals.py`](shared/evals.py) | The eval runner: checks on what the agent said and did, pass@k and pass^k |
-| [`shared/tools.py`](shared/tools.py) | Ready-made tools used from Chapter 1 on |
+| [`shared/tools.py`](shared/tools.py) | Ready-made tools used from Chapter 2 on |
 | [`shared/store/`](shared/store/) | Synthetic data for the later chapters' online store |
 
 ## Run the course website locally

@@ -1,4 +1,4 @@
-/* Chapter 2 widgets and quizzes. Registers into CourseWidgets (see course-widgets.js). */
+/* Chapter 3 widgets and quizzes. Registers into CourseWidgets (see course-widgets.js). */
 (function () {
   "use strict";
   const CW = window.CourseWidgets;
@@ -76,11 +76,11 @@
   W["ch2-tour"] = (root) => {
     frame(root, "Explore", "The loop you'll build, one stop at a time");
     const STOPS = [
-      { k: "Budget", step: "Step 2 · 2.4", text: "Before every model call: are we still within steps and cost? Before every tool call: has this order already had a refund attempt?", href: "2-4-budgets.md" },
-      { k: "Tool + retry", step: "Step 4 · 2.6", text: "Run the tool. If the payment service times out, retry with the same idempotency key, so it can't pay twice.", href: "2-6-safe-retries.md" },
-      { k: "Receipt", step: "Step 1 · 2.3", text: "Every action that worked comes back with a receipt: RF-20001 for a refund, ESC-501 for a hand-off.", href: "2-3-a-write-tool-with-receipts.md" },
-      { k: "Evidence check", step: "Step 3 · 2.5", text: "Before the reply goes out: does every claim in it have a receipt? If not, send it back once, then hand off.", href: "2-5-the-evidence-check.md" },
-      { k: "Reply", step: "The result", text: "The customer only reads what the store's records back up.", href: "2-7-measure-it.md" },
+      { k: "Budget", step: "Step 2 · 3.4", text: "Before every model call: are we still within steps and cost? Before every tool call: has this order already had a refund attempt?", href: "3-4-budgets.md" },
+      { k: "Tool + retry", step: "Step 4 · 3.6", text: "Run the tool. If the payment service times out, retry with the same idempotency key, so it can't pay twice.", href: "3-6-safe-retries.md" },
+      { k: "Receipt", step: "Step 1 · 3.3", text: "Every action that worked comes back with a receipt: RF-20001 for a refund, ESC-501 for a hand-off.", href: "3-3-a-write-tool-with-receipts.md" },
+      { k: "Evidence check", step: "Step 3 · 3.5", text: "Before the reply goes out: does every claim in it have a receipt? If not, send it back once, then hand off.", href: "3-5-the-evidence-check.md" },
+      { k: "Reply", step: "The result", text: "The customer only reads what the store's records back up.", href: "3-7-measure-it.md" },
     ];
     const track = el("div", "tour-track");
     const card = el("div", "tour-card");
@@ -390,7 +390,7 @@
     const update = () => {
       const n = Object.values(saved).filter(Boolean).length;
       bar.style.width = `${(n / ITEMS.length) * 100}%`;
-      count.textContent = n === ITEMS.length ? "✓ Chapter 2 complete. Ship it to your GitHub." : `${n} of ${ITEMS.length} done`;
+      count.textContent = n === ITEMS.length ? "✓ Chapter 3 complete. Ship it to your GitHub." : `${n} of ${ITEMS.length} done`;
       count.className = `desc-verdict ${n === ITEMS.length ? "good" : ""}`;
     };
     ITEMS.forEach(([kind, text], i) => {
@@ -408,7 +408,7 @@
 
   Object.assign(Q, {
     "2-2": [
-      { q: "In the Chapter 1 loop, who decides the work is finished?", options: ["The harness, after checking the store", "The model, by not asking for another tool", "The customer"], answer: 1, why: "Whatever the model writes when it stops asking for tools goes straight out." },
+      { q: "In the Chapter 2 loop, who decides the work is finished?", options: ["The harness, after checking the store", "The model, by not asking for another tool", "The customer"], answer: 1, why: "Whatever the model writes when it stops asking for tools goes straight out." },
       { q: "\"A person will follow up.\" No hand-off happened. Which failure is that?", options: ["Didn't stop", "Stopped too early", "A budget problem"], answer: 1, why: "It promised work and stopped before doing it." },
       { q: "Why do write tools make these failures worse?", options: ["They're slower", "A mistake changes the world and can't be taken back", "They cost more tokens"], answer: 1, why: "A bad read is a bad answer. A bad write is money that moved." },
     ],
@@ -424,8 +424,8 @@
     ],
     "2-5": [
       { q: "The reply says \"refund has been processed\". No refund receipt exists. What does the loop do first?", options: ["Send it anyway", "Send it back to the model once, with what's wrong", "Refund the money"], answer: 1, why: "One rewrite, then a hand-off if it's still wrong." },
-      { q: "\"I wasn't able to process your refund\" with receipt RF-20001 present is…", options: ["Fine: it's polite", "A mismatch: it says it failed but it succeeded", "An overclaim"], answer: 1, why: "Underclaiming is a mismatch too. That was the 2.1 bug." },
-      { q: "Why are simple patterns acceptable for finding claims here?", options: ["They never miss", "A false alarm only costs a rewrite, and evals measure the misses", "Models always use the same words"], answer: 1, why: "Cheap, instant, and measured. A model grader comes in Chapter 8." },
+      { q: "\"I wasn't able to process your refund\" with receipt RF-20001 present is…", options: ["Fine: it's polite", "A mismatch: it says it failed but it succeeded", "An overclaim"], answer: 1, why: "Underclaiming is a mismatch too. That was the 3.1 bug." },
+      { q: "Why are simple patterns acceptable for finding claims here?", options: ["They never miss", "A false alarm only costs a rewrite, and evals measure the misses", "Models always use the same words"], answer: 1, why: "Cheap, instant, and measured. A model grader comes in Chapter 9." },
     ],
     "2-6": [
       { q: "The payment service paid, then timed out. You retry without a key. What can happen?", options: ["Nothing: retries are safe", "The customer is paid twice", "The refund is cancelled"], answer: 1, why: "The service can't tell it's the same refund." },

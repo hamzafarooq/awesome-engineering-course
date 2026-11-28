@@ -1,4 +1,4 @@
-/* Chapter 00 widgets and quizzes. Registers into CourseWidgets (see course-widgets.js and ch02-widgets.js for the pattern). */
+/* Chapter 01 widgets and quizzes. Registers into CourseWidgets (see course-widgets.js and ch02-widgets.js for the pattern). */
 (function () {
   "use strict";
   const CW = window.CourseWidgets;
@@ -77,7 +77,7 @@
     root.append(list, score);
   }
 
-  // Rough token estimate, using the rule of thumb from 0.1: a token is about three quarters of a word.
+  // Rough token estimate, using the rule of thumb from 1.1: a token is about three quarters of a word.
   const words = s => (s.trim().match(/\S+/g) || []).length;
   const approxTokens = s => Math.max(1, Math.round(words(s) / 0.75));
 
@@ -86,12 +86,12 @@
   W["ch0-tour"] = (root) => {
     frame(root, "Explore", "From a model to an agent, one stop at a time");
     const STOPS = [
-      { k: "Model", step: "0.1", text: "An LLM predicts the text that comes next, one token at a time. Nothing is looked up.", href: "0-1-what-is-an-llm.md" },
-      { k: "API call", step: "0.2", text: "Your code sends a request and gets a reply. Each call stands alone: no memory, no clock.", href: "0-2-talking-to-an-llm.md" },
-      { k: "Gaps", step: "0.3", text: "Five things a model can't do on its own. A smarter model doesn't fix them; your code does.", href: "0-3-what-an-llm-cant-do.md" },
-      { k: "Tool", step: "0.4", text: "The model asks for get_current_time. Your code runs it and sends the result back.", href: "0-4-from-model-to-agent.md" },
-      { k: "Harness", step: "0.5", text: "All the code around the model: context, tools and the loop. An agent is a model plus a harness.", href: "0-5-what-is-a-harness.md" },
-      { k: "Decide", step: "0.6", text: "Plain code, one model call, or an agent? Pick the simplest one that works.", href: "0-6-should-this-be-an-agent.md" },
+      { k: "Model", step: "1.1", text: "An LLM predicts the text that comes next, one token at a time. Nothing is looked up.", href: "1-1-what-is-an-llm.md" },
+      { k: "API call", step: "1.2", text: "Your code sends a request and gets a reply. Each call stands alone: no memory, no clock.", href: "1-2-talking-to-an-llm.md" },
+      { k: "Gaps", step: "1.3", text: "Five things a model can't do on its own. A smarter model doesn't fix them; your code does.", href: "1-3-what-an-llm-cant-do.md" },
+      { k: "Tool", step: "1.4", text: "The model asks for get_current_time. Your code runs it and sends the result back.", href: "1-4-from-model-to-agent.md" },
+      { k: "Harness", step: "1.5", text: "All the code around the model: context, tools and the loop. An agent is a model plus a harness.", href: "1-5-what-is-a-harness.md" },
+      { k: "Decide", step: "1.6", text: "Plain code, one model call, or an agent? Pick the simplest one that works.", href: "1-6-should-this-be-an-agent.md" },
     ];
     const track = el("div", "tour-track");
     const card = el("div", "tour-card");
@@ -468,7 +468,7 @@
     const update = () => {
       const n = Object.values(saved).filter(Boolean).length;
       bar.style.width = `${(n / ITEMS.length) * 100}%`;
-      count.textContent = n === ITEMS.length ? "✓ All five done. You're ready for Chapter 1." : `${n} of ${ITEMS.length} done`;
+      count.textContent = n === ITEMS.length ? "✓ All five done. You're ready for Chapter 2." : `${n} of ${ITEMS.length} done`;
       count.className = `desc-verdict ${n === ITEMS.length ? "good" : ""}`;
     };
     ITEMS.forEach((text, i) => {
@@ -512,13 +512,13 @@
     ],
     "0-6": [
       { q: "You can write the steps down as a fixed recipe. Where do you start?", options: ["An agent", "Code, with a model call only for the language parts", "Two agents"], answer: 1, why: "Agents shine when the next step depends on what the last one found." },
-      { q: "A mistake would move money. What do you need?", options: ["A longer system prompt", "Checks, and a person in the loop", "Nothing special"], answer: 1, why: "When mistakes are costly, your code has to catch them (Chapters 7 and 9)." },
+      { q: "A mistake would move money. What do you need?", options: ["A longer system prompt", "Checks, and a person in the loop", "Nothing special"], answer: 1, why: "When mistakes are costly, your code has to catch them (Chapters 8 and 8)." },
       { q: "Why isn't \"the answers seem good\" enough?", options: ["It is enough", "Answers vary, and mistakes sound confident", "Models never make mistakes"], answer: 1, why: "Write down checks, then test real examples every time you change something." },
     ],
     "0-7": [
       { q: "An agent is…", options: ["A bigger model", "A model plus a harness", "A long system prompt"], answer: 1, why: "The harness connects the model to the world, steers it and limits it." },
       { q: "The model asks for get_current_time. Who runs it?", options: ["The model", "Your code", "The person"], answer: 1, why: "Your code decides whether and how a tool runs." },
-      { q: "Which three parts make up every harness?", options: ["Context, tools and the loop", "Prompts, models and APIs", "Memory, search and chat"], answer: 0, why: "Chapter 1 builds all three, one step at a time." },
+      { q: "Which three parts make up every harness?", options: ["Context, tools and the loop", "Prompts, models and APIs", "Memory, search and chat"], answer: 0, why: "Chapter 2 builds all three, one step at a time." },
     ],
   });
 })();

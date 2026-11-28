@@ -12,15 +12,14 @@ hide:
 <h1 class="lp-title2">Build AI agents you can actually trust.</h1>
 <p class="lp-sub2">A hands-on course. Start with one model and one tool. Finish with a team of agents that is tested, traced and safe with real money.</p>
 <div class="lp-actions2">
-<a class="lp-btn2" href="chapters/00-foundations/index.html">Start the course</a>
+<a class="lp-btn2" href="chapters/01-foundations/index.html">Start the course</a>
 <a class="lp-link2" href="#why">Watch the 2-minute intro →</a>
 </div>
-<p class="lp-meta2">10 chapters · 33 short video lessons · 8 projects · Python, no framework</p>
+<p class="lp-meta2">4 weeks · 10 chapters · 8 projects · Python, no framework</p>
 </div>
 <figure class="lp-hero2-art">
-<div class="lp-art-stack">
+<div class="lp-art-stack" data-halftone="assets/img/hero/agent-color.webp">
 <img class="lp-art-ink" src="assets/img/hero/agent-halftone.webp" alt="A friendly retro robot, printed in black halftone dots" width="900" height="1097">
-<img class="lp-art-color" src="assets/img/hero/agent-color.webp" alt="" aria-hidden="true" width="900" height="1097" loading="lazy">
 </div>
 <figcaption class="lp-card2 lp-run">
 <span class="lp-run-head">agent.run("T-02")</span>
@@ -32,108 +31,168 @@ hide:
 </section>
 
 <section class="lp-strip">
-<span class="lp-strip-label">// Where Hamza has built, written and taught</span>
-<ul class="lp-logos">
-<li class="l-google"><img src="assets/img/logos/google.svg" width="272" height="92" alt="Google"></li>
-<li class="l-walmart"><img src="assets/img/logos/walmart.svg" width="265" height="50" alt="Walmart"></li>
-<li class="l-ucla"><img src="assets/img/logos/ucla.svg" width="250" height="82" alt="UCLA"></li>
-<li class="l-umn"><img src="assets/img/logos/umn.png" width="799" height="205" alt="University of Minnesota"></li>
-<li class="l-manning"><img src="assets/img/logos/manning.svg" width="57" height="40" alt=""><span>MANNING</span></li>
-<li class="l-packt"><img src="assets/img/logos/packt.png" width="424" height="153" alt="Packt"></li>
-</ul>
-<span class="lp-strip-label lp-strip-label--2">// Trusted by leaders at</span>
-<div class="lp-marquee" aria-label="Companies whose leaders Hamza has trained">
+<span class="lp-strip-label">// Trusted by leaders at</span>
+<span class="lp-strip-sub">Companies where students from Hamza's previous cohorts work</span>
+<div class="lp-marquee" aria-label="Companies where students from Hamza's previous cohorts work">
 <ul class="lp-marquee-track">
 <li><img src="assets/img/logos/leaders/google.png" alt="Google" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/meta.png" alt="Meta" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/amazon.png" alt="Amazon" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/microsoft.png" alt="Microsoft" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/walmart.png" alt="Walmart" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/home-depot.png" alt="The Home Depot" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/hbo-max.png" alt="HBO Max" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/tripadvisor.png" alt="Tripadvisor" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/linkedin.png" alt="LinkedIn" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/salesforce.png" alt="Salesforce" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/adobe.png" alt="Adobe" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/oracle.png" alt="Oracle" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/ibm.png" alt="IBM" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/cisco.png" alt="Cisco" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/paypal.png" alt="PayPal" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/visa.png" alt="Visa" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/shopify.png" alt="Shopify" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/airbnb.png" alt="Airbnb" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/snowflake.png" alt="Snowflake" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/databricks.png" alt="Databricks" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/figma.png" alt="Figma" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/nike.png" alt="Nike" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/coca-cola.png" alt="Coca-Cola" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/jpmorgan-chase.png" alt="JPMorgan Chase" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/bank-of-america.png" alt="Bank of America" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/wells-fargo.png" alt="Wells Fargo" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/deloitte.png" alt="Deloitte" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/accenture.png" alt="Accenture" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/mckinsey.png" alt="McKinsey & Company" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/chime.png" alt="Chime" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/kraft-group.png" alt="The Kraft Group" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/sadaia.png" alt="SDAIA" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/orderfull.png" alt="Orderful" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/jack-in-the-box.png" alt="Jack in the Box" loading="lazy"></li>
 </ul>
 <ul class="lp-marquee-track" aria-hidden="true">
 <li><img src="assets/img/logos/leaders/google.png" alt="Google" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/meta.png" alt="Meta" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/amazon.png" alt="Amazon" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/microsoft.png" alt="Microsoft" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/walmart.png" alt="Walmart" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/home-depot.png" alt="The Home Depot" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/hbo-max.png" alt="HBO Max" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/tripadvisor.png" alt="Tripadvisor" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/linkedin.png" alt="LinkedIn" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/salesforce.png" alt="Salesforce" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/adobe.png" alt="Adobe" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/oracle.png" alt="Oracle" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/ibm.png" alt="IBM" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/cisco.png" alt="Cisco" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/paypal.png" alt="PayPal" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/visa.png" alt="Visa" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/shopify.png" alt="Shopify" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/airbnb.png" alt="Airbnb" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/snowflake.png" alt="Snowflake" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/databricks.png" alt="Databricks" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/figma.png" alt="Figma" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/nike.png" alt="Nike" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/coca-cola.png" alt="Coca-Cola" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/jpmorgan-chase.png" alt="JPMorgan Chase" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/bank-of-america.png" alt="Bank of America" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/wells-fargo.png" alt="Wells Fargo" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/deloitte.png" alt="Deloitte" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/accenture.png" alt="Accenture" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/mckinsey.png" alt="McKinsey & Company" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/chime.png" alt="Chime" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/kraft-group.png" alt="The Kraft Group" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/sadaia.png" alt="SDAIA" loading="lazy"></li>
-<li><img src="assets/img/logos/leaders/orderfull.png" alt="Orderful" loading="lazy"></li>
 <li><img src="assets/img/logos/leaders/jack-in-the-box.png" alt="Jack in the Box" loading="lazy"></li>
 </ul>
 </div>
-<p class="lp-proof">Rated <b>4.9</b> from <b>460</b> ratings on <a href="https://maven.com/boring-bot">Maven</a> · <b>18.5K</b> subscribers · <b>1,500+</b> engineers and PMs taught online</p>
+<div class="lp-marquee lp-marquee--rev" aria-hidden="true">
+<ul class="lp-marquee-track">
+<li><img src="assets/img/logos/leaders/meta.png" alt="Meta" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/walmart.png" alt="Walmart" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/tripadvisor.png" alt="Tripadvisor" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/adobe.png" alt="Adobe" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/cisco.png" alt="Cisco" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/shopify.png" alt="Shopify" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/databricks.png" alt="Databricks" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/coca-cola.png" alt="Coca-Cola" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/wells-fargo.png" alt="Wells Fargo" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/mckinsey.png" alt="McKinsey & Company" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/sadaia.png" alt="SDAIA" loading="lazy"></li>
+</ul>
+<ul class="lp-marquee-track" aria-hidden="true">
+<li><img src="assets/img/logos/leaders/meta.png" alt="Meta" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/walmart.png" alt="Walmart" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/tripadvisor.png" alt="Tripadvisor" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/adobe.png" alt="Adobe" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/cisco.png" alt="Cisco" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/shopify.png" alt="Shopify" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/databricks.png" alt="Databricks" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/coca-cola.png" alt="Coca-Cola" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/wells-fargo.png" alt="Wells Fargo" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/mckinsey.png" alt="McKinsey & Company" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/sadaia.png" alt="SDAIA" loading="lazy"></li>
+</ul>
+</div>
+<div class="lp-marquee" aria-hidden="true">
+<ul class="lp-marquee-track">
+<li><img src="assets/img/logos/leaders/amazon.png" alt="Amazon" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/home-depot.png" alt="The Home Depot" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/linkedin.png" alt="LinkedIn" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/oracle.png" alt="Oracle" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/paypal.png" alt="PayPal" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/airbnb.png" alt="Airbnb" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/figma.png" alt="Figma" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/jpmorgan-chase.png" alt="JPMorgan Chase" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/deloitte.png" alt="Deloitte" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/chime.png" alt="Chime" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/orderfull.png" alt="Orderful" loading="lazy"></li>
+</ul>
+<ul class="lp-marquee-track" aria-hidden="true">
+<li><img src="assets/img/logos/leaders/amazon.png" alt="Amazon" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/home-depot.png" alt="The Home Depot" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/linkedin.png" alt="LinkedIn" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/oracle.png" alt="Oracle" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/paypal.png" alt="PayPal" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/airbnb.png" alt="Airbnb" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/figma.png" alt="Figma" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/jpmorgan-chase.png" alt="JPMorgan Chase" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/deloitte.png" alt="Deloitte" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/chime.png" alt="Chime" loading="lazy"></li>
+<li><img src="assets/img/logos/leaders/orderfull.png" alt="Orderful" loading="lazy"></li>
+</ul>
+</div>
+<p class="lp-proof">Rated <b>4.9</b> from <b>460</b> ratings on <a href="https://maven.com/boring-bot">Maven</a> · <b>18.5K</b> learners in free lightning lessons · <b>1,500+</b> engineers and PMs taught online</p>
 </section>
 
 <section class="lp-section lp-video" id="why">
 <div>
-<span class="lp-kicker">2 min 24 s</span>
+<span class="lp-kicker">2 min 34 s</span>
 <h2 class="lp-h2">Why this <em>course</em></h2>
 <p class="lp-lead">Four sections, ten chapters, eight projects, one capstone, and what you'll be able to do at the end.</p>
-<p class="lp-small">Draft: Hamza's own recording will replace this version.</p>
 </div>
 <video controls preload="metadata" poster="assets/video/welcome-poster.jpg"><source src="assets/video/welcome.mp4" type="video/mp4"></video>
 </section>
 
-<section class="lp-section" id="watch-the-agent-grow">
-<span class="lp-kicker">Interactive</span>
-<h2 class="lp-h2">Watch the agent <em>grow</em></h2>
-<p class="lp-lead">One agent, built up a chapter at a time. Tap a chapter.</p>
-<div class="grow" data-grow></div>
+<section class="lp-band">
+<div>
+<span class="lp-kicker">The problem</span>
+<h2 class="lp-h2">Most people learn agents <em>in fragments.</em></h2>
+<p class="lp-lead">This course puts it in one place, in order: one agent, built up a chapter at a time, until it's a team you can test, trace and trust with real money.</p>
+</div>
+<ul class="lp-frags">
+<li>A reel that says RAG is dead.</li>
+<li>A thread you bookmarked and never read.</li>
+<li>A repo you cloned and never ran.</li>
+<li>A demo that broke on real data.</li>
+<li>A framework that changed last week.</li>
+</ul>
+</section>
+
+<section class="lp-section" id="curriculum">
+<span class="lp-kicker">Curriculum</span>
+<h2 class="lp-h2">Four weeks. <em>One section a week.</em></h2>
+<p class="lp-lead">Ten chapters in four sections. A new section opens each week, and every chapter ends with a project for your GitHub.</p>
+
+<div class="wk">
+<div class="wk-head"><span class="wk-n">Week 1</span><span class="wk-pill wk-pill--open">Open now</span></div>
+<h3 class="wk-t">Build one agent</h3>
+<ul class="wk-list">
+<li><a href="chapters/01-foundations/index.html"><b>1</b>Foundations</a><span>What an LLM is, your first call, your first tool.</span></li>
+<li><a href="chapters/02-harness-engineering/index.html"><b>2</b>Harness Engineering</a><span>Context, tools and a loop: a working agent.</span></li>
+<li><a href="chapters/03-loop-engineering/index.html"><b>3</b>Loop Engineering</a><span>Let it move money, safely.</span></li>
+</ul>
+<p class="wk-out"><b>You leave with</b> a support agent that looks up orders and issues refunds, with tests, traces and evals.</p>
+</div>
+
+<div class="wk">
+<div class="wk-head"><span class="wk-n">Week 2</span><span class="wk-pill">Opens week 2</span></div>
+<h3 class="wk-t">What it knows and what it can do</h3>
+<ul class="wk-list">
+<li><a href="chapters/04-context-engineering.html"><b>4</b>Context Engineering</a><span>The right page, every time.</span></li>
+<li><a href="chapters/05-tool-design.html"><b>5</b>Tool Design</a><span>Tools a model can't misuse, over MCP.</span></li>
+<li><a href="chapters/06-memory-architecture.html"><b>6</b>Memory Architecture</a><span>Remember, expire, forget on request.</span></li>
+</ul>
+<p class="wk-out"><b>You leave with</b> an agent that reads the right policy, calls tools over MCP and remembers customers within limits.</p>
+</div>
+
+<div class="wk">
+<div class="wk-head"><span class="wk-n">Week 3</span><span class="wk-pill">Opens week 3</span></div>
+<h3 class="wk-t">From one agent to a team</h3>
+<ul class="wk-list">
+<li><a href="chapters/07-orchestration-patterns.html"><b>7</b>Orchestration Patterns</a><span>From one agent to a team.</span></li>
+<li><a href="chapters/08-guardrails-and-human-approval.html"><b>8</b>Guardrails &amp; Human Approval</a><span>Rules in code, and a person signs off on the risky calls.</span></li>
+</ul>
+<p class="wk-out"><b>You leave with</b> a support team of agents that hand work to each other, can't be talked out of the rules, and wait for a person on large refunds.</p>
+</div>
+
+<div class="wk">
+<div class="wk-head"><span class="wk-n">Week 4</span><span class="wk-pill">Opens week 4</span></div>
+<h3 class="wk-t">Ship it</h3>
+<ul class="wk-list">
+<li><a href="chapters/09-evals-for-agents.html"><b>9</b>Evals for Agents</a><span>A judge you can trust, in CI.</span></li>
+<li><a href="chapters/10-observability-and-tracing.html"><b>10</b>Observability &amp; Tracing</a><span>Why did the bill double?</span></li>
+<li><a href="chapters/capstone.html"><b>★</b>Capstone</a><span>Ship the whole support team.</span></li>
+</ul>
+<p class="wk-out"><b>You leave with</b> the whole support team, evaluated in CI, with a trace of every step.</p>
+</div>
 </section>
 
 <section class="lp-section">
@@ -144,50 +203,16 @@ hide:
 <div class="lp-step"><span class="lp-step-n">2</span><b>Try</b><span>break it in the browser</span></div>
 <div class="lp-step"><span class="lp-step-n">3</span><b>Build</b><span>real Python, with tests</span></div>
 <div class="lp-step"><span class="lp-step-n">4</span><b>Prove</b><span>evals and traces</span></div>
-<div class="lp-step"><span class="lp-step-n">5</span><b>Unlock</b><span>pass the check, move on</span></div>
+<div class="lp-step"><span class="lp-step-n">5</span><b>Unlock</b><span>pass the quiz, move on</span></div>
 </div>
-<p class="lp-lead lp-lead--tight">Here's a real one from Chapter 2. The agent can refund money; the payment service is having a bad day. <b>Press Run.</b></p>
-<div class="sim" data-sim="loop-2-1"></div>
-</section>
-
-<section class="lp-section lp-depth">
-<div>
-<span class="lp-kicker">Real engineering, not slides</span>
-<h2 class="lp-h2">You write the <em>code</em></h2>
-<ul class="lp-checks">
-<li>Starter files with TODOs, one build step at a time</li>
-<li>A test for every step: red until you get it right</li>
-<li>Eval cases that run the real model, several times each</li>
-<li>A trace of every model call and tool call, with cost</li>
+<ul class="lp-checks lp-checks--grid">
+<li>Starter files with TODOs</li>
+<li>A test for every build step</li>
+<li>Eval cases on the real model</li>
+<li>A trace of every call, with cost</li>
 <li>A finished solution if you get stuck</li>
-<li>A project per chapter for your GitHub</li>
+<li>Plain Python, no framework</li>
 </ul>
-<p class="lp-small">Chapters 1 and 2 alone: <b>30</b> step tests, <b>16</b> eval cases, plain Python, no framework.</p>
-</div>
-<div class="term" data-term aria-label="A terminal: the step 3 tests fail, then pass after the code is written.">
-<div class="term-bar"><i></i><i></i><i></i><span>chapters/02-loop-engineering</span></div>
-<pre class="term-body"></pre>
-</div>
-</section>
-
-<section class="lp-section">
-<span class="lp-kicker">The path</span>
-<h2 class="lp-h2">Ten concepts, <em>one system</em></h2>
-
-<div class="doors">
-<a class="door door--sand" href="chapters/00-foundations/index.html"><span class="num">0</span><span class="t">Foundations</span><span class="d">What an LLM is, your first call, your first tool.</span><span class="go">Start here →</span></a>
-<a class="door door--mist" href="chapters/01-harness-engineering/index.html"><span class="num">1</span><span class="t">Harness Engineering</span><span class="d">Context, tools and a loop: a working agent.</span><span class="go">Open →</span></a>
-<a class="door door--mist" href="chapters/02-loop-engineering/index.html"><span class="num">2</span><span class="t">Loop Engineering</span><span class="d">Let it move money, safely.</span><span class="go">Open →</span></a>
-<a class="door" href="chapters/03-context-engineering.html"><span class="num">3</span><span class="t">Context Engineering</span><span class="d">The right page, every time.</span><span class="go soon">Coming soon</span></a>
-<a class="door" href="chapters/04-tool-design.html"><span class="num">4</span><span class="t">Tool Design</span><span class="d">Tools a model can't misuse, over MCP.</span><span class="go soon">Coming soon</span></a>
-<a class="door" href="chapters/05-memory-architecture.html"><span class="num">5</span><span class="t">Memory Architecture</span><span class="d">Remember, expire, forget on request.</span><span class="go soon">Coming soon</span></a>
-<a class="door door--slate" href="chapters/06-orchestration-patterns.html"><span class="num">6</span><span class="t">Orchestration Patterns</span><span class="d">From one agent to a team.</span><span class="go soon">Coming soon</span></a>
-<a class="door door--slate" href="chapters/07-guardrails-and-permissions.html"><span class="num">7</span><span class="t">Guardrails &amp; Permissions</span><span class="d">Injection-proof, rules in code.</span><span class="go soon">Coming soon</span></a>
-<a class="door door--slate" href="chapters/08-evals-for-agents.html"><span class="num">8</span><span class="t">Evals for Agents</span><span class="d">A judge you can trust, in CI.</span><span class="go soon">Coming soon</span></a>
-<a class="door door--slate" href="chapters/09-human-in-the-loop-design.html"><span class="num">9</span><span class="t">Human-in-the-Loop</span><span class="d">Approvals, handoffs, review queues.</span><span class="go soon">Coming soon</span></a>
-<a class="door door--slate" href="chapters/10-observability-and-tracing.html"><span class="num">10</span><span class="t">Observability &amp; Tracing</span><span class="d">Why did the bill double?</span><span class="go soon">Coming soon</span></a>
-<a class="door door--coral" href="chapters/capstone.html"><span class="num">★</span><span class="t">Capstone</span><span class="d">Ship the whole support team.</span><span class="go soon">Coming soon</span></a>
-</div>
 </section>
 
 <section class="lp-section lp-voices">
@@ -195,27 +220,61 @@ hide:
 <h2 class="lp-h2">1,500+ people have <em>learned with Hamza</em></h2>
 <div class="lp-voice-grid">
 <figure class="lp-voice">
+<blockquote><p>Hamza and the team have put together a valuable course for anyone looking to understand AI and translate emerging technologies into practical solutions. The hands-on approach helps bridge the gap between theory and real-world execution.</p></blockquote>
+<figcaption><img src="assets/img/people/rohit.jpg" alt="" width="44" height="44" loading="lazy"><span class="who"><b>Rohit</b><span>Senior Product Manager · Salesforce</span><a href="https://maven.com/boring-bot">on Maven ↗</a></span></figcaption>
+</figure>
+<figure class="lp-voice">
+<blockquote><p>This AI Forward Deployed Engineer (FDE) course is exceptional. It perfectly bridges the gap between fundamental concepts and advanced AI engineering, making complex architectures incredibly accessible.</p></blockquote>
+<figcaption><img src="assets/img/people/ashish.jpg" alt="" width="44" height="44" loading="lazy"><span class="who"><b>Ashish</b><span>Senior Technical Consultant · Salesforce</span><a href="https://maven.com/boring-bot">on Maven ↗</a></span></figcaption>
+</figure>
+<figure class="lp-voice">
+<blockquote><p>I've walked away with powerful mental models and actionable insights that I am actively implementing in my work. Highly recommended for anyone looking to genuinely transform how they think and build.</p></blockquote>
+<figcaption><img src="assets/img/people/pallav.jpg" alt="" width="44" height="44" loading="lazy"><span class="who"><b>Pallav</b><span>Software Engineer MTS · Salesforce</span><a href="https://maven.com/boring-bot">on Maven ↗</a></span></figcaption>
+</figure>
+<figure class="lp-voice">
 <blockquote><p>In my journey to get better at agent building, I took Hamza Farooq and Aishwarya Ashok's fantastic course, Agentic AI for Product Managers. They inspired me to pursue the Claude Certified Architect.</p></blockquote>
-<figcaption><b>Shaalin Parekh</b><a href="https://lnkd.in/p/eFpGZwcB">on LinkedIn ↗</a></figcaption>
+<figcaption><img src="assets/img/people/shaalin.jpg" alt="" width="44" height="44" loading="lazy"><span class="who"><b>Shaalin Parekh</b><span>Agentic AI for Product Managers</span><a href="https://lnkd.in/p/eFpGZwcB">on LinkedIn ↗</a></span></figcaption>
 </figure>
 <figure class="lp-voice">
 <blockquote><p>A remarkably comprehensive review of the Claude Certified Architect course. The material is powerful, and the coverage of the content is absolute top-tier.</p></blockquote>
-<figcaption><b>Asad Siddiqui</b><a href="https://www.linkedin.com/in/asadsiddiqi/">on LinkedIn ↗</a></figcaption>
+<figcaption><img src="assets/img/people/asad.jpg" alt="" width="44" height="44" loading="lazy"><span class="who"><b>Asad Siddiqui</b><span>Claude Certified Architect prep</span><a href="https://www.linkedin.com/in/asadsiddiqi/">on LinkedIn ↗</a></span></figcaption>
 </figure>
 <figure class="lp-voice">
-<blockquote><p>If you want to ship production systems, not demos, this is the course.</p></blockquote>
-<figcaption><b>Kurt</b><span>Product leader and consultant</span></figcaption>
+<blockquote><p>Hamza Farooq's mock practice test, to assess my starting level and identify weak areas. Don't treat this as a memorization-heavy certification.</p></blockquote>
+<figcaption><img src="assets/img/people/jayita.jpg" alt="" width="44" height="44" loading="lazy"><span class="who"><b>Jayita Chatterjee</b><span>Claude Certified Architect prep</span><a href="https://www.linkedin.com/posts/jayitachatterjee_how-i-prepared-for-the-claude-certified-activity-7498774839013437440-B2Zh">on LinkedIn ↗</a></span></figcaption>
 </figure>
 </div>
 <p class="lp-small">4.9 from 460 ratings on Maven. <a href="https://maven.com/boring-bot">Read the reviews ↗</a></p>
 </section>
 
 <section class="lp-section lp-team" id="team">
-<div class="lp-team-photo"><img src="assets/img/team/hamza-photo.jpg" alt="Hamza Farooq" width="320" height="320"></div>
+<div class="lp-team-photo"><div class="lp-art-stack lp-art-stack--round" data-halftone="assets/img/team/hamza-portrait.jpg" data-srcw="600" data-cell="12" data-radius="110" data-mode="flat"><img src="assets/img/team/hamza-halftone.webp" alt="Hamza Farooq" width="600" height="600"></div></div>
 <div>
 <span class="lp-kicker">The team behind it</span>
 <h2 class="lp-h2">Built by people who <em>ship agents</em></h2>
-<p class="lp-lead"><b>Hamza Farooq</b> founded <a href="https://traversaal.ai">Traversaal.ai</a>, teaches as an adjunct professor at UCLA and UMN, and created <a href="https://fdebench.ai">FDEBench</a>. Before that he built machine learning systems at Google and Walmart, over 15 years across seven countries.</p>
+<p class="lp-lead"><a class="lp-name" href="https://www.linkedin.com/in/hamzafarooq/"><b>Hamza Farooq</b></a> founded <a href="https://traversaal.ai">Traversaal.ai</a>, teaches as an adjunct professor at UCLA and UMN, and created <a href="https://fdebench.ai">FDEBench</a>. Before that he built machine learning systems at Google and Walmart, over 15 years across seven countries.</p>
+<div class="lp-team-logos">
+<span class="lp-strip-label lp-team-logos-label">// Where Hamza has built, written and taught</span>
+<ul class="lp-logos lp-logos--team">
+<li class="l-google"><img src="assets/img/logos/google.svg" width="272" height="92" alt="Google"></li>
+<li class="l-walmart"><img src="assets/img/logos/walmart.svg" width="265" height="50" alt="Walmart"></li>
+<li class="l-ucla"><img src="assets/img/logos/ucla.svg" width="250" height="82" alt="UCLA"></li>
+<li class="l-umn"><img src="assets/img/logos/umn.png" width="799" height="205" alt="University of Minnesota"></li>
+<li class="l-manning"><a href="https://www.manning.com/books/build-an-advanced-rag-application-from-scratch" title="Build an Advanced RAG Application (From Scratch), Manning"><img src="assets/img/logos/manning.svg" width="57" height="40" alt=""><span>MANNING</span></a></li>
+<li class="l-packt"><a href="https://www.amazon.com/dp/1808820797" title="Forward Deployed Engineering Playbook, Packt"><img src="assets/img/logos/packt.png" width="424" height="153" alt="Packt"></a></li>
+</ul>
+</div>
+<div class="lp-books">
+<a class="lp-book" href="https://www.amazon.com/dp/1808820797"><span class="lp-book-pub">Packt</span><b>Forward Deployed Engineering Playbook</b><span class="lp-book-go">Get it on Amazon ↗</span></a>
+<a class="lp-book" href="https://www.manning.com/books/build-an-advanced-rag-application-from-scratch"><span class="lp-book-pub">Manning · early access</span><b>Build an Advanced RAG Application (From Scratch)</b><span class="lp-book-go">Read on Manning ↗</span></a>
+<a class="lp-book" href="https://traversaal.ai/academy/books/claude-code-a-practitioners-approach"><span class="lp-book-pub">Free web book</span><b>Claude Code: A Practitioner's Approach</b><span class="lp-book-go">Read it free ↗</span></a>
+</div>
+<div class="lp-connect">
+<a class="lp-connect-li" href="https://www.linkedin.com/in/hamzafarooq/">Connect on LinkedIn ↗</a>
+<a href="https://github.com/hamzafarooq">GitHub ↗</a>
+<a href="https://maven.com/boring-bot">Maven ↗</a>
+<a href="https://www.youtube.com/playlist?list=PLYqzmxXfTr4Q">FDE Build Series ↗</a>
+</div>
 <p class="lp-quote"><b>Why free?</b> There's a lot of noise about agents. This course is meant to be one clear voice: how to build them, and how to know they work.</p>
 <div class="lp-lens">
 <div><b>Product</b><span>what to build, and whether it should be an agent</span></div>
@@ -224,6 +283,16 @@ hide:
 </div>
 <p class="lp-small">All three together is what a forward deployed engineer does. Every chapter teaches through all three.</p>
 </div>
+</section>
+
+<section class="lp-section lp-faq" id="faq">
+<span class="lp-kicker">Questions</span>
+<h2 class="lp-h2">Before you <em>start</em></h2>
+<details><summary>Is it really free?</summary><p>Yes. No sign-up. The code is Apache-2.0 and the lessons are CC BY-NC 4.0, all on GitHub.</p></details>
+<details><summary>Who is it for?</summary><p>Software engineers, product managers and anyone who can read a little Python. Chapter 1 starts from what an LLM is.</p></details>
+<details><summary>What do I need?</summary><p>A computer with Python 3.10 or newer and a model API key. The <a href="setup.html">setup page</a> walks you through it.</p></details>
+<details><summary>When do new sections open?</summary><p>Week 1 is open now. A new section opens each week until all ten chapters and the capstone are out.</p></details>
+<details><summary>Do I need a framework?</summary><p>No. Everything is plain Python, so you can see every part of the agent.</p></details>
 </section>
 
 <section class="lp-cta">

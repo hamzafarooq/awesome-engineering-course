@@ -4,8 +4,8 @@ A tool has two halves:
   1. a definition the model reads (name, description, input schema), and
   2. a Python function the harness runs when the model asks for it.
 
-Chapter 1 uses the first three tools. Chapter 2 adds the first tool that
-changes something (issue_refund). Chapter 4 redesigns all of them.
+Chapter 2 uses the first three tools. Chapter 3 adds the first tool that
+changes something (issue_refund). Chapter 5 redesigns all of them.
 """
 
 from __future__ import annotations
@@ -116,7 +116,7 @@ def _search_help(query: str) -> list[dict]:
     """Deliberately naive keyword search over every page, archive included.
 
     It returns whole pages, ranks by word overlap and doesn't know which pages
-    are out of date. Chapter 3 replaces it.
+    are out of date. Chapter 4 replaces it.
     """
     words = set(re.findall(r"[a-z]{3,}", query.lower()))
     scored = []

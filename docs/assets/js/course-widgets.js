@@ -55,7 +55,7 @@
 
   /* ------------------------------------------------------------- simulators */
 
-  // Section 2.1: the naive loop vs the checked loop, on two tickets and three payment-service days.
+  // Section 3.1: the naive loop vs the checked loop, on two tickets and three payment-service days.
   const LOOP_2_1 = (() => {
     const lookup02 = { k: "tool", t: "lookup_order(ORD-10422)", r: "delivered Nov 5 · $89.00", s: "ok" };
     const policy = { k: "tool", t: "search_help(\"damaged on arrival\")", r: "refund if reported within 48 h", s: "ok" };
@@ -126,7 +126,7 @@
       controls: [
         { key: "ticket", label: "Ticket", options: [["T-02", "T-02 · cracked blender · $89"], ["T-03", "T-03 · broken chairs · $438"]] },
         { key: "fault", label: "Payment service", options: [["ok", "Working"], ["timeout", "Times out after paying"], ["down", "Down for a moment"]] },
-        { key: "loop", label: "Loop", options: [["naive", "Chapter 1 loop"], ["checked", "With this chapter's checks"]] },
+        { key: "loop", label: "Loop", options: [["naive", "Chapter 2 loop"], ["checked", "With this chapter's checks"]] },
       ],
       defaults: { ticket: "T-02", fault: "timeout", loop: "naive" },
       scenario: c => {
@@ -267,7 +267,7 @@
           "The refund tool has a bug",
         ],
         answer: 1,
-        why: "A timeout is ambiguous, so the model guessed. And the Chapter 1 loop sends whatever the model writes last, unchecked.",
+        why: "A timeout is ambiguous, so the model guessed. And the Chapter 2 loop sends whatever the model writes last, unchecked.",
       },
       {
         q: "The agent promised \"a person will follow up\". What makes that promise true?",

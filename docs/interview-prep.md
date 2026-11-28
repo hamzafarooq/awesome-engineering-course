@@ -9,7 +9,7 @@ This page is optional. The course teaches you to build agents; if you're also pr
 
 For hundreds more questions with full rubrics, see [FDEBench](https://fdebench.ai).
 
-## Chapter 1: Harness Engineering
+## Chapter 2: Harness Engineering
 
 ??? question "What is an agent harness, and what does it add over a well-engineered single prompt?"
     **What a strong answer covers:** the harness is everything around the model, in three parts: the context it sees on each call (system prompt, user message, tool descriptions, conversation, tool results), the tools it can ask for, and the loop that runs them, sets limits and keeps records. A prompt can only produce text from what's in it; a harness lets the model act and iterate, adds control (limits, validation, error handling, permissions in code) and adds evidence (traces, evals). It costs more calls per task, so it's worth it when the task needs live data or actions. Full rubric on [FDEBench](https://fdebench.ai/q/what-is-an-agent-harness-and-what-specifically-does-it-add-o-bank-134.html).
@@ -26,7 +26,7 @@ For hundreds more questions with full rubrics, see [FDEBench](https://fdebench.a
 ??? question "Walk me through the request path for a conversational AI product serving hundreds of millions of users."
     **What a strong answer covers:** client to gateway (auth, rate limits), to the service that builds context (history, retrieval, tools), to model serving, and back as a stream; where state lives; which parts need special infrastructure; where you measure latency, tokens and cost. Full rubric on [FDEBench](https://fdebench.ai/q/walk-me-through-the-request-path-for-a-conversational-ai-pro-bank-116.html).
 
-## Chapter 2: Loop Engineering
+## Chapter 3: Loop Engineering
 
 ??? question "Your agent told a customer their refund was issued, but no refund was made. How do you stop that from happening again?"
     **What a strong answer covers:** the loop trusted the model's final message. Make every write return a receipt from the system that did it; check the reply's claims against the receipts before sending, in code, with one rewrite and then a hand-off; measure the mismatch rate with evals over several runs, using a check that's separate from the one in the agent; read the traces of failures to find missed wordings. A stronger system prompt alone isn't a fix.

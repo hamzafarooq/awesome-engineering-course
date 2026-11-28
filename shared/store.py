@@ -37,7 +37,7 @@ def reset() -> None:
     _state.update(copy.deepcopy(_SEED))
     _state["actions"] = []  # every write the agent makes: refunds, holds, escalations
     _state["receipts"] = {}  # idempotency key -> refund receipt, so a retried refund isn't paid twice
-    _state["faults"] = []  # payment-service failures to simulate (Chapter 2)
+    _state["faults"] = []  # payment-service failures to simulate (Chapter 3)
 
 
 def inject_fault(kind: str, times: int = 1) -> None:

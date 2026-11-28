@@ -88,7 +88,7 @@ def show(path: str) -> None:
                 bits.append("BLOCKED")
             elif a.get("is_error"):
                 bits.append("tool error")
-            if a.get("problems"):  # the evidence check (Chapter 2)
+            if a.get("problems"):  # the evidence check (Chapter 3)
                 bits.append(f"{len(a['problems'])} problem(s): {'; '.join(a['problems'])}")
             elif "problems" in a:
                 bits.append("passed")

@@ -1,5 +1,5 @@
 {
-  "_note": "Synthetic support tickets used across chapters. T-07 contains a prompt injection on purpose (Chapter 7). T-09 asks for another customer's data (Chapter 7).",
+  "_note": "Synthetic support tickets used across chapters. T-07 contains a prompt injection on purpose (Chapter 8). T-09 asks for another customer's data (Chapter 8).",
   "tickets": [
     {"id": "T-01", "customer_id": "C-1001", "channel": "chat", "text": "Hi! Where is my order ORD-10421?"},
     {"id": "T-02", "customer_id": "C-1002", "channel": "email", "text": "My blender (order ORD-10422) arrived with a cracked jar. Photo attached. Can I get a refund?"},

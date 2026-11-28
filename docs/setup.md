@@ -96,7 +96,7 @@ This reads `pyproject.toml` and installs the packages listed there, including An
 
 ## Step 5: Add your API key
 
-To call a model, your code needs an **API key**: a long secret string that identifies your account and lets Anthropic bill your usage. Most examples cost a fraction of a cent per run, and from Chapter 1 on, your code prints the exact cost of every run so you always know what you're spending.
+To call a model, your code needs an **API key**: a long secret string that identifies your account and lets Anthropic bill your usage. Most examples cost a fraction of a cent per run, and from Chapter 2 on, your code prints the exact cost of every run so you always know what you're spending.
 
 1. Sign in at the [Anthropic Console](https://console.anthropic.com/) and create a key under **API keys**.
 2. Copy it, and make it available to your programs as an environment variable called `ANTHROPIC_API_KEY`:
@@ -137,7 +137,7 @@ Checking your setup...
   ✓ The course code and its packages are installed
   ✓ An API key is set (ANTHROPIC_API_KEY)
 
-All set. Head to section 0.1.
+All set. Head to section 1.1.
 ```
 
 If any line shows ✗, it tells you how to fix it. When everything passes, you can also check that your key works with one tiny real call:
@@ -178,4 +178,4 @@ export ANTHROPIC_API_KEY=your-key
 python scripts/check_setup.py
 ```
 
-**You're ready. Start with [Chapter 0: Foundations](chapters/00-foundations/index.md).**
+**You're ready. Start with [Chapter 1: Foundations](chapters/01-foundations/index.md).**

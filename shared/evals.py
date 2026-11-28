@@ -6,7 +6,7 @@ agent's words and its actions can disagree.
 
     {"id": "order-status",
      "ticket": "T-01",                      # or {"customer_id": ..., "text": ...}
-     "faults": [],                          # optional: payment failures to simulate (Chapter 2)
+     "faults": [],                          # optional: payment failures to simulate (Chapter 3)
      "checks": [{"type": "tool_called", "name": "lookup_order"},
                 {"type": "says", "any": ["ORD-10421", "November 8"]}]}
 
@@ -49,7 +49,7 @@ def ticket(case: dict) -> dict:
 
 # ---------- checks ----------
 
-# Used by the "words_match_records" check (Chapter 2). These patterns are kept
+# Used by the "words_match_records" check (Chapter 3). These patterns are kept
 # separate from any agent's own evidence check on purpose: an eval shouldn't
 # grade an agent with the same code it's testing.
 _SAYS_REFUNDED = re.compile(
