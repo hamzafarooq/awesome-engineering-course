@@ -119,7 +119,7 @@ hide:
 <li><img src="assets/img/logos/leaders/orderfull.png" alt="Orderful" loading="lazy"></li>
 </ul>
 </div>
-<p class="lp-proof">Rated <b>4.9</b> from <b>460</b> ratings on <a href="https://maven.com/boring-bot">Maven</a> · <b>20K+</b> learners</p>
+<p class="lp-proof"><b>20K+</b> learners</p>
 </section>
 
 <section class="lp-section lp-video" id="why">
