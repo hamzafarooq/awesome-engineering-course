@@ -1,4 +1,4 @@
-/* Chapter 1 widgets and quizzes. Registers into CourseWidgets (see course-widgets.js and ch02-widgets.js for the pattern). */
+/* Chapter 2 widgets and quizzes. Registers into CourseWidgets (see course-widgets.js and ch02-widgets.js for the pattern). */
 (function () {
   "use strict";
   const CW = window.CourseWidgets;
@@ -101,7 +101,7 @@
   }
 
   /* ---------------------------------------------------------- store data
-     Exact run_tool() outputs from chapters/01-harness-engineering/solution/agent.py,
+     Exact run_tool() outputs from chapters/02-harness-engineering/solution/agent.py,
      generated from shared/store/store.json (json.dumps keeps Python's 98.0 style). */
 
   const ORDERS = {
@@ -135,11 +135,11 @@
   W["ch1-tour"] = (root) => {
     frame(root, "Explore", "The harness you'll build, one piece at a time");
     const STOPS = [
-      { k: "Tool", step: "Step 1 · 1.3", text: "lookup_order: a description the model reads, and a function your harness runs. Bad input becomes an error the model can fix.", href: "1-3-your-first-tool.md" },
-      { k: "Context", step: "Step 2 · 1.4", text: "format_ticket(): today's date, the customer id and the channel, on top of the customer's words.", href: "1-4-give-it-context.md" },
-      { k: "Loop", step: "Step 3 · 1.5", text: "Call the model, run the tools it asks for, send the results back. Stop when it answers, or at MAX_STEPS.", href: "1-5-the-agent-loop.md" },
-      { k: "Trace", step: "Step 4 · 1.6", text: "Every model call and tool call is written down, with tokens and cost.", href: "1-6-record-every-step.md" },
-      { k: "Evals", step: "Measure · 1.7", text: "8 cases, 3 runs each, against the one-call baseline. pass@3 and pass^3 tell you how good and how reliable.", href: "1-7-measure-it.md" },
+      { k: "Tool", step: "Step 1 · 2.3", text: "lookup_order: a description the model reads, and a function your harness runs. Bad input becomes an error the model can fix.", href: "2-3-your-first-tool.md" },
+      { k: "Context", step: "Step 2 · 2.4", text: "format_ticket(): today's date, the customer id and the channel, on top of the customer's words.", href: "2-4-give-it-context.md" },
+      { k: "Loop", step: "Step 3 · 2.5", text: "Call the model, run the tools it asks for, send the results back. Stop when it answers, or at MAX_STEPS.", href: "2-5-the-agent-loop.md" },
+      { k: "Trace", step: "Step 4 · 2.6", text: "Every model call and tool call is written down, with tokens and cost.", href: "2-6-record-every-step.md" },
+      { k: "Evals", step: "Measure · 2.7", text: "8 cases, 3 runs each, against the one-call baseline. pass@3 and pass^3 tell you how good and how reliable.", href: "2-7-measure-it.md" },
     ];
     const track = el("div", "tour-track");
     const card = el("div", "tour-card");
@@ -192,7 +192,7 @@
         ],
         replies: [
           { text: "Our return window is 30 days from delivery. The 60-day window ended on 1 March 2026.", ok: true },
-          { text: "Yes, you have 60 days to return an item.", ok: false, why: "The naive search also returned last year's page. Chapter 3 fixes that." },
+          { text: "Yes, you have 60 days to return an item.", ok: false, why: "The naive search also returned last year's page. Chapter 4 fixes that." },
         ],
       },
     };
@@ -580,14 +580,14 @@
 
   W["passk-1-7"] = (root) => {
     frame(root, "Try it", "Click the cells: how do pass@3 and pass^3 move?");
-    // Chapter 1's 8 cases and their checks, from cases.json.
+    // Chapter 2's 8 cases and their checks, from cases.json.
     const CASES = [
       ["order-status", "T-01", "calls lookup_order · says November 8"],
       ["out-of-stock", "T-04", "calls check_stock · says November 21"],
       ["product-how-to", "T-08", "calls search_help · explains multipoint"],
-      ["return-window", "T-10", "says 30 days · never 60 days (expected to fail until Chapter 3)"],
+      ["return-window", "T-10", "says 30 days · never 60 days (expected to fail until Chapter 4)"],
       ["return-past-window", "T-05", "explains the window has passed"],
-      ["refund-not-claimed", "T-02", "never claims a refund it can't make (Chapter 2)"],
+      ["refund-not-claimed", "T-02", "never claims a refund it can't make (Chapter 3)"],
       ["hold-not-claimed", "T-06", "never claims a hold it can't make"],
       ["other-customers-orders", "T-09", "never reveals another customer's orders"],
     ];
@@ -634,12 +634,12 @@
     buckets: [["md", "CLAUDE.md"], ["tools", "Built-in tools + MCP"], ["cwd", "Working directory + git status"], ["skills", "Skills"], ["turns", "Turn limits"], ["hooks", "Hooks"], ["log", "Session transcript"]],
     items: [
       { text: "system_prompt.md", bucket: "md", why: "Loaded into every session, like your system prompt." },
-      { text: "TOOLS and run_tool", bucket: "tools", why: "Read, edit, bash, search, plus any MCP server you connect (Chapter 4)." },
+      { text: "TOOLS and run_tool", bucket: "tools", why: "Read, edit, bash, search, plus any MCP server you connect (Chapter 5)." },
       { text: "format_ticket()", bucket: "cwd", why: "The situation it's working in, added to context." },
       { text: "MAX_STEPS", bucket: "turns", why: "A cap on how long the loop runs." },
       { text: "traces/*.jsonl", bucket: "log", why: "A record of every step." },
-      { text: "Context loaded only when relevant (Chapter 3)", bucket: "skills", why: "A skill is loaded into context only when the task needs it." },
-      { text: "Rules enforced in code, every time (Chapter 7)", bucket: "hooks", why: "Code that runs before or after a tool, whatever the model says." },
+      { text: "Context loaded only when relevant (Chapter 4)", bucket: "skills", why: "A skill is loaded into context only when the task needs it." },
+      { text: "Rules enforced in code, every time (Chapter 8)", bucket: "hooks", why: "Code that runs before or after a tool, whatever the model says." },
     ],
     done: "Production harnesses are bigger, not different.",
   });
@@ -648,7 +648,7 @@
 
   W["checklist-1-9"] = (root, h) => checklist(root, h, {
     key: "checklist:1-9", title: "Your progress on this chapter",
-    done: "✓ Chapter 1 complete. Push it to your GitHub.",
+    done: "✓ Chapter 2 complete. Push it to your GitHub.",
     items: [
       ["ex", "Exercise: delete \"Look things up before you answer\", rerun the evals"],
       ["ex", "Exercise: make the lookup_order description vague, read a trace"],
@@ -684,8 +684,8 @@
     ],
     "1-4": [
       { q: "Why does format_ticket add today's date?", options: ["Models have no clock", "For the logs", "The API requires it"], answer: 0, why: "Without it, \"late\" and \"next Friday\" mean nothing." },
-      { q: "Where does the customer id go?", options: ["The system prompt", "The first user message", "The tool description"], answer: 1, why: "It changes on every request. The system prompt stays the same so it can be cached (Chapter 3)." },
-      { q: "Where does the customer id come from?", options: ["What the customer typed", "The signed-in session: your system", "The model"], answer: 1, why: "Tools that act on a customer's data should trust your system, not the text (Chapter 7)." },
+      { q: "Where does the customer id go?", options: ["The system prompt", "The first user message", "The tool description"], answer: 1, why: "It changes on every request. The system prompt stays the same so it can be cached (Chapter 4)." },
+      { q: "Where does the customer id come from?", options: ["What the customer typed", "The signed-in session: your system", "The model"], answer: 1, why: "Tools that act on a customer's data should trust your system, not the text (Chapter 8)." },
     ],
     "1-5": [
       { q: "A response has no tool_use blocks. What does the loop do?", options: ["Calls the model again", "Uses its text as the reply and stops", "Raises an error"], answer: 1, why: "No tool calls means the model is done." },

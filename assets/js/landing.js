@@ -13,16 +13,16 @@
   /* ------------------------------------------------------- watch the agent grow */
 
   const CHAPTERS = [
-    { n: 0, t: "Foundations", add: "A model and one tool: it can tell the time.", br: "A model alone can't look anything up.", href: "chapters/00-foundations/index.html" },
-    { n: 1, t: "Harness Engineering", add: "Context, tools and a loop, with a trace of every step.", br: "It guessed a delivery date.", href: "chapters/01-harness-engineering/index.html" },
-    { n: 2, t: "Loop Engineering", add: "Receipts, budgets, an evidence check and safe retries.", br: "It said the refund failed. $89 went out.", href: "chapters/02-loop-engineering/index.html" },
-    { n: 3, t: "Context Engineering", add: "Search that finds the current page, and only what's needed.", br: "It quoted last year's 60-day policy.", href: "chapters/03-context-engineering.html" },
-    { n: 4, t: "Tool Design", add: "Tools the model can't misuse, served over MCP.", br: "It picked the wrong tool for the job.", href: "chapters/04-tool-design.html" },
-    { n: 5, t: "Memory Architecture", add: "Memory that expires on time and forgets on request.", br: "It forgot the customer between messages.", href: "chapters/05-memory-architecture.html" },
-    { n: 6, t: "Orchestration Patterns", add: "A front desk, three specialists and a reviewer.", br: "One agent, far too many rules.", href: "chapters/06-orchestration-patterns.html" },
-    { n: 7, t: "Guardrails & Permissions", add: "Injection defences, with the important rules in code.", br: "A ticket told it to refund everything.", href: "chapters/07-guardrails-and-permissions.html" },
-    { n: 8, t: "Evals for Agents", add: "A golden dataset and a judge you can trust, in CI.", br: "A prompt tweak quietly broke three tickets.", href: "chapters/08-evals-for-agents.html" },
-    { n: 9, t: "Human-in-the-Loop", add: "Approval gates, hand-offs and a review queue.", br: "$438 needs a person, not a guess.", href: "chapters/09-human-in-the-loop-design.html" },
+    { n: 0, t: "Foundations", add: "A model and one tool: it can tell the time.", br: "A model alone can't look anything up.", href: "chapters/01-foundations/index.html" },
+    { n: 1, t: "Harness Engineering", add: "Context, tools and a loop, with a trace of every step.", br: "It guessed a delivery date.", href: "chapters/02-harness-engineering/index.html" },
+    { n: 2, t: "Loop Engineering", add: "Receipts, budgets, an evidence check and safe retries.", br: "It said the refund failed. $89 went out.", href: "chapters/03-loop-engineering/index.html" },
+    { n: 3, t: "Context Engineering", add: "Search that finds the current page, and only what's needed.", br: "It quoted last year's 60-day policy.", href: "chapters/04-context-engineering.html" },
+    { n: 4, t: "Tool Design", add: "Tools the model can't misuse, served over MCP.", br: "It picked the wrong tool for the job.", href: "chapters/05-tool-design.html" },
+    { n: 5, t: "Memory Architecture", add: "Memory that expires on time and forgets on request.", br: "It forgot the customer between messages.", href: "chapters/06-memory-architecture.html" },
+    { n: 6, t: "Orchestration Patterns", add: "A front desk, three specialists and a reviewer.", br: "One agent, far too many rules.", href: "chapters/07-orchestration-patterns.html" },
+    { n: 7, t: "Guardrails & Permissions", add: "Injection defences, with the important rules in code.", br: "A ticket told it to refund everything.", href: "chapters/08-guardrails-and-human-approval.html" },
+    { n: 8, t: "Evals for Agents", add: "A golden dataset and a judge you can trust, in CI.", br: "A prompt tweak quietly broke three tickets.", href: "chapters/09-evals-for-agents.html" },
+    { n: 9, t: "Human-in-the-Loop", add: "Approval gates, hand-offs and a review queue.", br: "$438 needs a person, not a guess.", href: "chapters/08-guardrails-and-human-approval.html" },
     { n: 10, t: "Observability & Tracing", add: "Traces for the whole team, dashboards and alerts.", br: "Why did the bill double?", href: "chapters/10-observability-and-tracing.html" },
   ];
 
@@ -207,7 +207,10 @@
   // This overlay redraws only the dots near the pointer: bigger, and in the colours of
   // the colourised robot, easing back when the pointer moves away.
   function mountHalftone(stack) {
-    const SRC_W = 900, CELL = 6, RADIUS = 110, GROW = 1.6;
+    // default: the dots near the pointer grow and take colour (the hero robot).
+    // data-mode="flat": flat colour squares on a coarser grid, with a gap between them (the team photo).
+    const SRC_W = +(stack.dataset.srcw || 900), CELL = +(stack.dataset.cell || 6), RADIUS = +(stack.dataset.radius || 110), GROW = 1.6;
+    const FLAT = stack.dataset.mode === "flat";
     const img = stack.querySelector("img");
     const canvas = el("canvas"); stack.append(canvas);
     const ctx = canvas.getContext("2d");
@@ -250,6 +253,12 @@
           if (pop[i] < 0.02) { pop[i] = target > 0 ? pop[i] : 0; if (!target) continue; }
           busy = busy || Math.abs(target - pop[i]) > 0.01 || pop[i] > 0.02;
           const f = pop[i] * pop[i] * (3 - 2 * pop[i]);              // smoothstep
+          if (FLAT) {
+            const side = cell * (0.22 + 0.66 * f);
+            ctx.globalAlpha = Math.min(1, 0.25 + 1.1 * f);
+            ctx.fillStyle = rgb[i]; ctx.fillRect(cx - side / 2, cy - side / 2, side, side);
+            continue;
+          }
           const base = Math.max(0.12 + 0.45 * f, 1 - lum[i]) * cell * 0.7;   // pale dots grow too, so their colour shows
           const r = base * (1 + GROW * f);
           ctx.globalAlpha = Math.min(1, 0.15 + f);
