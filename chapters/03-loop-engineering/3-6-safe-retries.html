@@ -1228,24 +1228,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.6 Step 4: safe retries
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="3-6-safe-retries.html" class="md-nav__link md-nav__link--active">
         
   
@@ -1262,36 +1244,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#build-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Build it
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1931,25 +1883,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#build-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Build it
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -1969,6 +1902,12 @@
 
 
 <h1 id="36-step-4-safe-retries">3.6 Step 4: safe retries<a class="headerlink" href="#36-step-4-safe-retries" title="Permanent link">&para;</a></h1>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Retry a payment that timed out without ever paying twice.</p>
+<span class="outcome-meta">1 min clip · 3 min try it · 20 min build · 3 questions</span>
+</div>
+
 <div class="clip" data-period="8.5" role="img" aria-label="A refund times out after paying. The retry carries the same key, and the payment service returns the first receipt instead of paying again.">
 <svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">step 4 of 4 · safe retries</text>
@@ -1986,13 +1925,10 @@
 </div>
 
 <p><span class="build-tag">Build step 4 of 4</span></p>
-<p>Retry <strong>passing</strong> failures (timeouts, brief outages), never <strong>lasting</strong> ones (bad input, over the limit). Retry a write only with an <strong>idempotency key</strong>: the same refund always carries the same key, so the payment service returns the first receipt instead of paying again. Try all nine combinations:</p>
+<p>Retry <strong>passing</strong> failures only, and only with an <strong>idempotency key</strong>. Try all nine combinations:</p>
 <div class="w" data-w="retry-2-6"></div>
 
-<h2 id="build-it">Build it<a class="headerlink" href="#build-it" title="Permanent link">&para;</a></h2>
-<p>Two TODOs in <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py"><code>starter/agent.py</code></a>; <code>run_tool</code> already calls them. Check with <code>pytest -k step4</code>, then <code>pytest</code> (all 18).</p>
-<p><strong>4a. <code>refund_key()</code>:</strong> ticket id + order id (stripped, upper-case) + amount with two decimals → <code>T-02:ORD-10422:89.00</code>.</p>
-<p><strong>4b. <code>with_retries(call, safe_to_retry)</code>:</strong> on a <code>TRANSIENT</code> error, wait the next <code>RETRY_DELAYS</code> value and try again, only if <code>safe_to_retry</code>. Re-raise otherwise.</p>
+<p><strong>Build it</strong> in <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py"><code>starter/agent.py</code></a>: <code>refund_key()</code> → <code>T-02:ORD-10422:89.00</code>, and <code>with_retries(call, safe_to_retry)</code>. Check with <code>pytest -k step4</code>, then <code>pytest</code> (all 18).</p>
 <details class="example">
 <summary>Show the solution</summary>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">refund_key</span><span class="p">(</span><span class="n">ticket_id</span><span class="p">,</span> <span class="n">tool_input</span><span class="p">):</span>
@@ -2009,7 +1945,15 @@
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">delay</span><span class="p">)</span>
 </code></pre></div>
 </details>
-<p>Run <code>python starter/agent.py --ticket T-02 --fault timeout_after_commit</code> again: the model never even sees the timeout.</p>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>Without a key, a retry after a timeout can <b>pay twice</b>.</li>
+<li>Retry <b>passing</b> errors (timeouts, brief outages), never lasting ones.</li>
+<li>The key includes the <b>ticket id</b>, so a new ticket can refund again.</li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="2-6"></div>
 
 <p><a class="next-locked-target md-button" href="3-7-measure-it.html">Next: 3.7 Measure it →</a></p>

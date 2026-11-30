@@ -1902,6 +1902,12 @@
 
 
 <h1 id="39-exercises-and-project">3.9 Exercises and project<a class="headerlink" href="#39-exercises-and-project" title="Permanent link">&para;</a></h1>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Make a second action, holding a delivery, as safe as refunds, and prove it with numbers.</p>
+<span class="outcome-meta">1 min clip · 45 min project · 3 questions</span>
+</div>
+
 <div class="clip" data-period="7" role="img" aria-label="A checklist ticks off: hold tool, budget rule, claim pattern, key decision, tests, eval cases, then PROJECT.md is pushed to GitHub.">
 <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">project · make a second action safe</text>
@@ -1914,29 +1920,40 @@
 </svg>
 </div>
 
-<p>Ticket T-06 asks to <strong>hold a delivery</strong>. The store has <code>store.hold_delivery()</code> and <code>shared/tools.py</code> has its definition. Make it as safe as refunds, then prove it. Track it here (saved in your browser):</p>
+<p>Ticket T-06 asks to <strong>hold a delivery</strong>. Track your progress (saved in your browser):</p>
 <div class="w" data-w="checklist-2-9"></div>
 
 <details class="info">
-<summary>Exercise details</summary>
+<summary>Exercises</summary>
 <ul>
 <li><strong>Evidence check:</strong> delete the <code>follow_up</code> pattern and run <code>python run_evals.py --runs 3</code>. Which case shows it?</li>
-<li><strong>Rewrites:</strong> <code>MAX_REWRITES = 0</code>. How many more hand-offs? Worth one extra call?</li>
-<li><strong>Retries:</strong> <code>RETRY_DELAYS = ()</code> and run T-02 with <code>--fault timeout_after_commit</code>. Who cleans up?</li>
-<li><strong>The key:</strong> drop the ticket id from <code>refund_key()</code>. Which real case breaks?</li>
+<li><strong>Rewrites:</strong> <code>MAX_REWRITES = 0</code>. How many more hand-offs?</li>
+<li><strong>Retries:</strong> <code>RETRY_DELAYS = ()</code>, run T-02 with <code>--fault timeout_after_commit</code>. Who cleans up?</li>
+<li><strong>The key:</strong> drop the ticket id from <code>refund_key()</code>. Which case breaks?</li>
 <li><strong>Budgets:</strong> <code>MAX_COST_USD = 0.02</code>. Which cases hit it first?</li>
 </ul>
 </details>
 <details class="info">
 <summary>Project: done when</summary>
-<p><code>pytest</code> passes · the hold cases pass 3/3 · no run claims a hold the store doesn't show · <code>PROJECT.md</code> has real before/after numbers, your answer on keys, and one thing still broken.</p>
-<p><strong>Stretch:</strong> replace the claim patterns with a second model call. What does it catch that patterns miss, and what does it cost per ticket?</p>
+<p><code>pytest</code> passes · the hold cases pass 3/3 · no run claims a hold the store doesn't show · <code>PROJECT.md</code> has real before/after numbers and one thing still broken.</p>
+<p><strong>Stretch:</strong> replace the claim patterns with a second model call. What does it catch, and what does it cost?</p>
 </details>
 <details class="question">
 <summary>Interview practice (optional)</summary>
-<p>Three questions with full answers are on the <a href="../../interview-prep.html">Interview prep</a> page: overclaimed refunds, retrying a timed-out payment, and when a loop should stop.</p>
+<p>Three questions with answers on the <a href="../../interview-prep.html">Interview prep</a> page.</p>
 </details>
-<p><strong>Next chapter: <a href="../04-context-engineering.html">3. Context Engineering</a>.</strong> The help search still returns last year's 60-day policy next to this year's 30-day one.</p>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>Every write tool needs a <b>receipt</b>, a <b>budget</b>, an <b>evidence check</b> and a <b>key</b>.</li>
+<li>A claim with no receipt is held back, not sent.</li>
+<li>Prove it with <b>before and after</b> numbers, not a feeling.</li>
+</ul>
+</div>
+
+<div class="quiz" data-quiz="2-9"></div>
+
+<p><a class="next-locked-target md-button" href="../04-context-engineering.html">Next chapter: 4. Context Engineering →</a></p>
 
 
 

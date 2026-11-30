@@ -1895,7 +1895,7 @@
 <div>
 <p><span class="eyebrow">Chapter 2 · Week 1: Build one agent</span></p>
 <h1 id="harness-engineering">Harness Engineering<a class="headerlink" href="#harness-engineering" title="Permanent link">&para;</a></h1>
-<p class="sub">A model on its own can only write text. Build the code around it (context, tools and a loop) and it becomes a support agent that looks things up and answers correctly. Designing that code is harness engineering.</p>
+<p class="sub">The code around a model (context, tools and a loop) is what makes it an agent.</p>
 <ul class="facts">
 <li><b>9</b> short sections</li>
 <li><b>4</b> build steps with tests</li>
@@ -1905,6 +1905,12 @@
 </div>
 <p><img alt="A man and a woman fitting a small robot into a workbench rig that gives it context, tools and a loop" src="../../assets/img/art/ch01-hero.webp" /></p>
 </div>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Build a support agent from scratch in Python: tools, context, a loop, traces and evals.</p>
+<span class="outcome-meta">9 sections · 8 short videos · 4 build steps with tests</span>
+</div>
+
 <div class="clip" data-period="9" role="img" aria-label="A customer asks where order ORD-10421 is. The harness adds context, the model asks for lookup_order, the store answers November 8, and the reply goes out while every step is written to a trace.">
 <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">chapter 2 · the harness you'll build</text>
@@ -1927,73 +1933,18 @@
 
 <div class="w" data-w="ch1-tour"></div>
 
-<p><strong>Watch the lessons:</strong> <a href="2-1-see-it-break.html#watch">2.1 Why a bare model fails</a> (5 min 36 s) · <a href="2-3-your-first-tool.html#watch">2.2 Build the harness</a> (6 min 21 s) · <a href="2-6-record-every-step.html#watch">2.3 Record every step, and measure it</a> (6 min 8 s).</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Section</th>
-<th>You'll</th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2.1</td>
-<td><a href="2-1-see-it-break.html">See it break</a></td>
-<td>watch a plain model call guess</td>
-<td>10 min</td>
-</tr>
-<tr>
-<td>2.2</td>
-<td><a href="2-2-what-a-harness-is.html">What a harness is</a></td>
-<td>sort the three parts, price an answer</td>
-<td>15 min</td>
-</tr>
-<tr>
-<td>2.3</td>
-<td><a href="2-3-your-first-tool.html">Step 1: your first tool</a></td>
-<td>give the model a way to look things up</td>
-<td>15 min</td>
-</tr>
-<tr>
-<td>2.4</td>
-<td><a href="2-4-give-it-context.html">Step 2: give it context</a></td>
-<td>tell it the date and who's asking</td>
-<td>10 min</td>
-</tr>
-<tr>
-<td>2.5</td>
-<td><a href="2-5-the-agent-loop.html">Step 3: the agent loop</a></td>
-<td>let it call tools until it can answer</td>
-<td>25 min</td>
-</tr>
-<tr>
-<td>2.6</td>
-<td><a href="2-6-record-every-step.html">Step 4: record every step</a></td>
-<td>trace every call, with cost</td>
-<td>15 min</td>
-</tr>
-<tr>
-<td>2.7</td>
-<td><a href="2-7-measure-it.html">Measure it</a></td>
-<td>run evals against the plain call</td>
-<td>20 min</td>
-</tr>
-<tr>
-<td>2.8</td>
-<td><a href="2-8-in-production.html">In production</a></td>
-<td>find each piece in Claude Code</td>
-<td>10 min</td>
-</tr>
-<tr>
-<td>2.9</td>
-<td><a href="2-9-exercises-and-project.html">Exercises and project</a></td>
-<td>add a tool and prove it helps</td>
-<td>45 min</td>
-</tr>
-</tbody>
-</table>
+<ul class="section-list">
+<li><a href="2-1-see-it-break.html"><b>2.1</b>See it break</a><span>watch one call guess</span><em>2 min</em></li>
+<li><a href="2-2-what-a-harness-is.html"><b>2.2</b>What a harness is</a><span>sort the parts, price an answer</span><em>2 min</em></li>
+<li><a href="2-3-your-first-tool.html"><b>2.3</b>Your first tool</a><span>let it look things up</span><em>2 min</em></li>
+<li><a href="2-4-give-it-context.html"><b>2.4</b>Give it context</a><span>tell it the date and who's asking</span><em>1 min</em></li>
+<li><a href="2-5-the-agent-loop.html"><b>2.5</b>The agent loop</a><span>call tools until it can answer</span><em>2 min</em></li>
+<li><a href="2-6-record-every-step.html"><b>2.6</b>Record every step</a><span>trace every call, with cost</span><em>2 min</em></li>
+<li><a href="2-7-measure-it.html"><b>2.7</b>Measure it</a><span>run evals against the plain call</span><em>2 min</em></li>
+<li><a href="2-8-in-production.html"><b>2.8</b>In production</a><span>find each piece in Claude Code</span><em>1 min</em></li>
+<li><a href="2-9-exercises-and-project.html"><b>2.9</b>Exercises and project</a><span>add a tool and prove it helps</span><em>project</em></li>
+</ul>
+
 <details class="repo">
 <summary>Code for this chapter</summary>
 <p><a href="https://github.com/hamzafarooq/awesome-engineering-course/tree/main/chapters/02-harness-engineering"><code>chapters/02-harness-engineering/</code></a> · you build it in about 150 lines, starting from <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/starter/agent.py"><code>starter/agent.py</code></a>; the finished version is in <code>solution/</code>. Open a terminal in your <strong>awesome-engineering-course</strong> folder, activate the environment with <code>source .venv/bin/activate</code> (Windows: <code>.venv\Scripts\Activate.ps1</code>), run <code>git pull</code>, then <code>cd chapters/02-harness-engineering</code>. Tests run without an API key; the agent needs one. New here? <a href="../../setup.html">Set up your computer</a>.</p>

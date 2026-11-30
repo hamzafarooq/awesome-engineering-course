@@ -1902,6 +1902,12 @@
 
 
 <h1 id="38-in-production">3.8 In production<a class="headerlink" href="#38-in-production" title="Permanent link">&para;</a></h1>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Match each piece you built to the real system that does the same job.</p>
+<span class="outcome-meta">1 min clip · 2 min match · 3 questions</span>
+</div>
+
 <div class="clip" data-period="8" role="img" aria-label="Each piece you built maps to a production system: budgets to PreToolUse hooks, the evidence check to the Stop hook, keys to the payment provider, durable runs to a workflow engine.">
 <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">what you built → where it lives</text>
@@ -1917,17 +1923,27 @@
 </svg>
 </div>
 
-<p>Nothing here is a course invention. Match each piece to its production home:</p>
 <div class="w" data-w="match-2-8"></div>
 
+<details class="info">
+<summary>Where each piece lives in production</summary>
 <ul>
-<li><strong>Idempotency keys:</strong> payment providers like Stripe accept an <code>Idempotency-Key</code> header and return the first result for a repeated key.</li>
-<li><strong>Model-call retries:</strong> the Anthropic SDK already retries rate limits and server errors (<code>max_retries</code>). Tool writes are your job.</li>
-<li><strong>Claude Code hooks:</strong> <code>PreToolUse</code> can refuse a call; a <code>Stop</code> hook can send the agent back to work, e.g. until the tests pass.</li>
-<li><strong>The evaluator pattern:</strong> Anthropic's <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a> calls it evaluator-optimizer. Yours is a strict, code-only version. A model grader comes in <a href="../09-evals-for-agents.html">Chapter 9</a>.</li>
-<li><strong>Crashes:</strong> keys built from the ticket make re-running safe; workflow engines like Temporal save each step so a run resumes instead of repeating.</li>
+<li><strong>Idempotency keys:</strong> payment providers like Stripe accept an <code>Idempotency-Key</code> header.</li>
+<li><strong>Model-call retries:</strong> the Anthropic SDK retries rate limits and server errors (<code>max_retries</code>). Tool writes are your job.</li>
+<li><strong>Claude Code hooks:</strong> <code>PreToolUse</code> can refuse a call; a <code>Stop</code> hook can send the agent back to work.</li>
+<li><strong>Evaluator pattern:</strong> see Anthropic's <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>. A model grader comes in <a href="../09-evals-for-agents.html">Chapter 9</a>.</li>
+<li><strong>Crashes:</strong> workflow engines like Temporal save each step so a run resumes instead of repeating.</li>
 </ul>
-<p><strong>Before giving an agent any write tool, ask: what happens if this runs twice?</strong></p>
+</details>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>A <b>Stop</b> hook does what your evidence check does.</li>
+<li>Model calls are safe to retry; <b>tool writes</b> are your job.</li>
+<li>Before any write tool, ask: <b>what happens if this runs twice?</b></li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="2-8"></div>
 
 <p><a class="next-locked-target md-button" href="3-9-exercises-and-project.html">Next: 3.9 Exercises and project →</a></p>

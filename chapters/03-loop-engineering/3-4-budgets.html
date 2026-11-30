@@ -1172,24 +1172,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.4 Step 2: budgets
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="3-4-budgets.html" class="md-nav__link md-nav__link--active">
         
   
@@ -1206,36 +1188,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#build-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Build it
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1931,25 +1883,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#build-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Build it
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -1969,6 +1902,12 @@
 
 
 <h1 id="34-step-2-budgets">3.4 Step 2: budgets<a class="headerlink" href="#34-step-2-budgets" title="Permanent link">&para;</a></h1>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Cap what one ticket may do, and hand off to a person for real when the cap is hit.</p>
+<span class="outcome-meta">1 min clip · 3 min try it · 15 min build · 3 questions</span>
+</div>
+
 <div class="clip" data-period="8" role="img" aria-label="Each model call fills a budget gauge. A second refund attempt is blocked. When the gauge is full the ticket is handed to a person.">
 <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">step 2 of 4 · budgets</text>
@@ -1985,14 +1924,9 @@
 </div>
 
 <p><span class="build-tag">Build step 2 of 4</span></p>
-<p>A <strong>budget</strong> is what one ticket may spend: steps, money, and how often a risky action may run. Play with it:</p>
 <div class="w" data-w="budget-2-4"></div>
 
-<h2 id="build-it">Build it<a class="headerlink" href="#build-it" title="Permanent link">&para;</a></h2>
-<p>Fill in the <code>Budget</code> class and <code>hand_off()</code> in <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py"><code>starter/agent.py</code></a>. Check with <code>pytest -k step2</code>.</p>
-<p><strong>2a.</strong> <code>out_of_budget()</code>: also return <code>"max_cost"</code> once <code>cost_usd</code> reaches <code>max_cost_usd</code>.</p>
-<p><strong>2b–2c.</strong> <code>blocks()</code> and <code>record()</code>: one refund <strong>attempt</strong> per order per ticket. Compare ids stripped and upper-case.</p>
-<p><strong>2d.</strong> <code>hand_off()</code>: call <code>store.escalate(...)</code> <strong>before</strong> promising a follow-up.</p>
+<p><strong>Build it</strong> in <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py"><code>starter/agent.py</code></a>: <code>out_of_budget()</code> (add <code>max_cost</code>), <code>blocks()</code> and <code>record()</code> (one refund attempt per order), <code>hand_off()</code> (escalate first). Check with <code>pytest -k step2</code>.</p>
 <details class="example">
 <summary>Show the solution</summary>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">blocks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">tool_input</span><span class="p">):</span>
@@ -2012,7 +1946,15 @@
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="k">return</span> <span class="n">HANDOFF_TEXT</span>
 </code></pre></div>
 </details>
-<p>A blocked call doesn't end the ticket: the model gets an error and chooses again.</p>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>Count refund <b>attempts</b>, not successes: a timeout may have paid.</li>
+<li>A blocked call returns an <b>error</b>; the model chooses again.</li>
+<li><b>hand_off()</b> escalates before it promises a follow-up.</li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="2-4"></div>
 
 <p><a class="next-locked-target md-button" href="3-5-the-evidence-check.html">Next: 3.5 Step 3: the evidence check →</a></p>

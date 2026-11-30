@@ -76,3 +76,15 @@
   .c1-case { font-size: .6rem; word-break: normal; overflow-wrap: normal; }
   .c1-span:not(.k-run) { margin-left: .5rem; }
 }
+
+/* Chapter index section list (2026-11-29 page shape) */
+.md-typeset ul.section-list { list-style: none; margin: 2em 0; padding: 0; border-top: 1px solid #E3DACC; }
+.md-typeset ul.section-list li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto; gap: .4em 1.4em; align-items: baseline; margin: 0; padding: .85em .2em; border-bottom: 1px solid #E3DACC; }
+.md-typeset ul.section-list a { font-weight: 600; color: #141413; }
+.md-typeset ul.section-list a b { display: inline-block; min-width: 2.4em; font: 500 .78rem "Geist Mono", ui-monospace, monospace; color: #B4532F; }
+.md-typeset ul.section-list span { color: #55585a; font-size: .88rem; }
+.md-typeset ul.section-list em { font-style: normal; font: .72rem "Geist Mono", ui-monospace, monospace; color: #6b6d6f; white-space: nowrap; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset ul.section-list li { grid-template-columns: 1fr auto; }
+  .md-typeset ul.section-list span { grid-column: 1 / -1; grid-row: 2; padding-left: 2.6em; }
+}

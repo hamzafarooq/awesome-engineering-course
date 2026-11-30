@@ -1902,28 +1902,22 @@
 
 
 <h1 id="28-in-production">2.8 In production<a class="headerlink" href="#28-in-production" title="Permanent link">&para;</a></h1>
-<div class="clip" data-period="9" role="img" aria-label="Each piece you built is matched to its Claude Code version: system_prompt.md to CLAUDE.md, TOOLS to built-in tools and MCP, MAX_STEPS to turn limits, traces to the session transcript.">
-<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="28" class="mono">what you built → claude code</text>
-  <text x="40" y="58" class="mono" data-at="0.1">your harness</text>
-  <text x="680" y="58" class="mono" text-anchor="end" data-at="0.1">in production</text>
-  <g class="pop" data-at="0.3"><rect x="40" y="70" width="200" height="30" rx="8" class="box"/><text x="56" y="90" class="mono-dark">system_prompt.md</text></g>
-  <g class="pop" data-at="0.5"><rect x="40" y="110" width="200" height="30" rx="8" class="box"/><text x="56" y="130" class="mono-dark">TOOLS + run_tool</text></g>
-  <g class="pop" data-at="0.7"><rect x="40" y="150" width="200" height="30" rx="8" class="box"/><text x="56" y="170" class="mono-dark">MAX_STEPS</text></g>
-  <g class="pop" data-at="0.9"><rect x="40" y="190" width="200" height="30" rx="8" class="box"/><text x="56" y="210" class="mono-dark">traces/*.jsonl</text></g>
-  <path d="M240 85 L480 85" stroke="#1D7581" stroke-width="1.3" class="draw" data-at="1.6"/>
-  <g class="pop" data-at="2.2"><rect x="480" y="70" width="200" height="30" rx="8" class="box store"/><text x="496" y="90" class="mono-dark" style="fill:#165E68">CLAUDE.md</text></g>
-  <path d="M240 125 L480 125" stroke="#1D7581" stroke-width="1.3" class="draw" data-at="3.0"/>
-  <g class="pop" data-at="3.6"><rect x="480" y="110" width="200" height="30" rx="8" class="box store"/><text x="496" y="130" class="mono-dark" style="fill:#165E68">built-in tools + MCP</text></g>
-  <path d="M240 165 L480 165" stroke="#1D7581" stroke-width="1.3" class="draw" data-at="4.4"/>
-  <g class="pop" data-at="5.0"><rect x="480" y="150" width="200" height="30" rx="8" class="box store"/><text x="496" y="170" class="mono-dark" style="fill:#165E68">turn limits</text></g>
-  <path d="M240 205 L480 205" stroke="#1D7581" stroke-width="1.3" class="draw" data-at="5.8"/>
-  <g class="pop" data-at="6.4"><rect x="480" y="190" width="200" height="30" rx="8" class="box store"/><text x="496" y="210" class="mono-dark" style="fill:#165E68">session transcript</text></g>
-  <text x="360" y="234" class="mono" text-anchor="middle" data-at="7.2">bigger, not different</text>
-</svg>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Match each piece you built to its version in Claude Code, and know what a library does and doesn't do for you.</p>
+<span class="outcome-meta">1 min video · 3 min try it · 3 questions</span>
 </div>
 
-<p>You wrote the loop by hand so you'd understand every part. In production a library often runs it for you. The Anthropic Python SDK's <strong>tool runner</strong> does the ask, run, send-back cycle from step 3:</p>
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-2-8-poster.jpg">
+  <source src="../../assets/video/clip-2-8.mp4" type="video/mp4">
+</video>
+</div>
+
+<div class="w" data-w="match-1-8"></div>
+
+<details class="example">
+<summary>The SDK's tool runner runs the loop for you</summary>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">anthropic</span><span class="w"> </span><span class="kn">import</span> <span class="n">beta_tool</span>
@@ -1942,10 +1936,7 @@
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">)</span>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">final</span> <span class="o">=</span> <span class="n">runner</span><span class="o">.</span><span class="n">until_done</span><span class="p">()</span>
 </code></pre></div>
-<p>A library saves you the loop. You still own the tool descriptions, the context, the limits, the records and the evals.</p>
-<p><strong>Claude Code is a harness</strong> around the same kind of model. Every piece you built has a production version in it. Match them:</p>
-<div class="w" data-w="match-1-8"></div>
-
+</details>
 <details class="info">
 <summary>What changes at scale</summary>
 <table>
@@ -1980,6 +1971,15 @@
 </table>
 <p>Claude Code also has <strong>sub-agents</strong>, with their own context and tools: you build those in Chapter 7.</p>
 </details>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>A library saves you <b>the loop</b>, not the engineering.</li>
+<li><code>system_prompt.md</code> is your <b>CLAUDE.md</b>.</li>
+<li>A rule that must always hold belongs in a <b>hook</b>, in code.</li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="1-8"></div>
 
 <p><a class="next-locked-target md-button" href="2-9-exercises-and-project.html">Next: 2.9 Exercises and project →</a></p>

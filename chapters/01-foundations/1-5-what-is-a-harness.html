@@ -1902,30 +1902,24 @@
 
 
 <h1 id="15-what-is-a-harness">1.5 What is a harness?<a class="headerlink" href="#15-what-is-a-harness" title="Permanent link">&para;</a></h1>
-<div class="video-block" id="watch">
-<div class="card-label">Watch first · Lesson 1.3 · 7 min</div>
-<video controls="controls" poster="../../assets/video/lesson-1-3-poster.jpg" preload="metadata">
-  <source src="../../assets/video/lesson-1-3.mp4" type="video/mp4">
-</video>
-<p class="video-note">Lesson 1.3, What a harness is, and when not to build an agent, covers sections 1.5, 1.6 and 1.7. Draft: the voice is a placeholder until the final recording.</p>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Name the three parts of every harness, and look there first when an agent goes wrong.</p>
+<span class="outcome-meta">3.5 min video · 2 min try it · 3 questions</span>
 </div>
-<p>All the code around the model is called the <strong>harness</strong>. A horse's harness connects it to the cart, lets you steer, and stops it bolting. An agent harness does the same for a model.</p>
-<blockquote>
-<p><strong>An agent = a model + a harness.</strong></p>
-</blockquote>
-<p>Every harness has three parts:</p>
-<ul>
-<li><strong>Context</strong>: everything the model sees on a call. It starts with the <strong>system prompt</strong>, which you, the builder, write: the model's job and rules. Then the <strong>user message</strong>, which the person typed. Then tool descriptions, the conversation so far, and tool results.</li>
-<li><strong>Tools</strong>: let the model look things up and take actions, like <code>get_current_time</code>.</li>
-<li><strong>The loop</strong>: send the context, read the reply, run any tool it asks for, add the result, go again. It also sets <strong>limits</strong> and keeps a <strong>record</strong> of every step.</li>
-</ul>
-<p>Writing the system prompt is <strong>prompt engineering</strong>. Deciding everything that goes into the context, on every call, is <strong>context engineering</strong>, the bigger job (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic calls it the next step</a>). The loop matches how Anthropic defines an agent: <a href="https://www.anthropic.com/engineering/building-effective-agents">LLMs using tools based on environmental feedback in a loop</a>.</p>
+
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-1-5-poster.jpg">
+  <source src="../../assets/video/clip-1-5.mp4" type="video/mp4">
+</video>
+</div>
+
+<p><strong>An agent = a model + a harness.</strong> Sort each piece into context, tools or the loop.</p>
 <div class="w" data-w="sort-0-5"></div>
 
-<p>When an agent goes wrong, look at the <strong>harness first</strong>. A vague system prompt, a badly described tool, a missing document: a bigger model fixes none of these. But you can change every line of the harness.</p>
 <details class="info">
 <summary>How the course builds the harness</summary>
-<p>Chapter 2 turns the four steps from 1.4 into a complete, simple harness. Each chapter after that improves one part:</p>
+<p>Chapter 2 builds a complete, simple harness. Each chapter after that improves one part:</p>
 <pre class="mermaid"><code>flowchart LR
     A["Ch 2&lt;br/&gt;your first harness"] --&gt; B["Ch 3&lt;br/&gt;a safer loop"]
     B --&gt; C["Ch 4&lt;br/&gt;the right context"]
@@ -1935,11 +1929,17 @@
     F --&gt; G["Ch 8-10&lt;br/&gt;safe, tested,&lt;br/&gt;supervised, observable"]
     classDef c fill:#EEF4F3,stroke:#1D7581,color:#111414
     class A,B,C,D,E,F,G c</code></pre>
+<p>Further reading: Anthropic on <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">context engineering</a> and <a href="https://www.anthropic.com/engineering/building-effective-agents">building effective agents</a>.</p>
 </details>
-<details class="repo">
-<summary>Code for this chapter</summary>
-<p>This section is reading only. The tool from 1.4 is in <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/01-foundations/tool_by_hand.py"><code>tool_by_hand.py</code></a>, in <a href="https://github.com/hamzafarooq/awesome-engineering-course/tree/main/chapters/01-foundations/"><code>chapters/01-foundations/</code></a>.</p>
-</details>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>Every harness has three parts: <b>context, tools and the loop</b>.</li>
+<li><b>You write the system prompt.</b> The person writes the user message. Choosing everything in the context is <b>context engineering</b>.</li>
+<li>When it goes wrong, <b>look at the harness first</b>. It's the part you control.</li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="0-5"></div>
 
 <p><a class="next-locked-target md-button" href="1-6-should-this-be-an-agent.html">Next: 1.6 Should this be an agent at all? →</a></p>

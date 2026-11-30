@@ -1144,24 +1144,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.3 Step 1: a write tool with receipts
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="3-3-a-write-tool-with-receipts.html" class="md-nav__link md-nav__link--active">
         
   
@@ -1178,36 +1160,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#build-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Build it
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1931,25 +1883,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#build-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Build it
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -1969,6 +1902,12 @@
 
 
 <h1 id="33-step-1-a-write-tool-with-receipts">3.3 Step 1: a write tool with receipts<a class="headerlink" href="#33-step-1-a-write-tool-with-receipts" title="Permanent link">&para;</a></h1>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Build a write tool that returns a receipt, and collect the receipts for each ticket.</p>
+<span class="outcome-meta">1 min clip · 3 min try it · 15 min build · 3 questions</span>
+</div>
+
 <div class="clip" data-period="7.5" role="img" aria-label="A refund call reaches the payment service, which stamps a receipt RF-20001 and sends it back to the loop.">
 <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">step 1 of 4 · receipts</text>
@@ -1984,14 +1923,9 @@
 </div>
 
 <p><span class="build-tag">Build step 1 of 4</span></p>
-<p>A <strong>write tool</strong> changes the world, so it needs a careful description and a <strong>receipt</strong> when it works.</p>
 <div class="w" data-w="desc-2-3"></div>
 
-<h2 id="build-it">Build it<a class="headerlink" href="#build-it" title="Permanent link">&para;</a></h2>
-<p>Open <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py"><code>starter/agent.py</code></a> and fill in three TODOs. Run <code>pytest -k step1</code> before (4 fail) and after (4 pass).</p>
-<p><strong>1a. <code>ISSUE_REFUND</code>:</strong> a description like the one you just wrote, plus three required inputs: <code>order_id</code> (string), <code>amount</code> (number), <code>reason</code> (string).</p>
-<p><strong>1b. <code>issue_refund()</code>:</strong> call <code>store.issue_refund(...)</code> and return the receipt. Let errors through: they already say whether money moved.</p>
-<p><strong>1c. <code>receipts_from()</code>:</strong> the output of every write tool call that didn't error.</p>
+<p><strong>Build it</strong> in <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py"><code>starter/agent.py</code></a>: <code>ISSUE_REFUND</code> (description + <code>order_id</code>, <code>amount</code>, <code>reason</code>), <code>issue_refund()</code>, <code>receipts_from()</code>. Run <code>pytest -k step1</code>: 4 fail before, 4 pass after.</p>
 <details class="example">
 <summary>Show the solution</summary>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">issue_refund</span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="n">reason</span><span class="p">,</span> <span class="n">idempotency_key</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -2004,7 +1938,15 @@
 </code></pre></div>
 The full <code>ISSUE_REFUND</code> is in <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/solution/agent.py"><code>solution/agent.py</code></a>.</p>
 </details>
-<p>The $100 rule is in the prompt and the description, but only the <strong>store's code</strong> enforces it.</p>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>A <b>receipt</b> is the payment service's own record, whatever the model says.</li>
+<li>Only writes that <b>succeeded</b> have receipts.</li>
+<li>The $100 limit lives in the <b>store's code</b>, not the prompt.</li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="2-3"></div>
 
 <p><a class="next-locked-target md-button" href="3-4-budgets.html">Next: 3.4 Step 2: budgets →</a></p>

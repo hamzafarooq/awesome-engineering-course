@@ -853,10 +853,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1a-describe-the-tool" class="md-nav__link">
+  <a href="#1a-describe-it" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1a. Describe the tool
+        1a. Describe it
       
     </span>
   </a>
@@ -864,21 +864,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#1b-write-the-function" class="md-nav__link">
+  <a href="#1b-run-it-safely" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1b. Write the function
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#1c-run-tools-safely" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1c. Run tools safely
+        1b. Run it safely
       
     </span>
   </a>
@@ -1960,10 +1949,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1a-describe-the-tool" class="md-nav__link">
+  <a href="#1a-describe-it" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1a. Describe the tool
+        1a. Describe it
       
     </span>
   </a>
@@ -1971,21 +1960,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#1b-write-the-function" class="md-nav__link">
+  <a href="#1b-run-it-safely" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1b. Write the function
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#1c-run-tools-safely" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1c. Run tools safely
+        1b. Run it safely
       
     </span>
   </a>
@@ -2013,77 +1991,76 @@
 
 
 <h1 id="23-step-1-your-first-tool">2.3 Step 1: your first tool<a class="headerlink" href="#23-step-1-your-first-tool" title="Permanent link">&para;</a></h1>
-<div class="video-block" id="watch">
-<div class="card-label">Watch first · Lesson 2.2 · 6 min 21 s</div>
-<video controls="controls" poster="../../assets/video/lesson-2-2-poster.jpg" preload="metadata">
-  <source src="../../assets/video/lesson-2-2.mp4" type="video/mp4">
-</video>
-<p class="video-note">Lesson 2.2, Build the harness: a tool, context, a loop, covers sections 2.3, 2.4 and 2.5. Draft: the voice is a placeholder until the final recording.</p>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Write a tool the model can read, and a <code>run_tool</code> that never crashes on a bad call.</p>
+<span class="outcome-meta">2 min video · 15 min build · 3 questions</span>
 </div>
+
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-2-3-poster.jpg">
+  <source src="../../assets/video/clip-2-3.mp4" type="video/mp4">
+</video>
+</div>
+
 <p><span class="build-tag">Build step 1 of 4</span></p>
-<p>The order question failed because the model couldn't reach the order system. A <strong>tool</strong> fixes that. It has two halves: a <strong>definition</strong> the model reads (name, description, input shape), and a <strong>function</strong> your harness runs. The model only sees the first half.</p>
 <details class="repo">
 <summary>Before you start</summary>
-<p>In your <strong>awesome-engineering-course</strong> folder, activate the environment (<code>source .venv/bin/activate</code>, Windows: <code>.venv\Scripts\Activate.ps1</code>) and <code>cd chapters/02-harness-engineering</code>. New here? <a href="../../setup.html">Set up your computer</a>.</p>
-<p>You'll edit <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/starter/agent.py"><code>starter/agent.py</code></a>. Tests: <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/test_steps.py"><code>test_steps.py</code></a>. Stuck? <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/solution/agent.py"><code>solution/agent.py</code></a>.</p>
+<p>In your <strong>awesome-engineering-course</strong> folder, activate the environment (<code>source .venv/bin/activate</code>, Windows: <code>.venv\Scripts\Activate.ps1</code>) and <code>cd chapters/02-harness-engineering</code>. New here? <a href="../../setup.html">Set up your computer</a>. You edit <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/starter/agent.py"><code>starter/agent.py</code></a>; stuck? <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/solution/agent.py"><code>solution/agent.py</code></a>.</p>
 </details>
-<h2 id="1a-describe-the-tool">1a. Describe the tool<a class="headerlink" href="#1a-describe-the-tool" title="Permanent link">&para;</a></h2>
-<p>Fill in <code>LOOKUP_ORDER</code>. Write the description for a reader who knows nothing about your store: <strong>what it does</strong>, <strong>what an order id looks like</strong> (<code>ORD-12345</code>), <strong>what comes back</strong>. Then declare one required string input, <code>order_id</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LOOKUP_ORDER</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"lookup_order"</span><span class="p">,</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"TODO"</span><span class="p">,</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"input_schema"</span><span class="p">:</span> <span class="p">{</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"object"</span><span class="p">,</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{},</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="s2">"required"</span><span class="p">:</span> <span class="p">[],</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="s2">"additionalProperties"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="p">},</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">}</span>
-</code></pre></div>
+<h2 id="1a-describe-it">1a. Describe it<a class="headerlink" href="#1a-describe-it" title="Permanent link">&para;</a></h2>
+<p>Fill in <code>LOOKUP_ORDER</code>: what it does, what an id looks like (<code>ORD-12345</code>), what comes back.</p>
 <div class="w" data-w="desc-1-3"></div>
 
 <details class="example">
 <summary>Show the solution</summary>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">LOOKUP_ORDER</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"lookup_order"</span><span class="p">,</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="s2">"description"</span><span class="p">:</span> <span class="p">(</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="s2">"Look up one order by its order id (looks like ORD-12345). Returns status, items, "</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        <span class="s2">"carrier, tracking number, delivery date or estimate, total and amount already refunded."</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="p">),</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="s2">"input_schema"</span><span class="p">:</span> <span class="p">{</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"object"</span><span class="p">,</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"order_id"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Order id, e.g. ORD-10421"</span><span class="p">}},</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="s2">"required"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"order_id"</span><span class="p">],</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="s2">"additionalProperties"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="p">},</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LOOKUP_ORDER</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"lookup_order"</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="s2">"description"</span><span class="p">:</span> <span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="s2">"Look up one order by its order id (looks like ORD-12345). Returns status, items, "</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="s2">"carrier, tracking number, delivery date or estimate, total and amount already refunded."</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="p">),</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s2">"input_schema"</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"object"</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"order_id"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Order id, e.g. ORD-10421"</span><span class="p">}},</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="s2">"required"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"order_id"</span><span class="p">],</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="s2">"additionalProperties"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="p">},</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">}</span>
 </code></pre></div>
 </details>
-<h2 id="1b-write-the-function">1b. Write the function<a class="headerlink" href="#1b-write-the-function" title="Permanent link">&para;</a></h2>
-<p><code>lookup_order(order_id)</code> returns <code>store.get_order(order_id)</code>. No such order? Raise a <code>ValueError</code> that says what a valid id looks like.</p>
-<h2 id="1c-run-tools-safely">1c. Run tools safely<a class="headerlink" href="#1c-run-tools-safely" title="Permanent link">&para;</a></h2>
-<p><code>run_tool(name, tool_input)</code> never crashes. It returns <code>(json.dumps(result, default=str), False)</code> on success and <code>(f"Error: {exc}", True)</code> on any exception or unknown tool. The error goes back to the model, which can usually fix its own mistake. Try being the model:</p>
+<h2 id="1b-run-it-safely">1b. Run it safely<a class="headerlink" href="#1b-run-it-safely" title="Permanent link">&para;</a></h2>
+<p><code>lookup_order</code> raises on a bad id. <code>run_tool</code> turns any error into <code>("Error: ...", True)</code> for the model to read.</p>
 <div class="w" data-w="tool-1-3"></div>
 
 <details class="example">
 <summary>Show the solution</summary>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">lookup_order</span><span class="p">(</span><span class="n">order_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">order</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">get_order</span><span class="p">(</span><span class="n">order_id</span><span class="p">)</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">if</span> <span class="n">order</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No order found with id '</span><span class="si">{</span><span class="n">order_id</span><span class="si">}</span><span class="s2">'. Order ids look like ORD-12345."</span><span class="p">)</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">return</span> <span class="n">order</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_tool</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tool_input</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">FUNCTIONS</span><span class="p">:</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Error: there is no tool called '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'."</span><span class="p">,</span> <span class="kc">True</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">FUNCTIONS</span><span class="p">[</span><span class="n">name</span><span class="p">](</span><span class="o">**</span><span class="n">tool_input</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span> <span class="kc">False</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Error: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="kc">True</span>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">lookup_order</span><span class="p">(</span><span class="n">order_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">order</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">get_order</span><span class="p">(</span><span class="n">order_id</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">if</span> <span class="n">order</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No order found with id '</span><span class="si">{</span><span class="n">order_id</span><span class="si">}</span><span class="s2">'. Order ids look like ORD-12345."</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">return</span> <span class="n">order</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_tool</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tool_input</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">FUNCTIONS</span><span class="p">:</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Error: there is no tool called '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'."</span><span class="p">,</span> <span class="kc">True</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">FUNCTIONS</span><span class="p">[</span><span class="n">name</span><span class="p">](</span><span class="o">**</span><span class="n">tool_input</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span> <span class="kc">False</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Error: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="kc">True</span>
 </code></pre></div>
 The solution file also adds each item's product name to the order.</p>
 </details>
-<p><strong>Check it:</strong> <code>pytest -k step1</code> (5 tests: the description, a known order, a bad id, a good call, an unknown tool).</p>
+<p><strong>Check it:</strong> <code>pytest -k step1</code></p>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>The model sees the <b>name, description and schema</b>, never your code.</li>
+<li>A bad call returns an <b>error string</b>, not a crash.</li>
+<li>Say what a <b>valid id</b> looks like in the description.</li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="1-3"></div>
 
 <p><a class="next-locked-target md-button" href="2-4-give-it-context.html">Next: 2.4 Step 2: give it context →</a></p>

@@ -68,3 +68,12 @@
 
 .c0 .sim-steps .sim-kind { display: block; }
 .c0 .sim-verdict:not(.on) { display: none; }
+
+/* Chapter index: compact section list (2026-11-29). */
+.md-typeset ol.sec-list { list-style: none; margin: 2em 0; padding: 0; border-top: 1px solid #E3DACC; }
+.md-typeset ol.sec-list li { margin: 0; padding: .9em 0; border-bottom: 1px solid #E3DACC; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2em 1.5em; }
+.md-typeset ol.sec-list a { color: #141413; font-weight: 500; }
+.md-typeset ol.sec-list a b { color: #B4532F; font-family: "Geist Mono", ui-monospace, monospace; font-weight: 500; margin-right: .6em; }
+.md-typeset ol.sec-list span { color: #6b6d6f; font-size: .85rem; }
+/* Wide diagrams are unreadable at phone width; the widget below covers the same idea. */
+@media screen and (max-width: 44.9375em) { .md-typeset .clip.clip--desktop { display: none; } }

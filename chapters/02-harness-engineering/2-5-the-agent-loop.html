@@ -858,24 +858,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.5 Step 3: the agent loop
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="2-5-the-agent-loop.html" class="md-nav__link md-nav__link--active">
         
   
@@ -892,36 +874,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#build-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Build it
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1931,25 +1883,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#build-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Build it
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -1969,50 +1902,33 @@
 
 
 <h1 id="25-step-3-the-agent-loop">2.5 Step 3: the agent loop<a class="headerlink" href="#25-step-3-the-agent-loop" title="Permanent link">&para;</a></h1>
-<div class="clip" data-period="10" role="img" aria-label="The loop goes round: the model asks for a tool, the harness runs it and sends the result back, the messages list grows by two each round, until the model answers with end_turn.">
-<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="28" class="mono">step 3 of 4 · the agent loop</text>
-  <g class="pop" data-at="0.2"><rect x="40" y="70" width="110" height="56" rx="12" class="model"/><text x="95" y="103" class="mono-dark" text-anchor="middle" style="fill:#fff">model</text></g>
-  <g class="pop" data-at="0.4"><rect x="290" y="70" width="130" height="56" rx="12" class="box store"/><text x="355" y="96" class="mono-dark" text-anchor="middle">harness</text><text x="355" y="114" class="mono" text-anchor="middle">run_tool()</text></g>
-  <path d="M150 88 L290 88" stroke="#111414" stroke-width="1.3" class="draw" data-at="1.0"/>
-  <text x="220" y="80" class="mono" text-anchor="middle" data-at="1.1">tool_use</text>
-  <circle cx="156" cy="88" r="5" class="bad travel" style="--dx: 128px" data-at="1.2"/>
-  <path d="M290 110 L150 110" stroke="#1D7581" stroke-width="1.3" class="draw" data-at="2.2"/>
-  <text x="220" y="128" class="mono" text-anchor="middle" style="fill:#1D7581" data-at="2.3">tool_result</text>
-  <text x="40" y="160" class="mono-dark" data-at="1.0">step 1 ✓</text>
-  <text x="130" y="160" class="mono-dark" data-at="3.4">step 2 ✓</text>
-  <text x="220" y="160" class="mono-dark" data-at="5.6">step 3 of max 8</text>
-  <text x="480" y="58" class="mono" data-at="0.2">messages</text>
-  <g class="pop" data-at="0.5"><rect x="480" y="68" width="200" height="18" rx="4" fill="#EEF4F3"/><text x="488" y="81" class="mono">user · the ticket</text></g>
-  <g class="pop" data-at="1.3"><rect x="480" y="90" width="200" height="18" rx="4" fill="#FFE9E3"/><text x="488" y="103" class="mono">assistant · tool_use</text></g>
-  <g class="pop" data-at="2.5"><rect x="480" y="112" width="200" height="18" rx="4" fill="#E4F1EF"/><text x="488" y="125" class="mono">user · tool_result</text></g>
-  <g class="pop" data-at="3.6"><rect x="480" y="134" width="200" height="18" rx="4" fill="#FFE9E3"/><text x="488" y="147" class="mono">assistant · tool_use</text></g>
-  <g class="pop" data-at="4.6"><rect x="480" y="156" width="200" height="18" rx="4" fill="#E4F1EF"/><text x="488" y="169" class="mono">user · tool_result</text></g>
-  <g class="pop" data-at="5.8"><rect x="480" y="178" width="200" height="18" rx="4" fill="#FFE9E3"/><text x="488" y="191" class="mono">assistant · text</text></g>
-  <g class="stamp" data-at="6.6"><rect x="40" y="186" width="250" height="40" rx="10" fill="#1D7581"/><text x="165" y="211" class="mono-dark" text-anchor="middle" style="fill:#fff">end_turn → the reply</text></g>
-  <text x="696" y="230" class="mono" text-anchor="end" data-at="7.4">the whole list goes back every call</text>
-</svg>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Write the loop that calls the model, runs the tools it asks for, and stops with an answer or an honest handoff.</p>
+<span class="outcome-meta">2 min video · 25 min build · 3 questions</span>
+</div>
+
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-2-5-poster.jpg">
+  <source src="../../assets/video/clip-2-5.mp4" type="video/mp4">
+</video>
 </div>
 
 <p><span class="build-tag">Build step 3 of 4</span></p>
-<p>Now connect the tool and the context: send the conversation, run whatever tools the model asks for, send the results back, repeat until it answers. That loop is the heart of every agent, from this one to Claude Code. Step through it:</p>
 <div class="w" data-w="loop-1-5"></div>
 
-<p>When you pass <code>tools=</code>, the model either <strong>answers</strong> (<code>text</code> blocks, <code>stop_reason</code> <code>"end_turn"</code>) or <strong>asks</strong> (<code>tool_use</code> blocks with an <code>id</code>, <code>name</code> and <code>input</code>, <code>stop_reason</code> <code>"tool_use"</code>). You answer a request with a <code>tool_result</code> carrying the same <code>id</code>.</p>
 <details class="repo">
 <summary>Before you start</summary>
-<p>In your <strong>awesome-engineering-course</strong> folder, activate the environment and <code>cd chapters/02-harness-engineering</code> (<a href="../../setup.html">setup</a>). Code: <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/starter/agent.py"><code>starter/agent.py</code></a>, <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/system_prompt.md"><code>system_prompt.md</code></a>. The last part calls the model, so set your API key. Video: part of <a href="2-3-your-first-tool.html#watch">Lesson 2.2</a>.</p>
+<p>In your <strong>awesome-engineering-course</strong> folder, activate the environment (<code>source .venv/bin/activate</code>, Windows: <code>.venv\Scripts\Activate.ps1</code>) and <code>cd chapters/02-harness-engineering</code>. New here? <a href="../../setup.html">Set up your computer</a>. You edit <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/starter/agent.py"><code>starter/agent.py</code></a>; stuck? <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/solution/agent.py"><code>solution/agent.py</code></a>.</p>
 </details>
-<h2 id="build-it">Build it<a class="headerlink" href="#build-it" title="Permanent link">&para;</a></h2>
 <p>Replace the <code>raise NotImplementedError</code> in <code>run()</code>. The numbers match the widget:</p>
 <ol>
-<li><strong>Append the whole response,</strong> not just its text, or the next <code>tool_result</code> has nothing to answer.</li>
-<li><strong>No tool calls means done.</strong> Its text is the reply.</li>
-<li><strong>Your harness runs the tool</strong> with <code>run_tool</code>, so a bad call is an error, not a crash.</li>
-<li><strong>All results go back in one message.</strong></li>
-<li><strong>The <code>for</code> loop's <code>else</code></strong> runs only if nothing hit <code>break</code>: after <code>MAX_STEPS</code>, an honest handoff.</li>
+<li>Append the <strong>whole response</strong>.</li>
+<li>No tool calls means <strong>done</strong>.</li>
+<li>Run each tool with <code>run_tool</code>.</li>
+<li>Send <strong>all results in one message</strong>.</li>
+<li>After <code>MAX_STEPS</code>, an <strong>honest handoff</strong>.</li>
 </ol>
-<p>Finish by returning a <code>RunResult</code> (the starter's comments list the fields).</p>
 <details class="example">
 <summary>Show the solution</summary>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">messages</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">format_ticket</span><span class="p">(</span><span class="n">ticket</span><span class="p">)}]</span>
@@ -2042,13 +1958,19 @@
 <a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="n">text</span> <span class="o">=</span> <span class="s2">"I wasn't able to finish this one. A person from our support team will follow up with you."</span>  <span class="c1"># (5)</span>
 </code></pre></div>
 </details>
-<p><strong>Check it:</strong> <code>pytest -k step3</code>. These tests use a scripted fake model, so they check your loop, not the model.</p>
-<p><strong>Run it for real:</strong></p>
+<p><strong>Check it:</strong> <code>pytest -k step3</code> (a fake model, so no key needed). Then run it for real:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>starter/agent.py<span class="w"> </span>--ticket<span class="w"> </span>T-01
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>starter/agent.py<span class="w"> </span>--ticket<span class="w"> </span>T-04
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>python<span class="w"> </span>starter/agent.py<span class="w"> </span>--customer<span class="w"> </span>C-1001<span class="w"> </span><span class="s2">"Where's my standing desk order?"</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>starter/agent.py<span class="w"> </span>--customer<span class="w"> </span>C-1001<span class="w"> </span><span class="s2">"Where's my standing desk order?"</span>
 </code></pre></div>
-<p>The last one gives no order id. Does it ask, guess, or pass the product name to <code>lookup_order</code>? You'll see exactly what it did in the next step.</p>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>No <code>tool_use</code> blocks means the model is <b>done</b>.</li>
+<li>Append the <b>whole response</b>, or the API rejects the next call.</li>
+<li>Out of steps? Hand off <b>honestly</b>.</li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="1-5"></div>
 
 <p><a class="next-locked-target md-button" href="2-6-record-every-step.html">Next: 2.6 Step 4: record every step →</a></p>

@@ -1088,24 +1088,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.1 See it break
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="3-1-see-it-break.html" class="md-nav__link md-nav__link--active">
         
   
@@ -1122,36 +1104,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#why-it-breaks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why it breaks
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1931,25 +1883,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#why-it-breaks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why it breaks
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -1969,6 +1902,12 @@
 
 
 <h1 id="31-see-it-break">3.1 See it break<a class="headerlink" href="#31-see-it-break" title="Permanent link">&para;</a></h1>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Show why a loop that trusts the model's last message tells customers the wrong thing about their money.</p>
+<span class="outcome-meta">1 min clip · 3 min try it · 3 questions</span>
+</div>
+
 <div class="clip" data-period="8.5" role="img" aria-label="The agent tells the customer the refund failed, while the store's records show $89 was paid.">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="30" class="mono">3.1 · See it break</text>
@@ -1998,26 +1937,27 @@
 </svg>
 </div>
 
-<p>The Chapter 2 agent gets one new tool, <strong><code>issue_refund</code></strong>: its first that <strong>moves money</strong>. Then the payment service has a bad day.</p>
+<p>The agent gets one new tool, <strong><code>issue_refund</code></strong>. Then the payment service times out. Run it, compare the reply with the records, then switch on this chapter's checks.</p>
 <div class="sim" data-sim="loop-2-1"></div>
 
-<p><strong>Pick a ticket and a payment-service problem, then press Run.</strong> Compare what the agent told the customer with what the store recorded. Then switch the loop to "With this chapter's checks" and run the same case again.</p>
-<h2 id="why-it-breaks">Why it breaks<a class="headerlink" href="#why-it-breaks" title="Permanent link">&para;</a></h2>
-<ol>
-<li><strong>The loop trusts the model's last message.</strong> Nothing compares it with the records.</li>
-<li><strong>"Timed out" doesn't say whether money moved,</strong> so the model guesses.</li>
-<li><strong>Nothing limits actions.</strong> A second refund attempt, or a promise with no hand-off, goes straight through.</li>
-</ol>
 <details class="repo">
-<summary>Run it for real in your terminal (needs your API key)</summary>
-<p>From your <strong>awesome-engineering-course</strong> folder, with the environment active (<a href="../../setup.html">setup</a>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>chapters/03-loop-engineering
+<summary>Run it for real (needs your API key)</summary>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>chapters/03-loop-engineering
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>naive_agent.py<span class="w"> </span>--ticket<span class="w"> </span>T-02<span class="w"> </span>--fault<span class="w"> </span>timeout_after_commit
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python<span class="w"> </span>naive_agent.py<span class="w"> </span>--ticket<span class="w"> </span>T-02<span class="w"> </span>--fault<span class="w"> </span>unavailable
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>python<span class="w"> </span>naive_agent.py<span class="w"> </span>--ticket<span class="w"> </span>T-03
 </code></pre></div>
-<p>Code: <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/naive_agent.py"><code>naive_agent.py</code></a> · <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/system_prompt.md"><code>system_prompt.md</code></a>. Real runs vary, so run each one three times.</p>
+Code: <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/naive_agent.py"><code>naive_agent.py</code></a> · <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/system_prompt.md"><code>system_prompt.md</code></a>. Real runs vary, so run each three times.</p>
 </details>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>Nothing compares the reply with the store's <b>records</b>.</li>
+<li><b>"Timed out"</b> doesn't say whether money moved, so the model guesses.</li>
+<li>Nothing <b>limits actions</b>: a second refund try goes straight through.</li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="2-1"></div>
 
 <p><a class="next-locked-target md-button" href="3-2-how-loops-go-wrong.html">Next: 3.2 How loops go wrong →</a></p>
@@ -2061,7 +2001,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="index.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: 2. Loop Engineering">
+          <a href="index.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: 3. Loop Engineering">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2071,7 +2011,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                2. Loop Engineering
+                3. Loop Engineering
               </div>
             </div>
           </a>

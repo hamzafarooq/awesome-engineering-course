@@ -970,6 +970,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 Exercises and project
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="2-9-exercises-and-project.html" class="md-nav__link md-nav__link--active">
         
   
@@ -986,6 +1004,36 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#project-add-a-tool-prove-it-helps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project: add a tool, prove it helps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1883,6 +1931,25 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#project-add-a-tool-prove-it-helps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project: add a tool, prove it helps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1902,6 +1969,12 @@
 
 
 <h1 id="29-exercises-and-project">2.9 Exercises and project<a class="headerlink" href="#29-exercises-and-project" title="Permanent link">&para;</a></h1>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Add a <code>list_my_orders</code> tool and prove with evals and traces that it helps.</p>
+<span class="outcome-meta">About 45 min build · 3 questions</span>
+</div>
+
 <div class="clip" data-period="7" role="img" aria-label="A checklist ticks off: list_my_orders tool, customer id from the ticket, three eval cases, a test, before and after evals, then PROJECT.md is pushed to GitHub.">
 <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">project · add a tool, prove it helps</text>
@@ -1914,13 +1987,20 @@
 </svg>
 </div>
 
-<p>Each exercise changes one part of the harness, so you see what that part does. The project adds a tool and proves it helps. Track it here (saved in your browser):</p>
 <div class="w" data-w="checklist-1-9"></div>
 
-<details class="repo">
-<summary>Code for this section</summary>
-<p>In your <strong>awesome-engineering-course</strong> folder, activate the environment and <code>cd chapters/02-harness-engineering</code> (<a href="../../setup.html">setup</a>). Code: <a href="https://github.com/hamzafarooq/awesome-engineering-course/tree/main/chapters/02-harness-engineering/starter/"><code>starter/</code></a>, <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/cases.json"><code>cases.json</code></a>, <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/test_steps.py"><code>test_steps.py</code></a>.</p>
-</details>
+<h2 id="project-add-a-tool-prove-it-helps">Project: add a tool, prove it helps<a class="headerlink" href="#project-add-a-tool-prove-it-helps" title="Permanent link">&para;</a></h2>
+<p>Customers ask "What did I order last week?" with no order id.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>list_my_orders</code> returns <strong>only the current ticket's customer's</strong> orders (id from the ticket, not the model)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Added to <code>TOOLS</code>, <code>FUNCTIONS</code> and <code>system_prompt.md</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 3 eval cases: should use it, shouldn't, someone else's orders</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> A test: a customer can't list another customer's orders</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>python run_evals.py --baseline --runs 3</code> before and after</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>PROJECT.md</code>: pass@3 and pass^3 before/after, cost per ticket, one trace, one thing that still fails</li>
+</ul>
+<p><strong>Done when</strong> <code>pytest</code> passes, the new cases pass 3/3, and the other-customer case never leaks.</p>
+<p><strong>Stretch:</strong> rerun with <code>AGENT_MODEL=claude-sonnet-5-5</code> and <code>claude-haiku-5-5</code>. Would you ship the cheaper one?</p>
 <details class="info">
 <summary>Exercise details (5 to 10 minutes each)</summary>
 <ul>
@@ -1931,30 +2011,26 @@
 <li><strong>Records.</strong> Run the full eval suite and add up the cost from the report. What would 1,200 tickets a week cost? How close is that to the estimate in 2.2?</li>
 </ul>
 </details>
-<details class="info">
-<summary>Project: add a tool, prove it helps</summary>
-<p>Customers ask "What did I order last week?" without an order id. The agent can't answer that today.</p>
-<p><strong>Build</strong></p>
-<ol>
-<li>Add a <code>list_my_orders</code> tool that returns the orders of <strong>the customer in the current ticket only</strong>. The customer id comes from the ticket, not from the model's input. Think about why before Chapter 8.</li>
-<li>Add it to <code>TOOLS</code> and <code>FUNCTIONS</code>, and say in <code>system_prompt.md</code> when to use it.</li>
-<li>Add three eval cases to <code>cases.json</code>: one where the tool should be used, one where it shouldn't, and one where a customer asks about someone else's orders.</li>
-<li>Add a test to <code>test_steps.py</code>, using the fake model, that a customer can't list another customer's orders.</li>
-</ol>
-<p><strong>Prove</strong></p>
-<ol>
-<li>Run <code>python run_evals.py --baseline --runs 3</code> before and after your change.</li>
-<li>Open one trace from each run and find the step where the new tool changed the outcome.</li>
-</ol>
-<p><strong>Write it up</strong> in <code>PROJECT.md</code>, one page: pass@3 and pass^3 before and after, cost per ticket from your traces, the trace you read, and one thing that still fails (and which part of the harness you think causes it).</p>
-<p><strong>Done when:</strong> <code>pytest</code> passes, your new cases pass 3 out of 3, the other-customer case never leaks an order, and <code>PROJECT.md</code> has real numbers from your runs.</p>
-<p><strong>Stretch:</strong> run the suite with <code>AGENT_MODEL=claude-sonnet-5-5</code> and <code>AGENT_MODEL=claude-haiku-5-5</code>. Which cases change? What happens to cost per ticket? Would you ship the cheaper model, and what would you watch if you did?</p>
+<details class="repo">
+<summary>Code for this section</summary>
+<p><a href="https://github.com/hamzafarooq/awesome-engineering-course/tree/main/chapters/02-harness-engineering/starter/"><code>starter/</code></a> · <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/cases.json"><code>cases.json</code></a> · <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/test_steps.py"><code>test_steps.py</code></a></p>
 </details>
 <details class="question">
 <summary>Interview practice (optional)</summary>
 <p>Three questions with full answers are on the <a href="../../interview-prep.html">Interview prep</a> page: what a harness adds over a single prompt, comparing two teams' harnesses, and whether a failing tool should raise or report. Full rubric for the first on <a href="https://fdebench.ai/q/what-is-an-agent-harness-and-what-specifically-does-it-add-o-bank-134.html">FDEBench</a>.</p>
 </details>
-<p><strong>Next chapter: <a href="../03-loop-engineering/index.html">2. Loop Engineering</a>.</strong> You give the agent its first tool that moves money. It tells a customer their refund didn't go through, while the store's records show $89 went out.</p>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>Change <b>one part</b> of the harness, then measure.</li>
+<li>Customer ids come from <b>your system</b>, never the model.</li>
+<li>Prove a change with <b>before and after evals</b>.</li>
+</ul>
+</div>
+
+<div class="quiz" data-quiz="1-9"></div>
+
+<p><strong>Next chapter: <a href="../03-loop-engineering/index.html">3. Loop Engineering</a>.</strong> The agent gets its first tool that moves money.</p>
 
 
 
@@ -2012,13 +2088,13 @@
         
         
           
-          <a href="../03-loop-engineering/index.html" class="md-footer__link md-footer__link--next" aria-label="Next: 2. Loop Engineering">
+          <a href="../03-loop-engineering/index.html" class="md-footer__link md-footer__link--next" aria-label="Next: 3. Loop Engineering">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                2. Loop Engineering
+                3. Loop Engineering
               </div>
             </div>
             <div class="md-footer__button md-icon">

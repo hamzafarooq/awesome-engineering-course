@@ -460,24 +460,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    1.1 What is a large language model?
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="1-1-what-is-an-llm.html" class="md-nav__link md-nav__link--active">
         
   
@@ -494,36 +476,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#what-that-toy-shows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What that toy shows
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1931,25 +1883,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#what-that-toy-shows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What that toy shows
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -1969,62 +1902,29 @@
 
 
 <h1 id="11-what-is-a-large-language-model">1.1 What is a large language model?<a class="headerlink" href="#11-what-is-a-large-language-model" title="Permanent link">&para;</a></h1>
-<div class="video-block" id="watch">
-<div class="card-label">Watch first · Lesson 1.1 · 5 min 30 s</div>
-<video controls="controls" poster="../../assets/video/lesson-1-1-poster.jpg" preload="metadata">
-  <source src="../../assets/video/lesson-1-1.mp4" type="video/mp4">
-</video>
-<p class="video-note">Lesson 1.1, What a large language model actually is, covers sections 1.1 and 1.2. Draft: the voice is a placeholder until the final recording.</p>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Explain how an LLM writes an answer, and why it can sound sure and still be wrong.</p>
+<span class="outcome-meta">3 min video · 2 min try it · 3 questions</span>
 </div>
-<p>A <strong>large language model</strong>, or <strong>LLM</strong>, has learned one thing: <strong>continue text</strong>. Give it the start of something, and it predicts what comes next.</p>
-<p>The <strong>model</strong> itself is a huge <strong>neural network</strong>: billions of numbers, called <strong>weights</strong>, tuned while it read an enormous amount of writing. It doesn't look anything up. It writes what most plausibly follows.</p>
-<p>It writes in <strong>tokens</strong>, small chunks of text. A token is about three quarters of an English word. The model predicts one token, adds it to the text, reads everything again, and predicts the next. <strong>You pay per token</strong>, both ways.</p>
-<p>Now be the model:</p>
+
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-1-1-poster.jpg">
+  <source src="../../assets/video/clip-1-1.mp4" type="video/mp4">
+</video>
+</div>
+
 <div class="w" data-w="next-word-0-1"></div>
 
-<h2 id="what-that-toy-shows">What that toy shows<a class="headerlink" href="#what-that-toy-shows" title="Permanent link">&para;</a></h2>
+<div class="recap">
+<span class="recap-label">Recap</span>
 <ul>
-<li><strong>Plausible isn't true.</strong> Asked about the weather right now, the model can't look outside, but a confident forecast is still the most plausible text. That's a <strong>hallucination</strong>: not a lie, and not a bug you can switch off.</li>
-<li><strong>Answers vary.</strong> The model <strong>samples</strong> from the likely options, so the same question can get different answers. You'll always test more than once.</li>
+<li>An LLM <b>predicts the next token</b>. It doesn't look anything up.</li>
+<li><b>Plausible isn't true.</b> A made-up answer is a hallucination.</li>
+<li>It <b>samples</b>, so the same question can get different answers.</li>
 </ul>
-<details class="info">
-<summary>What it's good at, and what it lacks on its own</summary>
-<table>
-<thead>
-<tr>
-<th>It's good at</th>
-<th>It doesn't have, on its own</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Understanding what someone is asking, even when it's phrased badly</td>
-<td>Any information that wasn't in its training or in your message, like your company's data</td>
-</tr>
-<tr>
-<td>Writing clear, natural replies in many languages and tones</td>
-<td>Anything that happened after its training ended</td>
-</tr>
-<tr>
-<td>Reasoning through a problem step by step</td>
-<td>Today's date, or any sense of time passing</td>
-</tr>
-<tr>
-<td>Following the rules and examples you give it</td>
-<td>A memory of earlier conversations</td>
-</tr>
-<tr>
-<td>Deciding which of several options fits a situation</td>
-<td>Any way to take action in the world, like issuing a refund</td>
-</tr>
-</tbody>
-</table>
-<p>The right column is the list of things you'll build in this course.</p>
-</details>
-<details class="repo">
-<summary>Code for this chapter</summary>
-<p>This section is reading only. The chapter's code is in <a href="https://github.com/hamzafarooq/awesome-engineering-course/tree/main/chapters/01-foundations/"><code>chapters/01-foundations/</code></a>. You'll need it from 1.2, so if you haven't yet, follow <a href="../../setup.html">Set up your computer</a>.</p>
-</details>
+</div>
+
 <div class="quiz" data-quiz="0-1"></div>
 
 <p><a class="next-locked-target md-button" href="1-2-talking-to-an-llm.html">Next: 1.2 Talking to an LLM from code →</a></p>

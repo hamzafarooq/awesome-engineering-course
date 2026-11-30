@@ -746,24 +746,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2.1 See it break
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="2-1-see-it-break.html" class="md-nav__link md-nav__link--active">
         
   
@@ -780,36 +762,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#why-it-breaks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why it breaks
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1931,25 +1883,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#why-it-breaks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why it breaks
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -1969,26 +1902,21 @@
 
 
 <h1 id="21-see-it-break">2.1 See it break<a class="headerlink" href="#21-see-it-break" title="Permanent link">&para;</a></h1>
-<div class="video-block" id="watch">
-<div class="card-label">Watch first · Lesson 2.1 · 5 min 36 s</div>
-<video controls="controls" poster="../../assets/video/lesson-2-1-poster.jpg" preload="metadata">
-  <source src="../../assets/video/lesson-2-1.mp4" type="video/mp4">
-</video>
-<p class="video-note">Lesson 2.1, Why a bare model fails your customers, covers sections 2.1 and 2.2. Draft: the voice is a placeholder until the final recording.</p>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Explain why a model with one prompt guesses, and name the four things it is missing.</p>
+<span class="outcome-meta">2 min video · 3 min try it · 3 questions</span>
 </div>
-<p>Most teams start here: take a capable model, paste the store's help pages into its prompt, and let it answer customers. <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/baseline.py"><code>baseline.py</code></a> does exactly that, in <strong>one model call</strong>. Try it on two tickets, then try the harness you're about to build.</p>
+
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-2-1-poster.jpg">
+  <source src="../../assets/video/clip-2-1.mp4" type="video/mp4">
+</video>
+</div>
+
+<p>Run both tickets through <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/baseline.py"><code>baseline.py</code></a>: one model call, help pages in the prompt.</p>
 <div class="w" data-w="break-1-1"></div>
 
-<p><strong>Run T-01 with one call a few times.</strong> The wording changes, and so does whether it guesses. The real answer, November 8, isn't anywhere it can see.</p>
-<h2 id="why-it-breaks">Why it breaks<a class="headerlink" href="#why-it-breaks" title="Permanent link">&para;</a></h2>
-<p>Nothing is wrong with the model. It's missing four things:</p>
-<ol>
-<li><strong>It can't look anything up.</strong> No way to reach the order system.</li>
-<li><strong>It doesn't know the situation.</strong> No clock, no idea who's asking.</li>
-<li><strong>Nothing checks its answer.</strong> A guess goes straight to the customer.</li>
-<li><strong>Nobody can see what happened.</strong> No record of what it read.</li>
-</ol>
-<p>You build all four around the model. That code is the <strong>harness</strong>.</p>
 <details class="repo">
 <summary>Run it for real in your terminal (needs your API key)</summary>
 <p>From your <strong>awesome-engineering-course</strong> folder, with the environment active (<a href="../../setup.html">setup</a>), <code>cd chapters/02-harness-engineering</code> and open a Python shell:</p>
@@ -2008,6 +1936,15 @@
 </code></pre></div>
 <p>Code: <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/baseline.py"><code>baseline.py</code></a>. Real runs vary, so run each one three times.</p>
 </details>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>It got the policy right because the page was <b>in its prompt</b>.</li>
+<li>It <b>made up</b> the delivery date: it can't reach the order system.</li>
+<li>When an agent fails, check <b>what it could see and do</b> first.</li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="1-1"></div>
 
 <p><a class="next-locked-target md-button" href="2-2-what-a-harness-is.html">Next: 2.2 What a harness is →</a></p>

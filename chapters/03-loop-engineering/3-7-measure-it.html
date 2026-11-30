@@ -1256,24 +1256,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    3.7 Measure it
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="3-7-measure-it.html" class="md-nav__link md-nav__link--active">
         
   
@@ -1290,36 +1272,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#run-it-for-real" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run it for real
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1931,25 +1883,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#run-it-for-real" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run it for real
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -1969,6 +1902,12 @@
 
 
 <h1 id="37-measure-it">3.7 Measure it<a class="headerlink" href="#37-measure-it" title="Permanent link">&para;</a></h1>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Measure how often the agent's words and the store's records disagree, before and after.</p>
+<span class="outcome-meta">1 min clip · 3 min try it · 20 min run · 3 questions</span>
+</div>
+
 <div class="clip" data-period="8" role="img" aria-label="Eight cases run three times each for the naive agent and the checked agent. Mismatch marks appear on the naive side only.">
 <svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">8 cases × 3 runs · before and after</text>
@@ -1984,14 +1923,24 @@
 </svg>
 </div>
 
-<p>The chapter's number is the <strong>mismatch rate</strong>: the share of runs where the reply says something the store's records don't back up. Get a feel for it, and for <strong>pass@3</strong> (passed at least once) vs <strong>pass^3</strong> (passed every time):</p>
+<p>The number is the <strong>mismatch rate</strong>. Feel the difference between <strong>pass@3</strong> (passed once) and <strong>pass^3</strong> (passed every time):</p>
 <div class="w" data-w="passk-2-7"></div>
 
-<h2 id="run-it-for-real">Run it for real<a class="headerlink" href="#run-it-for-real" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>run_evals.py<span class="w"> </span>--naive<span class="w"> </span>--runs<span class="w"> </span><span class="m">3</span><span class="w">   </span><span class="c1"># ~50 runs, needs an API key</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>run_evals.py<span class="w"> </span>--naive<span class="w"> </span>--runs<span class="w"> </span><span class="m">3</span><span class="w">   </span><span class="c1"># needs an API key</span>
 </code></pre></div>
-<p><a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/cases.json"><code>cases.json</code></a> has 8 cases (refunds, timeouts, outages, over-limit, an injection). Every case ends with <code>words_match_records</code>, a check with <strong>its own patterns</strong>, so a gap in your evidence check can't hide in the eval.</p>
-<p>Read in this order: <strong>mismatch rate</strong> before vs after → <strong>money checks</strong> (<code>refund_total</code> must never fail) → <strong>pass^3</strong> on cases where the agent should act → <strong>cost per run</strong>. Open failures with <code>python -m shared.trace traces/&lt;id&gt;.jsonl</code>.</p>
+<details class="info">
+<summary>What's in the eval</summary>
+<p><a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/cases.json"><code>cases.json</code></a> has 8 cases: refunds, timeouts, outages, over the limit, an injection. Read the mismatch rate first, then money checks, then pass^3, then cost per run. Open failures with <code>python -m shared.trace traces/&lt;id&gt;.jsonl</code>.</p>
+</details>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li><b>pass^3</b> needs every run to pass: that's what customers feel.</li>
+<li>The eval uses <b>its own</b> claim patterns, so gaps in your check can't hide.</li>
+<li>0% mismatches with every ticket handed off is <b>honest but not useful</b>.</li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="2-7"></div>
 
 <p><a class="next-locked-target md-button" href="3-8-in-production.html">Next: 3.8 In production →</a></p>

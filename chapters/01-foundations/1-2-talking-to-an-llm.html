@@ -1902,26 +1902,23 @@
 
 
 <h1 id="12-talking-to-an-llm-from-code">1.2 Talking to an LLM from code<a class="headerlink" href="#12-talking-to-an-llm-from-code" title="Permanent link">&para;</a></h1>
-<div class="clip" data-period="9.5" role="img" aria-label="Your code tells the model a name in call 1. In call 2 it asks for the name, and the model doesn't know it: each call starts from nothing, so your code must send the conversation every time.">
-<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="28" class="mono">1.2 · two calls, no memory</text>
-  <g class="pop" data-at="0.2"><rect x="40" y="46" width="150" height="40" rx="10" class="box store"/><text x="115" y="71" class="mono-dark" text-anchor="middle">your code</text></g>
-  <g class="pop" data-at="0.4"><rect x="530" y="46" width="150" height="40" rx="10" class="model"/><text x="605" y="71" class="mono-dark" text-anchor="middle" style="fill:#fff">model</text></g>
-  <text x="40" y="126" class="mono" data-at="0.8">call 1</text>
-  <text x="96" y="126" class="body" font-size="14" data-at="0.9" data-type="1.0">"Hi, my name is Maya."</text>
-  <circle cx="330" cy="121" r="6" class="good travel" style="--dx: 150px" data-at="2.0"/>
-  <text x="500" y="126" class="body" font-size="14" data-at="2.9" data-type="0.6">"Hi Maya!"</text>
-  <text x="40" y="172" class="mono" data-at="3.8">call 2</text>
-  <text x="96" y="172" class="body" font-size="14" data-at="3.9" data-type="0.8">"What's my name?"</text>
-  <circle cx="330" cy="167" r="6" class="good travel" style="--dx: 150px" data-at="4.8"/>
-  <text x="500" y="172" class="body" font-size="14" style="fill:#C2412B" data-at="5.7" data-type="1.0">"I don't know your name."</text>
-  <g class="stamp" data-at="6.9"><rect x="40" y="196" width="300" height="36" rx="8" fill="#FFE9E3"/><text x="190" y="219" class="mono-dark" text-anchor="middle" style="fill:#C2412B">each call starts from nothing</text></g>
-  <text x="696" y="252" class="mono-dark" text-anchor="end" style="fill:#1D7581" data-at="7.6">fix: send the conversation every time</text>
-</svg>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Send a model a request from Python, read what comes back, and explain why it forgets.</p>
+<span class="outcome-meta">1.5 min video · 3 min try it · 3 questions</span>
 </div>
 
-<p>In a chat app, the app keeps your conversation for you. In your own software there's no app. Your code talks to the model directly through an <strong>API</strong> (a way for one program to call another), so your code does that job.</p>
-<p>Here's the whole of <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/01-foundations/first_call.py"><code>first_call.py</code></a>:</p>
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-1-2-poster.jpg">
+  <source src="../../assets/video/clip-1-2.mp4" type="video/mp4">
+</video>
+</div>
+
+<p>Build the request your code sends. Ask for the name with and without the earlier messages.</p>
+<div class="w" data-w="request-0-2"></div>
+
+<details class="example">
+<summary>The whole of first_call.py</summary>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">Anthropic</span><span class="p">()</span>  <span class="c1"># reads your API key from ANTHROPIC_API_KEY</span>
@@ -1942,41 +1939,29 @@
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Tokens in: "</span><span class="p">,</span> <span class="n">usage</span><span class="o">.</span><span class="n">input_tokens</span><span class="p">)</span>
 <a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Tokens out:"</span><span class="p">,</span> <span class="n">usage</span><span class="o">.</span><span class="n">output_tokens</span><span class="p">)</span>
 </code></pre></div>
-<ul>
-<li><strong><code>model</code></strong>: which model to use.</li>
-<li><strong><code>max_tokens</code></strong>: a ceiling on the reply's length.</li>
-<li><strong><code>messages</code></strong>: the conversation so far. Each message has a <strong>role</strong>: <code>user</code> for the person, <code>assistant</code> for the model.</li>
-</ul>
-<p>The reply is a list of <strong>content blocks</strong>, plus <code>usage</code>: the tokens each way, which tells you the cost.</p>
-<p>Now build requests yourself. Ask for the name with and without the earlier messages:</p>
-<div class="w" data-w="request-0-2"></div>
-
-<p>Two things to keep: <strong>the model has no memory between calls</strong>, and <strong>it doesn't know the date</strong> unless your code tells it.</p>
+<p><strong><code>model</code></strong> picks the model. <strong><code>max_tokens</code></strong> caps the reply. <strong><code>messages</code></strong> is the conversation so far, each with a role: <code>user</code> or <code>assistant</code>.</p>
+</details>
 <details class="repo">
 <summary>Run it for real (needs your API key)</summary>
-<p>From your <strong>awesome-engineering-course</strong> folder, with the environment active (<code>source .venv/bin/activate</code>, Windows: <code>.venv\Scripts\Activate.ps1</code>) and your API key set (<a href="../../setup.html">setup</a>):</p>
+<p>From your <strong>awesome-engineering-course</strong> folder, with the environment active and your API key set (<a href="../../setup.html">setup</a>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>chapters/01-foundations/first_call.py
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>chapters/01-foundations/no_memory.py
 </code></pre></div>
-<p>Code: <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/01-foundations/first_call.py"><code>first_call.py</code></a> · <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/01-foundations/no_memory.py"><code>no_memory.py</code></a>. Example output of <code>no_memory.py</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>1. Two separate calls
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>   you: Hi, my name is Maya.
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>   llm: Hi Maya! It's nice to meet you. How can I help you today?
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>   you: What's my name?
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>   llm: I don't know your name. You haven't told me in this conversation.
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>2. The same question, with the conversation sent along
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>   llm: Your name is Maya.
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>3. What day is it?
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>   llm: I don't have access to real-time information, so I can't know today's date.
-</code></pre></div>
-<p>Your wording and token counts will differ a little each run.</p>
+<p>Code: <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/01-foundations/first_call.py"><code>first_call.py</code></a> · <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/01-foundations/no_memory.py"><code>no_memory.py</code></a>. Wording and token counts differ a little each run.</p>
 </details>
 <details class="info">
 <summary>What does a call cost?</summary>
-<p>Prices are per million tokens. At Claude Opus 5.5's list price of $4 per million input tokens and $20 per million output tokens, a short call like <code>first_call.py</code> costs about a tenth of a cent. An agent may make several calls per question, and a business may get thousands of questions a day, so watch tokens from the first call. Every call in a conversation also gets bigger, because the whole history goes along each time.</p>
+<p>You pay per million tokens, in and out. At Claude Opus 5.5's list price ( in,  out), a call like <code>first_call.py</code> costs about a tenth of a cent. Agents make several calls per question, and every call in a conversation grows, because the whole history goes along.</p>
 </details>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li><b>Each call stands alone.</b> The model remembers nothing between calls.</li>
+<li>A chat app seems to remember because it <b>resends the whole conversation</b>. In your code, that's your job.</li>
+<li><b>max_tokens</b> caps the reply. Too low, and it stops mid-sentence.</li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="0-2"></div>
 
 <p><a class="next-locked-target md-button" href="1-3-what-an-llm-cant-do.html">Next: 1.3 What an LLM can't do on its own →</a></p>

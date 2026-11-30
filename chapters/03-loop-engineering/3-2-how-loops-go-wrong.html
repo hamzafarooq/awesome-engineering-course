@@ -1902,6 +1902,12 @@
 
 
 <h1 id="32-how-loops-go-wrong">3.2 How loops go wrong<a class="headerlink" href="#32-how-loops-go-wrong" title="Permanent link">&para;</a></h1>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Name the three ways a loop fails once its tools can move money.</p>
+<span class="outcome-meta">1 min clip · 2 min sort · 3 questions</span>
+</div>
+
 <div class="clip" data-period="8" role="img" aria-label="The model decides alone when to stop. Three failures flash: stopped too early, didn't stop, claimed what didn't happen.">
 <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">who decides the loop is done?</text>
@@ -1917,7 +1923,7 @@
 </svg>
 </div>
 
-<p>In the Chapter 2 loop, the run ends when <strong>the model stops asking for tools</strong>, and its last message goes straight to the customer. With a tool that moves money, that goes wrong in three ways.</p>
+<p>Sort each case into its failure:</p>
 <div class="w" data-w="sort-2-2"></div>
 
 <table>
@@ -1932,7 +1938,7 @@
 <tr>
 <td>Safe to run twice?</td>
 <td>Yes</td>
-<td>Only if the 2nd call can't pay again</td>
+<td>Only with a key</td>
 </tr>
 <tr>
 <td>Undo a mistake?</td>
@@ -1946,7 +1952,15 @@
 </tr>
 </tbody>
 </table>
-<p><strong>The rule for this chapter: the prompt asks; the code checks.</strong> The next four steps each fix one failure.</p>
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>Three failures: <b>stopped too early</b>, <b>didn't stop</b>, <b>claimed what didn't happen</b>.</li>
+<li>In the Chapter 2 loop, the <b>model</b> decides the work is done.</li>
+<li>Rule for this chapter: <b>the prompt asks; the code checks.</b></li>
+</ul>
+</div>
+
 <div class="quiz" data-quiz="2-2"></div>
 
 <p><a class="next-locked-target md-button" href="3-3-a-write-tool-with-receipts.html">Next: 3.3 Step 1: receipts →</a></p>

@@ -228,3 +228,9 @@ a.is-locked::after { content: "  🔒"; }
   .md-typeset .budget-steps li { grid-template-columns: 1fr; gap: .1rem; }
   .pk-stats { grid-template-columns: 1fr; }
 }
+
+/* Ch3 3.7 pass@k grid: fit 390px phones (2026-11-29). */
+@media screen and (max-width: 44.9375em) {
+  .pk-grid { grid-template-columns: minmax(0, 1fr) repeat(3, 2.5rem); max-width: 100%; }
+  .pk-case { overflow-wrap: anywhere; }
+}
