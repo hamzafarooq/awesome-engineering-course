@@ -4,7 +4,7 @@ title: "Chapter 5: Tool Design"
 
 <div class="page-hero" markdown>
 <div markdown>
-<span class="eyebrow">Chapter 5 · Week 2: What it knows and can do</span>
+<span class="eyebrow">Chapter 5 · Module 2: What it knows and can do</span>
 
 # Tool Design
 

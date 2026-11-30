@@ -71,7 +71,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - "Week 1 · Build one agent":
+  - "Module 1 · Build your harness from scratch":
       - Set up your computer: setup.md
       - 1. Foundations:
           - chapters/01-foundations/index.md
@@ -104,14 +104,14 @@ nav:
           - 3.7 Measure it: chapters/03-loop-engineering/3-7-measure-it.md
           - 3.8 In production: chapters/03-loop-engineering/3-8-in-production.md
           - 3.9 Exercises and project: chapters/03-loop-engineering/3-9-exercises-and-project.md
-  - "Week 2 · What it knows and can do":
+  - "Module 2 · What it knows and can do":
       - 4. Context Engineering: chapters/04-context-engineering.md
       - 5. Tool Design: chapters/05-tool-design.md
       - 6. Memory Architecture: chapters/06-memory-architecture.md
-  - "Week 3 · From one agent to a team":
+  - "Module 3 · From one agent to a team":
       - 7. Orchestration Patterns: chapters/07-orchestration-patterns.md
       - 8. Guardrails & Human Approval: chapters/08-guardrails-and-human-approval.md
-  - "Week 4 · Ship it":
+  - "Module 4 · Ship it":
       - 9. Evals for Agents: chapters/09-evals-for-agents.md
       - 10. Observability & Tracing: chapters/10-observability-and-tracing.md
       - Capstone - Ship the Support Team: chapters/capstone.md

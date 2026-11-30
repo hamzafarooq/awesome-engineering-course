@@ -4,7 +4,7 @@ title: "Chapter 8: Guardrails & Human Approval"
 
 <div class="page-hero" markdown>
 <div markdown>
-<span class="eyebrow">Chapter 8 · Week 3: From one agent to a team</span>
+<span class="eyebrow">Chapter 8 · Module 3: From one agent to a team</span>
 
 # Guardrails & Human Approval
 

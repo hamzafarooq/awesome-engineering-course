@@ -4,7 +4,7 @@ title: "Chapter 7: Orchestration Patterns"
 
 <div class="page-hero" markdown>
 <div markdown>
-<span class="eyebrow">Chapter 7 · Week 3: From one agent to a team</span>
+<span class="eyebrow">Chapter 7 · Module 3: From one agent to a team</span>
 
 # Orchestration Patterns
 

@@ -5,7 +5,7 @@ description: Start here. What a large language model is, how to talk to one from
 
 <div class="page-hero" markdown>
 <div markdown>
-<span class="eyebrow">Chapter 1 · Week 1: Build one agent</span>
+<span class="eyebrow">Chapter 1 · Module 1: Build your harness from scratch</span>
 
 # Foundations
 

@@ -232,3 +232,11 @@ body, input { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
   .md-typeset .outcome p { font-size: 1.08rem; }
   .md-typeset .outcome, .md-typeset .recap { padding: 1.2em 1.2em; }
 }
+
+/* ---- No dead space (2026-11-30): pages have few headings now, so the empty "On this page" column
+   on the right goes away and the content takes the width. Titles shrink instead of breaking mid-word. */
+.md-sidebar--secondary:not(:has(.md-nav__link)) { display: none; }
+.md-typeset h1, .md-typeset .page-hero h1 { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.md-typeset .page-hero h1 { font-size: clamp(2.2rem, 3.6vw, 3.1rem); }
+.md-typeset .page-hero { grid-template-columns: minmax(min-content, 1fr) minmax(0, 1fr); }
+.md-typeset .clip { max-width: 880px; }

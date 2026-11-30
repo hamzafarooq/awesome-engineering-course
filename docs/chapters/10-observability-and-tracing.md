@@ -4,7 +4,7 @@ title: "Chapter 10: Observability & Tracing"
 
 <div class="page-hero" markdown>
 <div markdown>
-<span class="eyebrow">Chapter 10 · Week 4: Ship it</span>
+<span class="eyebrow">Chapter 10 · Module 4: Ship it</span>
 
 # Observability & Tracing
 

@@ -4,7 +4,7 @@ title: "Chapter 4: Context Engineering"
 
 <div class="page-hero" markdown>
 <div markdown>
-<span class="eyebrow">Chapter 4 · Week 2: What it knows and can do</span>
+<span class="eyebrow">Chapter 4 · Module 2: What it knows and can do</span>
 
 # Context Engineering
 

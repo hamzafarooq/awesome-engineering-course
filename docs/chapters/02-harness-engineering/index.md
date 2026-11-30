@@ -5,7 +5,7 @@ description: Build a working support agent from scratch in Python, one piece at 
 
 <div class="page-hero" markdown>
 <div markdown>
-<span class="eyebrow">Chapter 2 · Week 1: Build one agent</span>
+<span class="eyebrow">Chapter 2 · Module 1: Build your harness from scratch</span>
 
 # Harness Engineering
 

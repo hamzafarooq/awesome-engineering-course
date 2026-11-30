@@ -5,7 +5,7 @@ description: Give the support agent its first tool that moves money, and build a
 
 <div class="page-hero" markdown>
 <div markdown>
-<span class="eyebrow">Chapter 3 · Week 1: Build one agent</span>
+<span class="eyebrow">Chapter 3 · Module 1: Build your harness from scratch</span>
 
 # Loop Engineering
 

@@ -4,7 +4,7 @@ title: "Chapter 6: Memory Architecture"
 
 <div class="page-hero" markdown>
 <div markdown>
-<span class="eyebrow">Chapter 6 · Week 2: What it knows and can do</span>
+<span class="eyebrow">Chapter 6 · Module 2: What it knows and can do</span>
 
 # Memory Architecture
 

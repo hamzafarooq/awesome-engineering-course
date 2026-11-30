@@ -4,7 +4,7 @@ title: "Chapter 9: Evals for Agents"
 
 <div class="page-hero" markdown>
 <div markdown>
-<span class="eyebrow">Chapter 9 · Week 4: Ship it</span>
+<span class="eyebrow">Chapter 9 · Module 4: Ship it</span>
 
 # Evals for Agents
 

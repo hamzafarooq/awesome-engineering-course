@@ -7,7 +7,7 @@ title: "3.1 See it break"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Show why a loop that trusts the model's last message tells customers the wrong thing about their money.</p>
-<span class="outcome-meta">1 min video · 3 min try it</span>
+<span class="outcome-meta">1.5 min video · 3 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -34,7 +34,7 @@ The agent gets one new tool, **`issue_refund`**. Then the payment service times 
 <ul>
 <li>Nothing compares the reply with the store's <b>records</b>.</li>
 <li><b>"Timed out"</b> doesn't say whether money moved, so the model guesses.</li>
-<li>Nothing <b>limits actions</b>: a second refund try goes straight through.</li>
+<li>Nothing in the loop <b>limits actions</b>: only the store's own check stopped a second refund.</li>
 </ul>
 </div>
 
