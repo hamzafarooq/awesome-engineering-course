@@ -49,6 +49,14 @@ has_key = bool(os.environ.get("ANTHROPIC_API_KEY"))
 check("An API key is set (ANTHROPIC_API_KEY)", has_key,
       "Run `export ANTHROPIC_API_KEY=your-key` (Windows PowerShell: `$env:ANTHROPIC_API_KEY=\"your-key\"`).")
 
+# A coding assistant is recommended, not required: report it without failing the check.
+import shutil
+assistant = next((name for name in ("claude", "codex") if shutil.which(name)), None)
+print(f"  {'✓' if assistant else '·'} A coding assistant is installed ({assistant or 'claude or codex'})")
+if not assistant:
+    print("      Optional: install Claude Code (curl -fsSL https://claude.ai/install.sh | bash)")
+    print("      or Codex (npm install -g @openai/codex), then run it in this folder.")
+
 if "--call" in sys.argv and ok:
     try:
         import anthropic
@@ -57,7 +65,7 @@ if "--call" in sys.argv and ok:
             messages=[{"role": "user", "content": "Reply with the single word: ready"}],
         )
         text = "".join(b.text for b in reply.content if b.type == "text").strip()
-        check(f"The model answered: {text!r}", True)
+        check(f"The API answered ({text!r})", True)
     except Exception as exc:  # show the error type, never the key
         check(f"The API call failed ({type(exc).__name__})", False,
               "Check that your key is correct and active in the Anthropic Console.")

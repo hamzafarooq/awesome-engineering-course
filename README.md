@@ -57,18 +57,24 @@ Every page of the course website is a Markdown file in [`docs/`](docs/), and eve
 
 ## Get started
 
-The full, step-by-step setup (with what each step does and how to fix common problems) is in [Set up your computer](docs/setup.md). The short version:
+Step by step, with fixes for common problems: [Set up your computer](docs/setup.md). The short version:
 
 ```bash
 git clone https://github.com/hamzafarooq/awesome-engineering-course.git
 cd awesome-engineering-course
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
-export ANTHROPIC_API_KEY=...                         # or run `ant auth login` once
+export ANTHROPIC_API_KEY=...
 
-python scripts/check_setup.py                        # check everything is ready
+python scripts/check_setup.py --call                 # check everything is ready
 python chapters/01-foundations/first_call.py         # your first LLM call
-python chapters/01-foundations/tool_by_hand.py       # an LLM connected to a tool
+```
+
+Then open a coding assistant **inside this folder**, so it can explain the code, give hints on the exercises and run the tests with you. Both read [`AGENTS.md`](AGENTS.md):
+
+```bash
+claude      # Claude Code: curl -fsSL https://claude.ai/install.sh | bash
+codex       # Codex: npm install -g @openai/codex
 ```
 
 ## Shared code
