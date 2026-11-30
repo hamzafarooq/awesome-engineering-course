@@ -289,18 +289,21 @@
   else mountAll();
 })();
 
-// Cinematic release: the hero link opens a pop-up player that starts with sound; closing stops it.
+// Cinematic release: the hero link opens a pop-up player, paused on the poster with a big play
+// button; it starts (with sound) only when that is pressed. Closing stops it and resets it.
 (function () {
   const link = document.querySelector('.lp-film-link'), dlg = document.querySelector('.lp-film-modal');
   if (!link || !dlg || !dlg.showModal) return;
-  const v = dlg.querySelector('video');
-  const close = () => { v.pause(); dlg.close(); };
+  const v = dlg.querySelector('video'), big = dlg.querySelector('.lp-film-bigplay');
+  const reset = () => { v.pause(); v.controls = false; dlg.classList.remove('is-playing'); try { v.currentTime = 0; } catch (e) {} };
   link.addEventListener('click', (e) => {
     e.preventDefault();
-    if (!v.getAttribute('src')) v.src = link.dataset.film;
-    dlg.showModal(); v.currentTime = 0; v.muted = false; v.play();
+    if (!v.getAttribute('src')) { v.src = link.dataset.film; v.preload = 'metadata'; }
+    dlg.showModal();
   });
-  dlg.querySelector('.lp-film-close').addEventListener('click', close);
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });   // click outside the film
-  dlg.addEventListener('close', () => v.pause());                            // Esc
+  big.addEventListener('click', () => { dlg.classList.add('is-playing'); v.controls = true; v.muted = false; v.play(); });
+  v.addEventListener('ended', reset);
+  dlg.querySelector('.lp-film-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // click outside the film
+  dlg.addEventListener('close', reset);                                          // Esc, x, outside click
 })();
