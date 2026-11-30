@@ -23,3 +23,6 @@ HANDOFF.md
 
 # Archives (e.g. video project exports) never belong in the course repo
 *.zip
+
+# Hero film: web, reel and archival stock clips are small enough to keep
+!video/**/*.mp4

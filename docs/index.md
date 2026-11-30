@@ -13,7 +13,7 @@ hide:
 <p class="lp-sub2">A hands-on course. Start with one model and one tool. Finish with a team of agents that is tested, traced and safe with real money.</p>
 <div class="lp-actions2">
 <a class="lp-btn2" href="chapters/01-foundations/index.html">Start the course</a>
-<a class="lp-link2" href="#tour">Watch the 37-second tour →</a>
+<a class="lp-film-link" href="#film" data-film="assets/video/course-film.mp4"><span class="lp-film-thumb"><img src="assets/video/course-film-thumb.jpg" alt="" width="480" height="270"><span class="lp-film-dot" aria-hidden="true"></span></span><span class="lp-film-text">Watch our<br>cinematic release<small>52 s · sound on</small></span></a>
 </div>
 <p class="lp-meta2">4 modules · 10 chapters · 8 projects · Python, no framework</p>
 </div>
@@ -29,6 +29,12 @@ hide:
 </figcaption>
 </figure>
 </section>
+
+<dialog class="lp-film-modal" id="film" aria-label="Our cinematic release">
+<button class="lp-film-close" type="button" aria-label="Close">×</button>
+<video preload="none" playsinline controls poster="assets/video/course-film-poster.jpg"></video>
+<p class="lp-film-credit">Music: “Can You Hear The Music” (Oppenheimer) remake by <a href="https://www.youtube.com/channel/UClXVDVAuOUCzTVvrDsTp4sQ" target="_blank" rel="noopener">MusaNCM – Music For Creators</a>. Footage: NASA/JPL-Caltech, NASA, Prelinger Archives; full credits at the end.</p>
+</dialog>
 
 <section class="lp-strip">
 <span class="lp-strip-label">// Trusted by leaders at</span>
