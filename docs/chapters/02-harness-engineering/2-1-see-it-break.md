@@ -4,32 +4,21 @@ title: "2.1 See it break"
 
 # 2.1 See it break
 
-<div class="video-block" id="watch" markdown>
-<div class="card-label">Watch first · Lesson 2.1 · 5 min 36 s</div>
-
-<video controls preload="metadata" poster="../../assets/video/lesson-2-1-poster.jpg">
-  <source src="../../assets/video/lesson-2-1.mp4" type="video/mp4">
-</video>
-
-<p class="video-note">Lesson 2.1, Why a bare model fails your customers, covers sections 2.1 and 2.2. Draft: the voice is a placeholder until the final recording.</p>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Explain why a model with one prompt guesses, and name the four things it is missing.</p>
+<span class="outcome-meta">2 min video · 3 min try it · 3 questions</span>
 </div>
 
-Most teams start here: take a capable model, paste the store's help pages into its prompt, and let it answer customers. [`baseline.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/baseline.py) does exactly that, in **one model call**. Try it on two tickets, then try the harness you're about to build.
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-2-1-poster.jpg">
+  <source src="../../assets/video/clip-2-1.mp4" type="video/mp4">
+</video>
+</div>
+
+Run both tickets through [`baseline.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/baseline.py): one model call, help pages in the prompt.
 
 <div class="w" data-w="break-1-1"></div>
-
-**Run T-01 with one call a few times.** The wording changes, and so does whether it guesses. The real answer, November 8, isn't anywhere it can see.
-
-## Why it breaks
-
-Nothing is wrong with the model. It's missing four things:
-
-1. **It can't look anything up.** No way to reach the order system.
-2. **It doesn't know the situation.** No clock, no idea who's asking.
-3. **Nothing checks its answer.** A guess goes straight to the customer.
-4. **Nobody can see what happened.** No record of what it read.
-
-You build all four around the model. That code is the **harness**.
 
 ??? repo "Run it for real in your terminal (needs your API key)"
     From your **awesome-engineering-course** folder, with the environment active ([setup](../../setup.md)), `cd chapters/02-harness-engineering` and open a Python shell:
@@ -54,6 +43,15 @@ You build all four around the model. That code is the **harness**.
     ```
 
     Code: [`baseline.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/baseline.py). Real runs vary, so run each one three times.
+
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>It got the policy right because the page was <b>in its prompt</b>.</li>
+<li>It <b>made up</b> the delivery date: it can't reach the order system.</li>
+<li>When an agent fails, check <b>what it could see and do</b> first.</li>
+</ul>
+</div>
 
 <div class="quiz" data-quiz="1-1"></div>
 

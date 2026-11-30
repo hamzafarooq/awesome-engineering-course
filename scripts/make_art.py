@@ -33,7 +33,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "assets" / "img" / "art"
-MODELS = ["gpt-image-2.5-sunburst", "gpt-image-1"]  # first one that works wins
+MODELS = ["gpt-image-2", "gpt-image-1.5"]  # first one that works wins
 
 STYLE = (
     "Hand-drawn illustration in fine black ink linework with loose, soft watercolour washes, "
@@ -42,6 +42,36 @@ STYLE = (
     "both adults, natural proportions, relaxed expressions. Colour palette: mostly muted sage, warm sand and "
     "soft grey, with coral (#FF6A4D) as the single focal colour and deep teal (#1D7581) as a secondary accent."
 )
+
+# Editorial tiles (Hamza, 2026-11-29: "pick up on Anthropic design for imagery"). Inspired by that look:
+# loose hand-drawn ink, flat warm fills, one conceptual object on a plain tile. No people's faces, no text.
+STYLE_EDITORIAL = (
+    "Editorial conceptual illustration. Loose, slightly wobbly hand-drawn black ink outlines, like a confident "
+    "brush pen sketch, with flat matte colour fills and no gradients, no shading, no 3D. One simple central "
+    "concept made of everyday objects and abstract shapes, generous empty space around it. Plain solid warm "
+    "ivory background (#F0EEE6) filling the whole square, no border. Palette: terracotta clay (#D97757) as the "
+    "main fill, oat (#E3DACC), soft olive (#788C5D), pale sky (#C9D8E6), black ink. Hands may appear, but no "
+    "faces, no full people, no text, no letters, no numbers, no logos, no screens with UI."
+)
+
+TILES = {
+    "who-engineer": (
+        "A hand fitting a small rounded clay-coloured block into a slot of a simple wireframe box made of ink lines, "
+        "with a few loose code-bracket shapes floating nearby as abstract marks (not letters)."
+    ),
+    "who-pm": (
+        "A hand placing a clay-coloured flag on top of a stack of three oat-coloured cards, with a dotted ink path "
+        "curving from the bottom of the frame up to the flag."
+    ),
+    "who-switcher": (
+        "A simple ink ladder leaning against a large clay-coloured circle, with a small olive leaf sprouting from the "
+        "top rung; one hand reaches for the next rung from the lower edge of the frame."
+    ),
+    "outcome-loop": (
+        "Three simple objects arranged in a circle connected by a loose hand-drawn ink loop arrow: a clay-coloured "
+        "speech-bubble shape, a small olive wrench, and an oat notebook; a pale sky circle sits behind them."
+    ),
+}
 
 SCENES = {
     "home-hero": (
@@ -75,10 +105,10 @@ def load_key() -> str:
     return key
 
 
-def generate(prompt: str, key: str) -> tuple[bytes, str]:
+def generate(prompt: str, key: str, size: str = "1536x1024", background: str = "transparent") -> tuple[bytes, str]:
     last_error = ""
     for model in MODELS:
-        body = {"model": model, "prompt": prompt, "size": "1536x1024", "background": "transparent",
+        body = {"model": model, "prompt": prompt, "size": size, "background": background,
                 "output_format": "png", "quality": "high", "n": 1}
         req = urllib.request.Request(
             "https://api.openai.com/v1/images/generations",
@@ -100,12 +130,15 @@ def main() -> None:
     parser.add_argument("--list", action="store_true")
     args = parser.parse_args()
     if args.list or not args.names:
-        print("\n".join(SCENES))
+        print("\n".join([*SCENES, *TILES]))
         return
     key = load_key()
     OUT.mkdir(parents=True, exist_ok=True)
     for name in args.names:
-        png, model = generate(f"{SCENES[name]} {STYLE}", key)
+        if name in TILES:
+            png, model = generate(f"{TILES[name]} {STYLE_EDITORIAL}", key, size="1024x1024", background="opaque")
+        else:
+            png, model = generate(f"{SCENES[name]} {STYLE}", key)
         img = Image.open(io.BytesIO(png))
         img.save(OUT / f"{name}.webp", "WEBP", quality=88, method=6)
         print(f"{name}: {model} -> {OUT / f'{name}.webp'} ({(OUT / f'{name}.webp').stat().st_size // 1024} KB)")

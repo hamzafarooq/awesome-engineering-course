@@ -416,3 +416,26 @@ body, input, .md-typeset { font-family: var(--sans); }
 .md-typeset .lp-connect .lp-connect-li { padding: .5rem 1rem; border-radius: 10px; background: #0A66C2; color: #fff; }
 .md-typeset .lp-connect .lp-connect-li:hover { color: #fff; opacity: .9; }
 @media screen and (max-width: 44.9375em) { .md-typeset .lp-books { grid-template-columns: 1fr; } }
+
+/* ---- Who it's for + outcomes (2026-11-29). Tiles: hand-drawn ink on ivory, Anthropic-inspired. */
+.lp-who .lp-who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 40px 0 0; }
+.lp-who-card { margin: 0 !important; display: flex; flex-direction: column; gap: 16px; }
+.lp-who-card img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 18px; display: block; }
+.lp-who-card figcaption { display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 1rem; line-height: 1.5; color: #55585a; }
+.lp-who-card figcaption b { font-size: 1.15rem; color: #141413; font-weight: 600; }
+.lp-outcomes { margin: 56px 0 0; padding: 36px 40px; border-radius: 20px; background: #F0EEE6; }
+.lp-outcomes h3 { margin: 0 0 20px !important; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
+.lp-outcomes ol { list-style: none !important; margin: 0 !important; padding: 0 !important; display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px 40px; counter-reset: o; }
+.lp-outcomes li { counter-increment: o; position: relative; padding-left: 44px; margin: 0 !important; font-size: 1.05rem; line-height: 1.5; }
+.lp-outcomes li::before { content: counter(o); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: #D97757; color: #fff; font: 600 0.9rem/30px "Geist Mono", ui-monospace, monospace; text-align: center; }
+.lp-outcomes .lp-not { margin: 24px 0 0 !important; color: #6b6d6f; font-size: 0.95rem; }
+@media (max-width: 760px) {
+  .lp-who .lp-who-grid { grid-template-columns: 1fr; gap: 32px; }
+  .lp-who-card { flex-direction: row; align-items: center; }
+  .lp-who-card img { width: 108px; flex: none; border-radius: 14px; }
+  .lp-outcomes { padding: 28px 22px; }
+  .lp-outcomes ol { grid-template-columns: 1fr; }
+}
+.lp-who-card figcaption, .lp-who-card figcaption b { font-style: normal !important; }
+.lp-who .lp-who-grid { max-width: 1040px; }
+.lp-outcomes { max-width: 1040px; }

@@ -707,5 +707,10 @@
       { q: "Your system_prompt.md is closest to which Claude Code piece?", options: ["CLAUDE.md", "A hook", "The transcript"], answer: 0, why: "Both are loaded into every session." },
       { q: "A rule that must hold every time, enforced in code, is a…", options: ["Skill", "Hook", "Line in CLAUDE.md"], answer: 1, why: "A prompt asks. A hook runs before or after a tool, every time." },
     ],
+    "1-9": [
+      { q: "Where should list_my_orders get the customer id?", options: ["From the model's tool input", "From the ticket: your signed-in session", "From the customer's message text"], answer: 1, why: "If the model supplies it, a customer can talk it into someone else's orders (Chapter 8)." },
+      { q: "You made the lookup_order description vague. How do you know if it hurt?", options: ["It feels worse", "Rerun the evals and compare pass^3, then read a trace", "Ask the model"], answer: 1, why: "Change one part, then measure." },
+      { q: "Your new tool passes 2 of 3 runs on its case. Is it done?", options: ["Yes: pass@3 is enough", "No: the project asks for 3 out of 3", "Only if it's cheap"], answer: 1, why: "pass^3 is what customers feel." },
+    ],
   });
 })();

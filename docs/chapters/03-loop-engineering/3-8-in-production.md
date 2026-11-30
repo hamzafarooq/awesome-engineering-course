@@ -4,6 +4,12 @@ title: "3.8 In production"
 
 # 3.8 In production
 
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Match each piece you built to the real system that does the same job.</p>
+<span class="outcome-meta">1 min clip · 2 min match · 3 questions</span>
+</div>
+
 <div class="clip" data-period="8" role="img" aria-label="Each piece you built maps to a production system: budgets to PreToolUse hooks, the evidence check to the Stop hook, keys to the payment provider, durable runs to a workflow engine.">
 <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">what you built → where it lives</text>
@@ -19,17 +25,23 @@ title: "3.8 In production"
 </svg>
 </div>
 
-Nothing here is a course invention. Match each piece to its production home:
-
 <div class="w" data-w="match-2-8"></div>
 
-- **Idempotency keys:** payment providers like Stripe accept an `Idempotency-Key` header and return the first result for a repeated key.
-- **Model-call retries:** the Anthropic SDK already retries rate limits and server errors (`max_retries`). Tool writes are your job.
-- **Claude Code hooks:** `PreToolUse` can refuse a call; a `Stop` hook can send the agent back to work, e.g. until the tests pass.
-- **The evaluator pattern:** Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) calls it evaluator-optimizer. Yours is a strict, code-only version. A model grader comes in [Chapter 9](../09-evals-for-agents.md).
-- **Crashes:** keys built from the ticket make re-running safe; workflow engines like Temporal save each step so a run resumes instead of repeating.
+??? info "Where each piece lives in production"
+    - **Idempotency keys:** payment providers like Stripe accept an `Idempotency-Key` header.
+    - **Model-call retries:** the Anthropic SDK retries rate limits and server errors (`max_retries`). Tool writes are your job.
+    - **Claude Code hooks:** `PreToolUse` can refuse a call; a `Stop` hook can send the agent back to work.
+    - **Evaluator pattern:** see Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). A model grader comes in [Chapter 9](../09-evals-for-agents.md).
+    - **Crashes:** workflow engines like Temporal save each step so a run resumes instead of repeating.
 
-**Before giving an agent any write tool, ask: what happens if this runs twice?**
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>A <b>Stop</b> hook does what your evidence check does.</li>
+<li>Model calls are safe to retry; <b>tool writes</b> are your job.</li>
+<li>Before any write tool, ask: <b>what happens if this runs twice?</b></li>
+</ul>
+</div>
 
 <div class="quiz" data-quiz="2-8"></div>
 

@@ -122,6 +122,26 @@ hide:
 <p class="lp-proof"><b>20K+</b> learners</p>
 </section>
 
+<section class="lp-section lp-who" id="who">
+<span class="lp-kicker">Who it's for</span>
+<h2 class="lp-h2">For people who build, <em>not just prompt.</em></h2>
+<div class="lp-who-grid">
+<figure class="lp-who-card"><img src="assets/img/art/who-engineer.webp" alt="" width="1024" height="1024"><figcaption><b>Software engineers</b><span>You write code. You want agents that don't break in production.</span></figcaption></figure>
+<figure class="lp-who-card"><img src="assets/img/art/who-pm.webp" alt="" width="1024" height="1024"><figcaption><b>Product managers</b><span>You decide what ships. You want to know what an agent can safely do.</span></figcaption></figure>
+<figure class="lp-who-card"><img src="assets/img/art/who-switcher.webp" alt="" width="1024" height="1024"><figcaption><b>Moving into AI</b><span>New to agents? Start at zero. A little Python is enough.</span></figcaption></figure>
+</div>
+<div class="lp-outcomes">
+<h3>By week 4, you can</h3>
+<ol>
+<li><b>Build</b> an agent from scratch in plain Python</li>
+<li><b>Let it act</b> safely, with receipts, limits and human sign-off</li>
+<li><b>Prove</b> it works, with evals and a trace of every step</li>
+<li><b>Ship</b> a team of agents, with 8 projects on your GitHub</li>
+</ol>
+<p class="lp-not">Not a prompt-tips list. Not a framework tour.</p>
+</div>
+</section>
+
 <section class="lp-section lp-video" id="why">
 <div>
 <span class="lp-kicker">2 min 34 s</span>
@@ -217,7 +237,7 @@ hide:
 
 <section class="lp-section lp-voices">
 <span class="lp-kicker">From students of Hamza's courses</span>
-<h2 class="lp-h2">1,500+ people have <em>learned with Hamza</em></h2>
+<h2 class="lp-h2">20K+ people have <em>learned with Hamza</em></h2>
 <div class="lp-voice-grid">
 <figure class="lp-voice">
 <blockquote><p>Hamza and the team have put together a valuable course for anyone looking to understand AI and translate emerging technologies into practical solutions. The hands-on approach helps bridge the gap between theory and real-world execution.</p></blockquote>

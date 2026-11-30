@@ -4,6 +4,12 @@ title: "3.5 Step 3: the evidence check"
 
 # 3.5 Step 3: the evidence check
 
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Hold back any reply that claims something no receipt backs up.</p>
+<span class="outcome-meta">1 min clip · 3 min try it · 25 min build · 3 questions</span>
+</div>
+
 <div class="clip" data-period="9" role="img" aria-label="A draft reply is scanned, a claim without a receipt is highlighted, the reply is sent back, the rewrite passes.">
 <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">step 3 of 4 · the evidence check</text>
@@ -21,18 +27,11 @@ title: "3.5 Step 3: the evidence check"
 
 <span class="build-tag">Build step 3 of 4</span>
 
-Before a reply goes out, the loop asks: **does every claim have a receipt?** Try being the check: pick a reply, toggle the receipts.
+Be the check: pick a reply, toggle the receipts.
 
 <div class="w" data-w="claims-2-5"></div>
 
-## Build it
-
-Write `unbacked_claims(reply, receipts)` in [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py). `claims_in()` and the loop are done for you. Return one plain sentence per problem; `[]` means send it.
-
-1. refund claimed, no refund receipt
-2. refund said to fail, but there **is** a receipt
-3. follow-up promised, no hand-off receipt
-4. a stated amount (`REFUND_AMOUNT`) no receipt shows
+**Build it:** write `unbacked_claims(reply, receipts)` in [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py). Flag four things: refund claimed with no receipt, refund said to fail with a receipt, follow-up promised with no hand-off, an amount no receipt shows. Check with `pytest -k step3`.
 
 ??? example "Show the solution"
     ```python
@@ -57,7 +56,14 @@ Write `unbacked_claims(reply, receipts)` in [`starter/agent.py`](https://github.
         return problems
     ```
 
-Check with `pytest -k step3`. Then `python starter/agent.py --ticket T-02 --fault timeout_after_commit` and look for the `evidence check` span in the trace.
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>An unbacked reply goes back to the model <b>once</b>, then to a person.</li>
+<li>Saying it <b>failed</b> when it paid is a mismatch too.</li>
+<li>Simple patterns are fine: a false alarm costs one rewrite, and <b>evals</b> measure the misses.</li>
+</ul>
+</div>
 
 <div class="quiz" data-quiz="2-5"></div>
 

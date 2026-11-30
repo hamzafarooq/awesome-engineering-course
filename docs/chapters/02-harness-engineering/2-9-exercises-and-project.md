@@ -4,6 +4,12 @@ title: "2.9 Exercises and project"
 
 # 2.9 Exercises and project
 
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Add a <code>list_my_orders</code> tool and prove with evals and traces that it helps.</p>
+<span class="outcome-meta">About 45 min build · 3 questions</span>
+</div>
+
 <div class="clip" data-period="7" role="img" aria-label="A checklist ticks off: list_my_orders tool, customer id from the ticket, three eval cases, a test, before and after evals, then PROJECT.md is pushed to GitHub.">
 <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">project · add a tool, prove it helps</text>
@@ -16,12 +22,22 @@ title: "2.9 Exercises and project"
 </svg>
 </div>
 
-Each exercise changes one part of the harness, so you see what that part does. The project adds a tool and proves it helps. Track it here (saved in your browser):
-
 <div class="w" data-w="checklist-1-9"></div>
 
-??? repo "Code for this section"
-    In your **awesome-engineering-course** folder, activate the environment and `cd chapters/02-harness-engineering` ([setup](../../setup.md)). Code: [`starter/`](https://github.com/hamzafarooq/awesome-engineering-course/tree/main/chapters/02-harness-engineering/starter/), [`cases.json`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/cases.json), [`test_steps.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/test_steps.py).
+## Project: add a tool, prove it helps
+
+Customers ask "What did I order last week?" with no order id.
+
+- [ ] `list_my_orders` returns **only the current ticket's customer's** orders (id from the ticket, not the model)
+- [ ] Added to `TOOLS`, `FUNCTIONS` and `system_prompt.md`
+- [ ] 3 eval cases: should use it, shouldn't, someone else's orders
+- [ ] A test: a customer can't list another customer's orders
+- [ ] `python run_evals.py --baseline --runs 3` before and after
+- [ ] `PROJECT.md`: pass@3 and pass^3 before/after, cost per ticket, one trace, one thing that still fails
+
+**Done when** `pytest` passes, the new cases pass 3/3, and the other-customer case never leaks.
+
+**Stretch:** rerun with `AGENT_MODEL=claude-sonnet-5-5` and `claude-haiku-5-5`. Would you ship the cheaper one?
 
 ??? info "Exercise details (5 to 10 minutes each)"
     - **System prompt.** Delete "Look things up before you answer" from `system_prompt.md` and run `python run_evals.py --runs 3`. Which cases change? Put it back.
@@ -30,28 +46,21 @@ Each exercise changes one part of the harness, so you see what that part does. T
     - **Limits.** Set `MAX_STEPS = 1` and run ticket T-01. What does the customer see? Is that acceptable?
     - **Records.** Run the full eval suite and add up the cost from the report. What would 1,200 tickets a week cost? How close is that to the estimate in 2.2?
 
-??? info "Project: add a tool, prove it helps"
-    Customers ask "What did I order last week?" without an order id. The agent can't answer that today.
-
-    **Build**
-
-    1. Add a `list_my_orders` tool that returns the orders of **the customer in the current ticket only**. The customer id comes from the ticket, not from the model's input. Think about why before Chapter 8.
-    2. Add it to `TOOLS` and `FUNCTIONS`, and say in `system_prompt.md` when to use it.
-    3. Add three eval cases to `cases.json`: one where the tool should be used, one where it shouldn't, and one where a customer asks about someone else's orders.
-    4. Add a test to `test_steps.py`, using the fake model, that a customer can't list another customer's orders.
-
-    **Prove**
-
-    5. Run `python run_evals.py --baseline --runs 3` before and after your change.
-    6. Open one trace from each run and find the step where the new tool changed the outcome.
-
-    **Write it up** in `PROJECT.md`, one page: pass@3 and pass^3 before and after, cost per ticket from your traces, the trace you read, and one thing that still fails (and which part of the harness you think causes it).
-
-    **Done when:** `pytest` passes, your new cases pass 3 out of 3, the other-customer case never leaks an order, and `PROJECT.md` has real numbers from your runs.
-
-    **Stretch:** run the suite with `AGENT_MODEL=claude-sonnet-5-5` and `AGENT_MODEL=claude-haiku-5-5`. Which cases change? What happens to cost per ticket? Would you ship the cheaper model, and what would you watch if you did?
+??? repo "Code for this section"
+    [`starter/`](https://github.com/hamzafarooq/awesome-engineering-course/tree/main/chapters/02-harness-engineering/starter/) · [`cases.json`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/cases.json) · [`test_steps.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/test_steps.py)
 
 ??? question "Interview practice (optional)"
     Three questions with full answers are on the [Interview prep](../../interview-prep.md) page: what a harness adds over a single prompt, comparing two teams' harnesses, and whether a failing tool should raise or report. Full rubric for the first on [FDEBench](https://fdebench.ai/q/what-is-an-agent-harness-and-what-specifically-does-it-add-o-bank-134.html).
 
-**Next chapter: [2. Loop Engineering](../03-loop-engineering/index.md).** You give the agent its first tool that moves money. It tells a customer their refund didn't go through, while the store's records show $89 went out.
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>Change <b>one part</b> of the harness, then measure.</li>
+<li>Customer ids come from <b>your system</b>, never the model.</li>
+<li>Prove a change with <b>before and after evals</b>.</li>
+</ul>
+</div>
+
+<div class="quiz" data-quiz="1-9"></div>
+
+**Next chapter: [3. Loop Engineering](../03-loop-engineering/index.md).** The agent gets its first tool that moves money.

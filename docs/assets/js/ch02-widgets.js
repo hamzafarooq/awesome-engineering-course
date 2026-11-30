@@ -442,5 +442,10 @@
       { q: "Why is retrying a model call safe without a key?", options: ["Models are idempotent by contract", "It doesn't change the world, like a read", "It isn't safe"], answer: 1, why: "Tool calls that write are your job to make safe." },
       { q: "Before giving an agent any write tool, ask…", options: ["Is it fast?", "What happens if this runs twice?", "Is it in the prompt?"], answer: 1, why: "If the answer is bad, it needs a key or an idempotent design." },
     ],
+    "2-9": [
+      { q: "T-06 asks to hold a delivery. What makes \"your delivery is on hold\" safe to send?", options: ["The model says so", "A hold receipt from the store backs it", "The prompt forbids lying"], answer: 1, why: "Same rule as refunds: no receipt, no claim." },
+      { q: "You set MAX_REWRITES = 0. What do you expect?", options: ["More hand-offs to a person", "More refunds", "Nothing changes"], answer: 0, why: "Every unbacked reply goes straight to a person instead of getting one more try." },
+      { q: "What belongs in PROJECT.md?", options: ["Only that the tests pass", "Real before and after numbers, and one thing still broken", "A copy of the system prompt"], answer: 1, why: "Numbers you measured, and an honest gap, beat \"it works now\"." },
+    ],
   });
 })();

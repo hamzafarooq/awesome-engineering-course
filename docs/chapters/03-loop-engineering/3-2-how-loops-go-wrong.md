@@ -4,6 +4,12 @@ title: "3.2 How loops go wrong"
 
 # 3.2 How loops go wrong
 
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Name the three ways a loop fails once its tools can move money.</p>
+<span class="outcome-meta">1 min clip · 2 min sort · 3 questions</span>
+</div>
+
 <div class="clip" data-period="8" role="img" aria-label="The model decides alone when to stop. Three failures flash: stopped too early, didn't stop, claimed what didn't happen.">
 <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">who decides the loop is done?</text>
@@ -19,17 +25,24 @@ title: "3.2 How loops go wrong"
 </svg>
 </div>
 
-In the Chapter 2 loop, the run ends when **the model stops asking for tools**, and its last message goes straight to the customer. With a tool that moves money, that goes wrong in three ways.
+Sort each case into its failure:
 
 <div class="w" data-w="sort-2-2"></div>
 
 | | Read tool | Write tool |
 |---|---|---|
-| Safe to run twice? | Yes | Only if the 2nd call can't pay again |
+| Safe to run twice? | Yes | Only with a key |
 | Undo a mistake? | Ask again | The money is gone |
 | Proof it happened | The answer | A **receipt** |
 
-**The rule for this chapter: the prompt asks; the code checks.** The next four steps each fix one failure.
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>Three failures: <b>stopped too early</b>, <b>didn't stop</b>, <b>claimed what didn't happen</b>.</li>
+<li>In the Chapter 2 loop, the <b>model</b> decides the work is done.</li>
+<li>Rule for this chapter: <b>the prompt asks; the code checks.</b></li>
+</ul>
+</div>
 
 <div class="quiz" data-quiz="2-2"></div>
 

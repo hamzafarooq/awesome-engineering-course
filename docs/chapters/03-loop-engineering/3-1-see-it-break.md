@@ -4,6 +4,12 @@ title: "3.1 See it break"
 
 # 3.1 See it break
 
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Show why a loop that trusts the model's last message tells customers the wrong thing about their money.</p>
+<span class="outcome-meta">1 min clip · 3 min try it · 3 questions</span>
+</div>
+
 <div class="clip" data-period="8.5" role="img" aria-label="The agent tells the customer the refund failed, while the store's records show $89 was paid.">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="30" class="mono">3.1 · See it break</text>
@@ -33,29 +39,27 @@ title: "3.1 See it break"
 </svg>
 </div>
 
-The Chapter 2 agent gets one new tool, **`issue_refund`**: its first that **moves money**. Then the payment service has a bad day.
+The agent gets one new tool, **`issue_refund`**. Then the payment service times out. Run it, compare the reply with the records, then switch on this chapter's checks.
 
 <div class="sim" data-sim="loop-2-1"></div>
 
-**Pick a ticket and a payment-service problem, then press Run.** Compare what the agent told the customer with what the store recorded. Then switch the loop to "With this chapter's checks" and run the same case again.
-
-## Why it breaks
-
-1. **The loop trusts the model's last message.** Nothing compares it with the records.
-2. **"Timed out" doesn't say whether money moved,** so the model guesses.
-3. **Nothing limits actions.** A second refund attempt, or a promise with no hand-off, goes straight through.
-
-??? repo "Run it for real in your terminal (needs your API key)"
-    From your **awesome-engineering-course** folder, with the environment active ([setup](../../setup.md)):
-
+??? repo "Run it for real (needs your API key)"
     ```bash
     cd chapters/03-loop-engineering
     python naive_agent.py --ticket T-02 --fault timeout_after_commit
     python naive_agent.py --ticket T-02 --fault unavailable
     python naive_agent.py --ticket T-03
     ```
+    Code: [`naive_agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/naive_agent.py) · [`system_prompt.md`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/system_prompt.md). Real runs vary, so run each three times.
 
-    Code: [`naive_agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/naive_agent.py) · [`system_prompt.md`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/system_prompt.md). Real runs vary, so run each one three times.
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>Nothing compares the reply with the store's <b>records</b>.</li>
+<li><b>"Timed out"</b> doesn't say whether money moved, so the model guesses.</li>
+<li>Nothing <b>limits actions</b>: a second refund try goes straight through.</li>
+</ul>
+</div>
 
 <div class="quiz" data-quiz="2-1"></div>
 

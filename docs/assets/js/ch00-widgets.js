@@ -512,7 +512,7 @@
     ],
     "0-6": [
       { q: "You can write the steps down as a fixed recipe. Where do you start?", options: ["An agent", "Code, with a model call only for the language parts", "Two agents"], answer: 1, why: "Agents shine when the next step depends on what the last one found." },
-      { q: "A mistake would move money. What do you need?", options: ["A longer system prompt", "Checks, and a person in the loop", "Nothing special"], answer: 1, why: "When mistakes are costly, your code has to catch them (Chapters 8 and 8)." },
+      { q: "A mistake would move money. What do you need?", options: ["A longer system prompt", "Checks, and a person in the loop", "Nothing special"], answer: 1, why: "When mistakes are costly, your code has to catch them (Chapter 8)." },
       { q: "Why isn't \"the answers seem good\" enough?", options: ["It is enough", "Answers vary, and mistakes sound confident", "Models never make mistakes"], answer: 1, why: "Write down checks, then test real examples every time you change something." },
     ],
     "0-7": [

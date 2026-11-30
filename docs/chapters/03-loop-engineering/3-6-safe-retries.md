@@ -4,6 +4,12 @@ title: "3.6 Step 4: safe retries"
 
 # 3.6 Step 4: safe retries
 
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Retry a payment that timed out without ever paying twice.</p>
+<span class="outcome-meta">1 min clip · 3 min try it · 20 min build · 3 questions</span>
+</div>
+
 <div class="clip" data-period="8.5" role="img" aria-label="A refund times out after paying. The retry carries the same key, and the payment service returns the first receipt instead of paying again.">
 <svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">step 4 of 4 · safe retries</text>
@@ -22,17 +28,11 @@ title: "3.6 Step 4: safe retries"
 
 <span class="build-tag">Build step 4 of 4</span>
 
-Retry **passing** failures (timeouts, brief outages), never **lasting** ones (bad input, over the limit). Retry a write only with an **idempotency key**: the same refund always carries the same key, so the payment service returns the first receipt instead of paying again. Try all nine combinations:
+Retry **passing** failures only, and only with an **idempotency key**. Try all nine combinations:
 
 <div class="w" data-w="retry-2-6"></div>
 
-## Build it
-
-Two TODOs in [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py); `run_tool` already calls them. Check with `pytest -k step4`, then `pytest` (all 18).
-
-**4a. `refund_key()`:** ticket id + order id (stripped, upper-case) + amount with two decimals → `T-02:ORD-10422:89.00`.
-
-**4b. `with_retries(call, safe_to_retry)`:** on a `TRANSIENT` error, wait the next `RETRY_DELAYS` value and try again, only if `safe_to_retry`. Re-raise otherwise.
+**Build it** in [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py): `refund_key()` → `T-02:ORD-10422:89.00`, and `with_retries(call, safe_to_retry)`. Check with `pytest -k step4`, then `pytest` (all 18).
 
 ??? example "Show the solution"
     ```python
@@ -50,7 +50,14 @@ Two TODOs in [`starter/agent.py`](https://github.com/hamzafarooq/awesome-enginee
                 time.sleep(delay)
     ```
 
-Run `python starter/agent.py --ticket T-02 --fault timeout_after_commit` again: the model never even sees the timeout.
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>Without a key, a retry after a timeout can <b>pay twice</b>.</li>
+<li>Retry <b>passing</b> errors (timeouts, brief outages), never lasting ones.</li>
+<li>The key includes the <b>ticket id</b>, so a new ticket can refund again.</li>
+</ul>
+</div>
 
 <div class="quiz" data-quiz="2-6"></div>
 

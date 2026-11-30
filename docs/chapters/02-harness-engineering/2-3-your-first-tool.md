@@ -4,41 +4,26 @@ title: "2.3 Step 1: your first tool"
 
 # 2.3 Step 1: your first tool
 
-<div class="video-block" id="watch" markdown>
-<div class="card-label">Watch first · Lesson 2.2 · 6 min 21 s</div>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Write a tool the model can read, and a <code>run_tool</code> that never crashes on a bad call.</p>
+<span class="outcome-meta">2 min video · 15 min build · 3 questions</span>
+</div>
 
-<video controls preload="metadata" poster="../../assets/video/lesson-2-2-poster.jpg">
-  <source src="../../assets/video/lesson-2-2.mp4" type="video/mp4">
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-2-3-poster.jpg">
+  <source src="../../assets/video/clip-2-3.mp4" type="video/mp4">
 </video>
-
-<p class="video-note">Lesson 2.2, Build the harness: a tool, context, a loop, covers sections 2.3, 2.4 and 2.5. Draft: the voice is a placeholder until the final recording.</p>
 </div>
 
 <span class="build-tag">Build step 1 of 4</span>
 
-The order question failed because the model couldn't reach the order system. A **tool** fixes that. It has two halves: a **definition** the model reads (name, description, input shape), and a **function** your harness runs. The model only sees the first half.
-
 ??? repo "Before you start"
-    In your **awesome-engineering-course** folder, activate the environment (`source .venv/bin/activate`, Windows: `.venv\Scripts\Activate.ps1`) and `cd chapters/02-harness-engineering`. New here? [Set up your computer](../../setup.md).
+    In your **awesome-engineering-course** folder, activate the environment (`source .venv/bin/activate`, Windows: `.venv\Scripts\Activate.ps1`) and `cd chapters/02-harness-engineering`. New here? [Set up your computer](../../setup.md). You edit [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/starter/agent.py); stuck? [`solution/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/solution/agent.py).
 
-    You'll edit [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/starter/agent.py). Tests: [`test_steps.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/test_steps.py). Stuck? [`solution/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/solution/agent.py).
+## 1a. Describe it
 
-## 1a. Describe the tool
-
-Fill in `LOOKUP_ORDER`. Write the description for a reader who knows nothing about your store: **what it does**, **what an order id looks like** (`ORD-12345`), **what comes back**. Then declare one required string input, `order_id`.
-
-```python
-LOOKUP_ORDER = {
-    "name": "lookup_order",
-    "description": "TODO",
-    "input_schema": {
-        "type": "object",
-        "properties": {},
-        "required": [],
-        "additionalProperties": False,
-    },
-}
-```
+Fill in `LOOKUP_ORDER`: what it does, what an id looks like (`ORD-12345`), what comes back.
 
 <div class="w" data-w="desc-1-3"></div>
 
@@ -59,13 +44,9 @@ LOOKUP_ORDER = {
     }
     ```
 
-## 1b. Write the function
+## 1b. Run it safely
 
-`lookup_order(order_id)` returns `store.get_order(order_id)`. No such order? Raise a `ValueError` that says what a valid id looks like.
-
-## 1c. Run tools safely
-
-`run_tool(name, tool_input)` never crashes. It returns `(json.dumps(result, default=str), False)` on success and `(f"Error: {exc}", True)` on any exception or unknown tool. The error goes back to the model, which can usually fix its own mistake. Try being the model:
+`lookup_order` raises on a bad id. `run_tool` turns any error into `("Error: ...", True)` for the model to read.
 
 <div class="w" data-w="tool-1-3"></div>
 
@@ -87,7 +68,16 @@ LOOKUP_ORDER = {
     ```
     The solution file also adds each item's product name to the order.
 
-**Check it:** `pytest -k step1` (5 tests: the description, a known order, a bad id, a good call, an unknown tool).
+**Check it:** `pytest -k step1`
+
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>The model sees the <b>name, description and schema</b>, never your code.</li>
+<li>A bad call returns an <b>error string</b>, not a crash.</li>
+<li>Say what a <b>valid id</b> looks like in the description.</li>
+</ul>
+</div>
 
 <div class="quiz" data-quiz="1-3"></div>
 

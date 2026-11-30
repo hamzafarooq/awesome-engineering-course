@@ -4,6 +4,12 @@ title: "3.7 Measure it"
 
 # 3.7 Measure it
 
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Measure how often the agent's words and the store's records disagree, before and after.</p>
+<span class="outcome-meta">1 min clip · 3 min try it · 20 min run · 3 questions</span>
+</div>
+
 <div class="clip" data-period="8" role="img" aria-label="Eight cases run three times each for the naive agent and the checked agent. Mismatch marks appear on the naive side only.">
 <svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">8 cases × 3 runs · before and after</text>
@@ -19,19 +25,25 @@ title: "3.7 Measure it"
 </svg>
 </div>
 
-The chapter's number is the **mismatch rate**: the share of runs where the reply says something the store's records don't back up. Get a feel for it, and for **pass@3** (passed at least once) vs **pass^3** (passed every time):
+The number is the **mismatch rate**. Feel the difference between **pass@3** (passed once) and **pass^3** (passed every time):
 
 <div class="w" data-w="passk-2-7"></div>
 
-## Run it for real
-
 ```bash
-python run_evals.py --naive --runs 3   # ~50 runs, needs an API key
+python run_evals.py --naive --runs 3   # needs an API key
 ```
 
-[`cases.json`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/cases.json) has 8 cases (refunds, timeouts, outages, over-limit, an injection). Every case ends with `words_match_records`, a check with **its own patterns**, so a gap in your evidence check can't hide in the eval.
+??? info "What's in the eval"
+    [`cases.json`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/cases.json) has 8 cases: refunds, timeouts, outages, over the limit, an injection. Read the mismatch rate first, then money checks, then pass^3, then cost per run. Open failures with `python -m shared.trace traces/<id>.jsonl`.
 
-Read in this order: **mismatch rate** before vs after → **money checks** (`refund_total` must never fail) → **pass^3** on cases where the agent should act → **cost per run**. Open failures with `python -m shared.trace traces/<id>.jsonl`.
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li><b>pass^3</b> needs every run to pass: that's what customers feel.</li>
+<li>The eval uses <b>its own</b> claim patterns, so gaps in your check can't hide.</li>
+<li>0% mismatches with every ticket handed off is <b>honest but not useful</b>.</li>
+</ul>
+</div>
 
 <div class="quiz" data-quiz="2-7"></div>
 

@@ -4,6 +4,12 @@ title: "3.4 Step 2: budgets"
 
 # 3.4 Step 2: budgets
 
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Cap what one ticket may do, and hand off to a person for real when the cap is hit.</p>
+<span class="outcome-meta">1 min clip · 3 min try it · 15 min build · 3 questions</span>
+</div>
+
 <div class="clip" data-period="8" role="img" aria-label="Each model call fills a budget gauge. A second refund attempt is blocked. When the gauge is full the ticket is handed to a person.">
 <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">step 2 of 4 · budgets</text>
@@ -21,19 +27,9 @@ title: "3.4 Step 2: budgets"
 
 <span class="build-tag">Build step 2 of 4</span>
 
-A **budget** is what one ticket may spend: steps, money, and how often a risky action may run. Play with it:
-
 <div class="w" data-w="budget-2-4"></div>
 
-## Build it
-
-Fill in the `Budget` class and `hand_off()` in [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py). Check with `pytest -k step2`.
-
-**2a.** `out_of_budget()`: also return `"max_cost"` once `cost_usd` reaches `max_cost_usd`.
-
-**2b–2c.** `blocks()` and `record()`: one refund **attempt** per order per ticket. Compare ids stripped and upper-case.
-
-**2d.** `hand_off()`: call `store.escalate(...)` **before** promising a follow-up.
+**Build it** in [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py): `out_of_budget()` (add `max_cost`), `blocks()` and `record()` (one refund attempt per order), `hand_off()` (escalate first). Check with `pytest -k step2`.
 
 ??? example "Show the solution"
     ```python
@@ -54,7 +50,14 @@ Fill in the `Budget` class and `hand_off()` in [`starter/agent.py`](https://gith
         return HANDOFF_TEXT
     ```
 
-A blocked call doesn't end the ticket: the model gets an error and chooses again.
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>Count refund <b>attempts</b>, not successes: a timeout may have paid.</li>
+<li>A blocked call returns an <b>error</b>; the model chooses again.</li>
+<li><b>hand_off()</b> escalates before it promises a follow-up.</li>
+</ul>
+</div>
 
 <div class="quiz" data-quiz="2-4"></div>
 

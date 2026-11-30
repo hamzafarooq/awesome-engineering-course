@@ -13,8 +13,8 @@ description: Start here. What a large language model is, how to talk to one from
 
 <ul class="facts">
 <li><b>7</b> short sections</li>
-<li><b>3</b> video lessons</li>
-<li>About <b>75</b> minutes</li>
+<li><b>6</b> short videos</li>
+<li>About <b>45</b> minutes</li>
 <li>No experience with AI needed</li>
 </ul>
 </div>
@@ -22,7 +22,7 @@ description: Start here. What a large language model is, how to talk to one from
 ![A man and a woman at a whiteboard sketching how a language model predicts the next word](../../assets/img/art/ch00-hero.webp)
 </div>
 
-<div class="clip" data-period="9" role="img" aria-label="A model predicts the next token. Three pieces of code appear around it: context, tools and a loop. Together they are the harness. An agent is a model plus a harness.">
+<div class="clip clip--desktop" data-period="9" role="img" aria-label="A model predicts the next token. Three pieces of code appear around it: context, tools and a loop. Together they are the harness. An agent is a model plus a harness.">
 <svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">chapter 1 · from a model to an agent</text>
   <g class="pop" data-at="0.2"><rect x="40" y="84" width="120" height="60" rx="12" class="model"/><text x="100" y="119" class="mono-dark" text-anchor="middle" style="fill:#fff">model</text></g>
@@ -38,30 +38,27 @@ description: Start here. What a large language model is, how to talk to one from
 </svg>
 </div>
 
-This course teaches **agent engineering**: building software that uses an AI model to do real work, reliably. This chapter starts from zero. No AI background needed; a little Python helps.
+<div class="outcome">
+<span class="outcome-label">By the end of this chapter</span>
+<p>You can explain how a model becomes an agent, and you've called a model and given it a tool from Python.</p>
+<span class="outcome-meta">For anyone new to AI · a little Python helps</span>
+</div>
 
 <div class="w" data-w="ch0-tour"></div>
 
-| | Section | You'll |
-|---|---|---|
-| 1.1 | [What is a large language model?](1-1-what-is-an-llm.md) | play the model, one word at a time |
-| 1.2 | [Talking to an LLM from code](1-2-talking-to-an-llm.md) | build a request, watch it forget |
-| 1.3 | [What an LLM can't do on its own](1-3-what-an-llm-cant-do.md) | sort what needs a tool |
-| 1.4 | [From model to agent: tools](1-4-from-model-to-agent.md) | step through your first tool call |
-| 1.5 | [What is a harness?](1-5-what-is-a-harness.md) | sort context, tools and loop |
-| 1.6 | [Should this be an agent at all?](1-6-should-this-be-an-agent.md) | decide: code, one call, or agent |
-| 1.7 | [Recap and what's next](1-7-recap.md) | review, then unlock Chapter 2 |
+<ol class="sec-list">
+<li><a href="1-1-what-is-an-llm.html"><b>1.1</b> What is a large language model?</a><span>Play the model, one word at a time · 3 min video</span></li>
+<li><a href="1-2-talking-to-an-llm.html"><b>1.2</b> Talking to an LLM from code</a><span>Build a request, watch it forget · 1.5 min video</span></li>
+<li><a href="1-3-what-an-llm-cant-do.html"><b>1.3</b> What an LLM can't do on its own</a><span>Sort what needs a tool · 1 min video</span></li>
+<li><a href="1-4-from-model-to-agent.html"><b>1.4</b> From model to agent: tools</a><span>Step through your first tool call · 2.5 min video</span></li>
+<li><a href="1-5-what-is-a-harness.html"><b>1.5</b> What is a harness?</a><span>Sort context, tools and loop · 3.5 min video</span></li>
+<li><a href="1-6-should-this-be-an-agent.html"><b>1.6</b> Should this be an agent at all?</a><span>Decide: code, one call, or agent · 2 min video</span></li>
+<li><a href="1-7-recap.html"><b>1.7</b> Recap and what's next</a><span>Flip the cards, try the exercises</span></li>
+</ol>
 
-Each section ends with a three-question check. Pass it to unlock the next one.
+Every section ends with a three-question check. Pass it to unlock the next.
 
 ??? repo "Code and setup for this chapter"
-    All the code is in the course repository, [github.com/hamzafarooq/awesome-engineering-course](https://github.com/hamzafarooq/awesome-engineering-course). This chapter uses three small programs in [`chapters/01-foundations/`](https://github.com/hamzafarooq/awesome-engineering-course/tree/main/chapters/01-foundations).
-
-    To run them you need your own copy of the repository, Python and an API key. **[Set up your computer](../../setup.md)** walks you through it once, in about fifteen minutes. Rather read than run for now? That's fine: every section shows what the programs print.
-
-??? info "The three video lessons"
-    - **[Lesson 1.1 · What a large language model actually is](1-1-what-is-an-llm.md#watch)** (5 min 30 s), sections 1.1 and 1.2
-    - **[Lesson 1.2 · What an LLM can't do on its own, and your first tool](1-3-what-an-llm-cant-do.md#watch)** (4 min 45 s), sections 1.3 and 1.4
-    - **[Lesson 1.3 · What a harness is, and when not to build an agent](1-5-what-is-a-harness.md#watch)** (7 min), sections 1.5, 1.6 and 1.7
+    The code is in [`chapters/01-foundations/`](https://github.com/hamzafarooq/awesome-engineering-course/tree/main/chapters/01-foundations) of the course repository. To run it you need your own copy, Python and an API key: **[Set up your computer](../../setup.md)** takes about fifteen minutes. Rather watch than run for now? Every section works in the browser.
 
 [Start: 1.1 What is a large language model? →](1-1-what-is-an-llm.md){ .md-button .md-button--primary }

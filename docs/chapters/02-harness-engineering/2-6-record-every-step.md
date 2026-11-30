@@ -4,35 +4,26 @@ title: "2.6 Step 4: record every step"
 
 # 2.6 Step 4: record every step
 
-<div class="video-block" id="watch" markdown>
-<div class="card-label">Watch first · Lesson 2.3 · 6 min 8 s</div>
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Trace every model and tool call with its tokens and cost, and read a trace to see what the agent did.</p>
+<span class="outcome-meta">2 min video · 15 min build · 3 questions</span>
+</div>
 
-<video controls preload="metadata" poster="../../assets/video/lesson-2-3-poster.jpg">
-  <source src="../../assets/video/lesson-2-3.mp4" type="video/mp4">
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-2-6-poster.jpg">
+  <source src="../../assets/video/clip-2-6.mp4" type="video/mp4">
 </video>
-
-<p class="video-note">Lesson 2.3, Record every step, and measure it, covers sections 2.6, 2.7 and 2.8. Draft: the voice is a placeholder until the final recording.</p>
 </div>
 
 <span class="build-tag">Build step 4 of 4</span>
 
-What did the agent actually do with "Where's my standing desk order?" Right now you only see the final reply. A **trace** is a record of every step in one run. Each step is a **span**: a named piece of work with a start, an end and some attributes (tokens, cost, input, output). Spans nest under the run. Explore one:
-
 <div class="w" data-w="trace-1-6"></div>
 
-The whole story is there: the model passed a product name as an order id, read the error, switched to `check_stock`, and answered on the third call. The error handling from step 1 worked, and it cost a whole extra round.
-
 ??? repo "Before you start"
-    In your **awesome-engineering-course** folder, activate the environment and `cd chapters/02-harness-engineering` ([setup](../../setup.md)). Code: [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/starter/agent.py), [`shared/trace.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/shared/trace.py).
+    In your **awesome-engineering-course** folder, activate the environment (`source .venv/bin/activate`, Windows: `.venv\Scripts\Activate.ps1`) and `cd chapters/02-harness-engineering`. New here? [Set up your computer](../../setup.md). You edit [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/starter/agent.py); stuck? [`solution/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/solution/agent.py).
 
-## Build it
-
-[`shared/trace.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/shared/trace.py) gives you `Tracer`. Each span becomes one line of JSON in `traces/<trace_id>.jsonl`, with OpenTelemetry field names, so Chapter 10 can send them to a real tracing tool.
-
-1. Create `tracer = Tracer("support-agent", {...})` at the top of `run()`.
-2. Wrap the model call in a `"model"` span with its tokens and cost.
-3. Wrap each tool call in a `"tool"` span with its output and `is_error`.
-4. Call `tracer.finish(stopped_because=stopped, steps=step)`, and put `tracer.trace_id` and `tracer.total("cost_usd")` in the `RunResult`.
+Wrap each model call and tool call in a span with [`shared/trace.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/shared/trace.py).
 
 ??? example "Show the solution"
     ```python
@@ -52,14 +43,20 @@ The whole story is there: the model passed a product name as an order id, read t
     tracer.finish(stopped_because=stopped, steps=step)
     ```
 
-**Check it:** `pytest -k step4`, then `pytest` for all four steps.
-
-**Read your own trace:**
+**Check it:** `pytest -k step4`, then `pytest`. Read your own trace:
 
 ```bash
-python starter/agent.py --customer C-1001 "Where's my standing desk order?"
 python -m shared.trace traces/<trace_id>.jsonl
 ```
+
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>A <b>span</b> is one step: start, end, attributes.</li>
+<li>Run cost is the <b>sum of the model spans</b>.</li>
+<li>The trace shows the <b>extra round</b> a bad tool call cost.</li>
+</ul>
+</div>
 
 <div class="quiz" data-quiz="1-6"></div>
 

@@ -4,6 +4,12 @@ title: "3.3 Step 1: a write tool with receipts"
 
 # 3.3 Step 1: a write tool with receipts
 
+<div class="outcome">
+<span class="outcome-label">You'll be able to</span>
+<p>Build a write tool that returns a receipt, and collect the receipts for each ticket.</p>
+<span class="outcome-meta">1 min clip · 3 min try it · 15 min build · 3 questions</span>
+</div>
+
 <div class="clip" data-period="7.5" role="img" aria-label="A refund call reaches the payment service, which stamps a receipt RF-20001 and sends it back to the loop.">
 <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
   <text x="24" y="28" class="mono">step 1 of 4 · receipts</text>
@@ -20,19 +26,9 @@ title: "3.3 Step 1: a write tool with receipts"
 
 <span class="build-tag">Build step 1 of 4</span>
 
-A **write tool** changes the world, so it needs a careful description and a **receipt** when it works.
-
 <div class="w" data-w="desc-2-3"></div>
 
-## Build it
-
-Open [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py) and fill in three TODOs. Run `pytest -k step1` before (4 fail) and after (4 pass).
-
-**1a. `ISSUE_REFUND`:** a description like the one you just wrote, plus three required inputs: `order_id` (string), `amount` (number), `reason` (string).
-
-**1b. `issue_refund()`:** call `store.issue_refund(...)` and return the receipt. Let errors through: they already say whether money moved.
-
-**1c. `receipts_from()`:** the output of every write tool call that didn't error.
+**Build it** in [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/starter/agent.py): `ISSUE_REFUND` (description + `order_id`, `amount`, `reason`), `issue_refund()`, `receipts_from()`. Run `pytest -k step1`: 4 fail before, 4 pass after.
 
 ??? example "Show the solution"
     ```python
@@ -46,7 +42,14 @@ Open [`starter/agent.py`](https://github.com/hamzafarooq/awesome-engineering-cou
     ```
     The full `ISSUE_REFUND` is in [`solution/agent.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/solution/agent.py).
 
-The $100 rule is in the prompt and the description, but only the **store's code** enforces it.
+<div class="recap">
+<span class="recap-label">Recap</span>
+<ul>
+<li>A <b>receipt</b> is the payment service's own record, whatever the model says.</li>
+<li>Only writes that <b>succeeded</b> have receipts.</li>
+<li>The $100 limit lives in the <b>store's code</b>, not the prompt.</li>
+</ul>
+</div>
 
 <div class="quiz" data-quiz="2-3"></div>
 
