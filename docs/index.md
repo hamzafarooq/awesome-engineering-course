@@ -122,6 +122,15 @@ hide:
 <p class="lp-proof"><b>20K+</b> learners</p>
 </section>
 
+<section class="lp-section lp-video" id="tour">
+<div>
+<span class="lp-kicker">37 seconds</span>
+<h2 class="lp-h2">The course <em>in short</em></h2>
+<p class="lp-lead">How a chapter works: short video lessons, an interactive exercise after each one, a quiz at the end, and in most chapters a project you build.</p>
+</div>
+<video controls preload="metadata" playsinline poster="assets/video/course-tour-poster.jpg"><source src="assets/video/course-tour.mp4" type="video/mp4"></video>
+</section>
+
 <section class="lp-section lp-who" id="who">
 <span class="lp-kicker">Who it's for</span>
 <h2 class="lp-h2">For people who build, <em>not just prompt.</em></h2>
