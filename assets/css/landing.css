@@ -437,5 +437,10 @@ body, input, .md-typeset { font-family: var(--sans); }
   .lp-outcomes ol { grid-template-columns: 1fr; }
 }
 .lp-who-card figcaption, .lp-who-card figcaption b { font-style: normal !important; }
-.lp-who .lp-who-grid { max-width: 1040px; }
-.lp-outcomes { max-width: 1040px; }
+.lp-outcomes li { line-height: 1.55; }
+.lp-outcomes li b { display: block; margin-bottom: 2px; }
+.wk-locked { opacity: .55; }
+.wk-locked .wk-lk { display: inline-flex; gap: 10px; align-items: baseline; font-weight: 500; color: inherit; }
+.md-typeset .wk-list .wk-lk { font-weight: 600; font-size: .9rem; color: var(--ink); display: inline; }
+.md-typeset .wk-list .wk-lk b { display: inline-block; width: 1.8rem; font-family: var(--mono); font-weight: 500; color: var(--coral); }
+.lp-outcomes li:last-child:nth-child(odd) { grid-column: 1 / -1; }
