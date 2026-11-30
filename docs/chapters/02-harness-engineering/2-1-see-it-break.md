@@ -7,7 +7,7 @@ title: "2.1 See it break"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Explain why a model with one prompt guesses, and name the four things it is missing.</p>
-<span class="outcome-meta">2 min video · 3 min try it · 3 questions</span>
+<span class="outcome-meta">2 min video · 3 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -53,6 +53,5 @@ Run both tickets through [`baseline.py`](https://github.com/hamzafarooq/awesome-
 </ul>
 </div>
 
-<div class="quiz" data-quiz="1-1"></div>
 
-[Next: 2.2 What a harness is →](2-2-what-a-harness-is.md){ .next-locked-target .md-button }
+[Next: 2.2 What a harness is →](2-2-what-a-harness-is.md){ .md-button }

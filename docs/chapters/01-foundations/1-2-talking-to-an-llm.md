@@ -7,7 +7,7 @@ title: "1.2 Talking to an LLM from code"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Send a model a request from Python, read what comes back, and explain why it forgets.</p>
-<span class="outcome-meta">1.5 min video · 3 min try it · 3 questions</span>
+<span class="outcome-meta">1.5 min video · 3 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -67,6 +67,5 @@ Build the request your code sends. Ask for the name with and without the earlier
 </ul>
 </div>
 
-<div class="quiz" data-quiz="0-2"></div>
 
-[Next: 1.3 What an LLM can't do on its own →](1-3-what-an-llm-cant-do.md){ .next-locked-target .md-button }
+[Next: 1.3 What an LLM can't do on its own →](1-3-what-an-llm-cant-do.md){ .md-button }

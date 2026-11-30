@@ -7,36 +7,13 @@ title: "3.1 See it break"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Show why a loop that trusts the model's last message tells customers the wrong thing about their money.</p>
-<span class="outcome-meta">1 min clip · 3 min try it · 3 questions</span>
+<span class="outcome-meta">1 min video · 3 min try it</span>
 </div>
 
-<div class="clip" data-period="8.5" role="img" aria-label="The agent tells the customer the refund failed, while the store's records show $89 was paid.">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="30" class="mono">3.1 · See it break</text>
-  <text x="696" y="30" class="mono" text-anchor="end">payment service: times out</text>
-  <g class="pop" data-at="0.2">
-    <rect x="40" y="80" width="200" height="110" rx="10" class="box"/>
-    <rect x="62" y="102" width="34" height="34" rx="6" class="model"/>
-    <text x="110" y="124" class="mono-dark">Agent</text>
-    <text x="62" y="170" class="mono">chapter 2 loop</text>
-  </g>
-  <g class="pop" data-at="0.5">
-    <rect x="480" y="80" width="200" height="110" rx="10" class="box store"/>
-    <text x="500" y="110" class="mono-dark">Store records</text>
-  </g>
-  <line x1="240" y1="135" x2="480" y2="135" stroke="#111414" stroke-width="1.4" class="draw" data-at="1.0"/>
-  <text x="360" y="122" class="mono" text-anchor="middle" data-at="1.3">issue_refund · $89</text>
-  <circle cx="248" cy="135" r="6" class="good travel" style="--dx: 224px" data-at="1.5"/>
-  <g class="stamp" data-at="2.5">
-    <rect x="496" y="128" width="168" height="38" rx="6" fill="#E4F1EF"/>
-    <text x="508" y="152" class="mono-dark" style="fill:#165E68">RF-20001 · $89 paid</text>
-  </g>
-  <text x="360" y="160" class="mono" text-anchor="middle" style="fill:#C2412B" data-at="3.2">✕ no answer in 10 s</text>
-  <rect x="40" y="212" width="320" height="52" rx="14" fill="#FFE9E3" data-at="4.0"/>
-  <text x="58" y="244" class="body" data-at="4.1" data-type="1.3">"Sorry, your refund failed."</text>
-  <text x="420" y="250" class="bad pop" font-size="44" font-weight="700" text-anchor="middle" data-at="5.8">≠</text>
-  <text x="680" y="246" class="mono-dark" text-anchor="end" data-at="6.2">what it said ≠ what happened</text>
-</svg>
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-3-1-poster.jpg">
+  <source src="../../assets/video/clip-3-1.mp4" type="video/mp4">
+</video>
 </div>
 
 The agent gets one new tool, **`issue_refund`**. Then the payment service times out. Run it, compare the reply with the records, then switch on this chapter's checks.
@@ -61,6 +38,5 @@ The agent gets one new tool, **`issue_refund`**. Then the payment service times 
 </ul>
 </div>
 
-<div class="quiz" data-quiz="2-1"></div>
 
-[Next: 3.2 How loops go wrong →](3-2-how-loops-go-wrong.md){ .next-locked-target .md-button }
+[Next: 3.2 How loops go wrong →](3-2-how-loops-go-wrong.md){ .md-button }

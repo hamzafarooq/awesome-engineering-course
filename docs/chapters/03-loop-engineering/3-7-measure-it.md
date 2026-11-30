@@ -7,7 +7,7 @@ title: "3.7 Measure it"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Measure how often the agent's words and the store's records disagree, before and after.</p>
-<span class="outcome-meta">1 min clip · 3 min try it · 20 min run · 3 questions</span>
+<span class="outcome-meta">1 min clip · 3 min try it · 20 min run</span>
 </div>
 
 <div class="clip" data-period="8" role="img" aria-label="Eight cases run three times each for the naive agent and the checked agent. Mismatch marks appear on the naive side only.">
@@ -45,6 +45,5 @@ python run_evals.py --naive --runs 3   # needs an API key
 </ul>
 </div>
 
-<div class="quiz" data-quiz="2-7"></div>
 
-[Next: 3.8 In production →](3-8-in-production.md){ .next-locked-target .md-button }
+[Next: 3.8 In production →](3-8-in-production.md){ .md-button }

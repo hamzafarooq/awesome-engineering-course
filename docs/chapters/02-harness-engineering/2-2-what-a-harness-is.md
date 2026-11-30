@@ -7,7 +7,7 @@ title: "2.2 What a harness is"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Sort any piece of an agent into context, tools or loop, and estimate what one answer costs.</p>
-<span class="outcome-meta">2 min video · 4 min try it · 3 questions</span>
+<span class="outcome-meta">2 min video · 4 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -49,6 +49,5 @@ Every call re-sends the whole conversation, so rounds drive cost. Try it:
 </ul>
 </div>
 
-<div class="quiz" data-quiz="1-2"></div>
 
-[Next: 2.3 Step 1: your first tool →](2-3-your-first-tool.md){ .next-locked-target .md-button }
+[Next: 2.3 Step 1: your first tool →](2-3-your-first-tool.md){ .md-button }

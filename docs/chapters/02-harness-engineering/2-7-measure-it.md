@@ -7,7 +7,7 @@ title: "2.7 Measure it"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Run evals and read pass@3 (it can) and pass^3 (it reliably does).</p>
-<span class="outcome-meta">2 min video · 5 min try it · 3 questions</span>
+<span class="outcome-meta">2 min video · 5 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -44,6 +44,5 @@ Two cases are meant to fail for now: `return-window` (fixed in Chapter 4) and `r
 </ul>
 </div>
 
-<div class="quiz" data-quiz="1-7"></div>
 
-[Next: 2.8 In production →](2-8-in-production.md){ .next-locked-target .md-button }
+[Next: 2.8 In production →](2-8-in-production.md){ .md-button }

@@ -7,7 +7,7 @@ title: "3.8 In production"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Match each piece you built to the real system that does the same job.</p>
-<span class="outcome-meta">1 min clip · 2 min match · 3 questions</span>
+<span class="outcome-meta">1 min clip · 2 min match</span>
 </div>
 
 <div class="clip" data-period="8" role="img" aria-label="Each piece you built maps to a production system: budgets to PreToolUse hooks, the evidence check to the Stop hook, keys to the payment provider, durable runs to a workflow engine.">
@@ -43,6 +43,5 @@ title: "3.8 In production"
 </ul>
 </div>
 
-<div class="quiz" data-quiz="2-8"></div>
 
-[Next: 3.9 Exercises and project →](3-9-exercises-and-project.md){ .next-locked-target .md-button }
+[Next: 3.9 Exercises and project →](3-9-exercises-and-project.md){ .md-button }

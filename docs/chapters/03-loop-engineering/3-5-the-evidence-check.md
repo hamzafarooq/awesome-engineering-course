@@ -7,7 +7,7 @@ title: "3.5 Step 3: the evidence check"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Hold back any reply that claims something no receipt backs up.</p>
-<span class="outcome-meta">1 min clip · 3 min try it · 25 min build · 3 questions</span>
+<span class="outcome-meta">1 min clip · 3 min try it · 25 min build</span>
 </div>
 
 <div class="clip" data-period="9" role="img" aria-label="A draft reply is scanned, a claim without a receipt is highlighted, the reply is sent back, the rewrite passes.">
@@ -65,6 +65,5 @@ Be the check: pick a reply, toggle the receipts.
 </ul>
 </div>
 
-<div class="quiz" data-quiz="2-5"></div>
 
-[Next: 3.6 Step 4: safe retries →](3-6-safe-retries.md){ .next-locked-target .md-button }
+[Next: 3.6 Step 4: safe retries →](3-6-safe-retries.md){ .md-button }

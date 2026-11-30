@@ -7,7 +7,7 @@ title: "2.9 Exercises and project"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Add a <code>list_my_orders</code> tool and prove with evals and traces that it helps.</p>
-<span class="outcome-meta">About 45 min build · 3 questions</span>
+<span class="outcome-meta">About 45 min build · chapter quiz (9 questions)</span>
 </div>
 
 <div class="clip" data-period="7" role="img" aria-label="A checklist ticks off: list_my_orders tool, customer id from the ticket, three eval cases, a test, before and after evals, then PROJECT.md is pushed to GitHub.">
@@ -61,6 +61,6 @@ Customers ask "What did I order last week?" with no order id.
 </ul>
 </div>
 
-<div class="quiz" data-quiz="1-9"></div>
+<div class="quiz" data-quiz="1-1,1-2,1-3,1-4,1-5,1-6,1-7,1-8,1-9" data-quiz-key="ch2"></div>
 
-**Next chapter: [3. Loop Engineering](../03-loop-engineering/index.md).** The agent gets its first tool that moves money.
+[Next chapter: 3. Loop Engineering →](../03-loop-engineering/index.md){ .next-locked-target .md-button }

@@ -7,7 +7,7 @@ title: "1.3 What an LLM can't do on its own"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Name the five gaps between a model and an assistant you can rely on.</p>
-<span class="outcome-meta">1 min video · 2 min try it · 3 questions</span>
+<span class="outcome-meta">1 min video · 2 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -34,6 +34,5 @@ title: "1.3 What an LLM can't do on its own"
 </ul>
 </div>
 
-<div class="quiz" data-quiz="0-3"></div>
 
-[Next: 1.4 From model to agent: tools →](1-4-from-model-to-agent.md){ .next-locked-target .md-button }
+[Next: 1.4 From model to agent: tools →](1-4-from-model-to-agent.md){ .md-button }

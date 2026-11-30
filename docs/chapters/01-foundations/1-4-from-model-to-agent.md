@@ -7,7 +7,7 @@ title: "1.4 From model to agent: tools"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Give a model its first tool, and trace the messages from question to answer.</p>
-<span class="outcome-meta">2.5 min video · 3 min try it · 3 questions</span>
+<span class="outcome-meta">2.5 min video · 3 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -59,6 +59,5 @@ The model asks. Your code acts. Step through it and watch the messages list grow
 </ul>
 </div>
 
-<div class="quiz" data-quiz="0-4"></div>
 
-[Next: 1.5 What is a harness? →](1-5-what-is-a-harness.md){ .next-locked-target .md-button }
+[Next: 1.5 What is a harness? →](1-5-what-is-a-harness.md){ .md-button }

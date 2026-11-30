@@ -7,7 +7,7 @@ title: "2.5 Step 3: the agent loop"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Write the loop that calls the model, runs the tools it asks for, and stops with an answer or an honest handoff.</p>
-<span class="outcome-meta">2 min video · 25 min build · 3 questions</span>
+<span class="outcome-meta">2 min video · 25 min build</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -76,6 +76,5 @@ python starter/agent.py --customer C-1001 "Where's my standing desk order?"
 </ul>
 </div>
 
-<div class="quiz" data-quiz="1-5"></div>
 
-[Next: 2.6 Step 4: record every step →](2-6-record-every-step.md){ .next-locked-target .md-button }
+[Next: 2.6 Step 4: record every step →](2-6-record-every-step.md){ .md-button }

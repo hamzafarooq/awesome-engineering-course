@@ -7,7 +7,7 @@ title: "2.8 In production"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Match each piece you built to its version in Claude Code, and know what a library does and doesn't do for you.</p>
-<span class="outcome-meta">1 min video · 3 min try it · 3 questions</span>
+<span class="outcome-meta">1 min video · 3 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -59,6 +59,5 @@ title: "2.8 In production"
 </ul>
 </div>
 
-<div class="quiz" data-quiz="1-8"></div>
 
-[Next: 2.9 Exercises and project →](2-9-exercises-and-project.md){ .next-locked-target .md-button }
+[Next: 2.9 Exercises and project →](2-9-exercises-and-project.md){ .md-button }

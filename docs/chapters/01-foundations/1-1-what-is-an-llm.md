@@ -7,7 +7,7 @@ title: "1.1 What is a large language model?"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Explain how an LLM writes an answer, and why it can sound sure and still be wrong.</p>
-<span class="outcome-meta">3 min video · 2 min try it · 3 questions</span>
+<span class="outcome-meta">3 min video · 2 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -27,6 +27,5 @@ title: "1.1 What is a large language model?"
 </ul>
 </div>
 
-<div class="quiz" data-quiz="0-1"></div>
 
-[Next: 1.2 Talking to an LLM from code →](1-2-talking-to-an-llm.md){ .next-locked-target .md-button }
+[Next: 1.2 Talking to an LLM from code →](1-2-talking-to-an-llm.md){ .md-button }

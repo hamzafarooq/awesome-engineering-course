@@ -7,7 +7,7 @@ title: "1.6 Should this be an agent at all?"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Choose plain code, one model call or an agent for a task, and say what "working" means.</p>
-<span class="outcome-meta">2 min video · 2 min try it · 3 questions</span>
+<span class="outcome-meta">2 min video · 2 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -37,6 +37,5 @@ Start at the simplest level that works. Decide for each task:
 </ul>
 </div>
 
-<div class="quiz" data-quiz="0-6"></div>
 
-[Next: 1.7 Recap and what's next →](1-7-recap.md){ .next-locked-target .md-button }
+[Next: 1.7 Recap and what's next →](1-7-recap.md){ .md-button }

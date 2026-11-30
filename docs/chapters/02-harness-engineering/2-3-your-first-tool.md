@@ -7,7 +7,7 @@ title: "2.3 Step 1: your first tool"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Write a tool the model can read, and a <code>run_tool</code> that never crashes on a bad call.</p>
-<span class="outcome-meta">2 min video · 15 min build · 3 questions</span>
+<span class="outcome-meta">2 min video · 15 min build</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -79,6 +79,5 @@ Fill in `LOOKUP_ORDER`: what it does, what an id looks like (`ORD-12345`), what 
 </ul>
 </div>
 
-<div class="quiz" data-quiz="1-3"></div>
 
-[Next: 2.4 Step 2: give it context →](2-4-give-it-context.md){ .next-locked-target .md-button }
+[Next: 2.4 Step 2: give it context →](2-4-give-it-context.md){ .md-button }

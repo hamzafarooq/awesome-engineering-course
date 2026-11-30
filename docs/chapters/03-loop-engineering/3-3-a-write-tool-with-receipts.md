@@ -7,7 +7,7 @@ title: "3.3 Step 1: a write tool with receipts"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Build a write tool that returns a receipt, and collect the receipts for each ticket.</p>
-<span class="outcome-meta">1 min clip · 3 min try it · 15 min build · 3 questions</span>
+<span class="outcome-meta">1 min clip · 3 min try it · 15 min build</span>
 </div>
 
 <div class="clip" data-period="7.5" role="img" aria-label="A refund call reaches the payment service, which stamps a receipt RF-20001 and sends it back to the loop.">
@@ -51,6 +51,5 @@ title: "3.3 Step 1: a write tool with receipts"
 </ul>
 </div>
 
-<div class="quiz" data-quiz="2-3"></div>
 
-[Next: 3.4 Step 2: budgets →](3-4-budgets.md){ .next-locked-target .md-button }
+[Next: 3.4 Step 2: budgets →](3-4-budgets.md){ .md-button }

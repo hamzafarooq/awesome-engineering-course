@@ -142,7 +142,7 @@
 /* Locked "Next" links (until the page's quiz is passed) */
 a.is-locked { opacity: .45; cursor: not-allowed; filter: grayscale(1); }
 a.is-locked::after { content: "  🔒"; }
-.md-footer__link--next.is-locked .md-footer__title::after { content: " · answer the check to unlock"; font-size: .6rem; }
+.md-footer__link--next.is-locked .md-footer__title::after { content: " · pass the chapter quiz to unlock"; font-size: .6rem; }
 
 /* ------------------------------------------------- custom widgets (.w) */
 .w.wbox { margin: 1.4rem 0 1.8rem; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-soft); font-size: .78rem; }

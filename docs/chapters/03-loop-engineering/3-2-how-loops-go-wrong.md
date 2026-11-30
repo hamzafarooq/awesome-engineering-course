@@ -7,7 +7,7 @@ title: "3.2 How loops go wrong"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Name the three ways a loop fails once its tools can move money.</p>
-<span class="outcome-meta">1 min clip · 2 min sort · 3 questions</span>
+<span class="outcome-meta">1 min clip · 2 min sort</span>
 </div>
 
 <div class="clip" data-period="8" role="img" aria-label="The model decides alone when to stop. Three failures flash: stopped too early, didn't stop, claimed what didn't happen.">
@@ -44,6 +44,5 @@ Sort each case into its failure:
 </ul>
 </div>
 
-<div class="quiz" data-quiz="2-2"></div>
 
-[Next: 3.3 Step 1: receipts →](3-3-a-write-tool-with-receipts.md){ .next-locked-target .md-button }
+[Next: 3.3 Step 1: receipts →](3-3-a-write-tool-with-receipts.md){ .md-button }

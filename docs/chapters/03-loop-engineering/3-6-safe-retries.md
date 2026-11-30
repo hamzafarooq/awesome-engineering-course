@@ -7,7 +7,7 @@ title: "3.6 Step 4: safe retries"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Retry a payment that timed out without ever paying twice.</p>
-<span class="outcome-meta">1 min clip · 3 min try it · 20 min build · 3 questions</span>
+<span class="outcome-meta">1 min clip · 3 min try it · 20 min build</span>
 </div>
 
 <div class="clip" data-period="8.5" role="img" aria-label="A refund times out after paying. The retry carries the same key, and the payment service returns the first receipt instead of paying again.">
@@ -59,6 +59,5 @@ Retry **passing** failures only, and only with an **idempotency key**. Try all n
 </ul>
 </div>
 
-<div class="quiz" data-quiz="2-6"></div>
 
-[Next: 3.7 Measure it →](3-7-measure-it.md){ .next-locked-target .md-button }
+[Next: 3.7 Measure it →](3-7-measure-it.md){ .md-button }

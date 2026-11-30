@@ -7,7 +7,7 @@ title: "2.6 Step 4: record every step"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Trace every model and tool call with its tokens and cost, and read a trace to see what the agent did.</p>
-<span class="outcome-meta">2 min video · 15 min build · 3 questions</span>
+<span class="outcome-meta">2 min video · 15 min build</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -58,6 +58,5 @@ python -m shared.trace traces/<trace_id>.jsonl
 </ul>
 </div>
 
-<div class="quiz" data-quiz="1-6"></div>
 
-[Next: 2.7 Measure it →](2-7-measure-it.md){ .next-locked-target .md-button }
+[Next: 2.7 Measure it →](2-7-measure-it.md){ .md-button }

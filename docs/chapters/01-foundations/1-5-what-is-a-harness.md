@@ -7,7 +7,7 @@ title: "1.5 What is a harness?"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Name the three parts of every harness, and look there first when an agent goes wrong.</p>
-<span class="outcome-meta">3.5 min video · 2 min try it · 3 questions</span>
+<span class="outcome-meta">3.5 min video · 2 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -46,6 +46,5 @@ title: "1.5 What is a harness?"
 </ul>
 </div>
 
-<div class="quiz" data-quiz="0-5"></div>
 
-[Next: 1.6 Should this be an agent at all? →](1-6-should-this-be-an-agent.md){ .next-locked-target .md-button }
+[Next: 1.6 Should this be an agent at all? →](1-6-should-this-be-an-agent.md){ .md-button }

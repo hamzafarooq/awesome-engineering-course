@@ -7,7 +7,7 @@ title: "1.7 Recap and what's next"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Explain, in your own words, how a model becomes an agent, and try it on your own code.</p>
-<span class="outcome-meta">2 min review · 5 to 10 min per exercise · 3 questions</span>
+<span class="outcome-meta">2 min review · 5 to 10 min per exercise · chapter quiz (7 questions)</span>
 </div>
 
 Flip each card. Say the answer before you look.
@@ -36,6 +36,6 @@ Flip each card. Say the answer before you look.
 </ul>
 </div>
 
-<div class="quiz" data-quiz="0-7"></div>
+<div class="quiz" data-quiz="0-1,0-2,0-3,0-4,0-5,0-6,0-7" data-quiz-key="ch1"></div>
 
 [Next: Chapter 2 Harness Engineering →](../02-harness-engineering/index.md){ .next-locked-target .md-button }

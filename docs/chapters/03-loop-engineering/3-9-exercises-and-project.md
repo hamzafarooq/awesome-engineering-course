@@ -7,7 +7,7 @@ title: "3.9 Exercises and project"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Make a second action, holding a delivery, as safe as refunds, and prove it with numbers.</p>
-<span class="outcome-meta">1 min clip · 45 min project · 3 questions</span>
+<span class="outcome-meta">1 min clip · 45 min project · chapter quiz (9 questions)</span>
 </div>
 
 <div class="clip" data-period="7" role="img" aria-label="A checklist ticks off: hold tool, budget rule, claim pattern, key decision, tests, eval cases, then PROJECT.md is pushed to GitHub.">
@@ -50,6 +50,6 @@ Ticket T-06 asks to **hold a delivery**. Track your progress (saved in your brow
 </ul>
 </div>
 
-<div class="quiz" data-quiz="2-9"></div>
+<div class="quiz" data-quiz="2-1,2-2,2-3,2-4,2-5,2-6,2-7,2-8,2-9" data-quiz-key="ch3"></div>
 
 [Next chapter: 4. Context Engineering →](../04-context-engineering.md){ .next-locked-target .md-button }

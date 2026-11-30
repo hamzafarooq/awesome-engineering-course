@@ -56,7 +56,7 @@ description: Start here. What a large language model is, how to talk to one from
 <li><a href="1-7-recap.html"><b>1.7</b> Recap and what's next</a><span>Flip the cards, try the exercises</span></li>
 </ol>
 
-Every section ends with a three-question check. Pass it to unlock the next.
+The chapter ends with a short quiz. Pass it to unlock Chapter 2.
 
 ??? repo "Code and setup for this chapter"
     The code is in [`chapters/01-foundations/`](https://github.com/hamzafarooq/awesome-engineering-course/tree/main/chapters/01-foundations) of the course repository. To run it you need your own copy, Python and an API key: **[Set up your computer](../../setup.md)** takes about fifteen minutes. Rather watch than run for now? Every section works in the browser.

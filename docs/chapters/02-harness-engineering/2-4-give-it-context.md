@@ -7,7 +7,7 @@ title: "2.4 Step 2: give it context"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Give the model the date and who is asking, and know what goes in the system prompt versus the message.</p>
-<span class="outcome-meta">1 min video · 10 min build · 3 questions</span>
+<span class="outcome-meta">1 min video · 10 min build</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -46,6 +46,5 @@ Write `format_ticket(ticket)`: date, customer id (or `unknown (not signed in)`),
 </ul>
 </div>
 
-<div class="quiz" data-quiz="1-4"></div>
 
-[Next: 2.5 Step 3: the agent loop →](2-5-the-agent-loop.md){ .next-locked-target .md-button }
+[Next: 2.5 Step 3: the agent loop →](2-5-the-agent-loop.md){ .md-button }

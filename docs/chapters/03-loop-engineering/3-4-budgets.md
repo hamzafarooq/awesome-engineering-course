@@ -7,7 +7,7 @@ title: "3.4 Step 2: budgets"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Cap what one ticket may do, and hand off to a person for real when the cap is hit.</p>
-<span class="outcome-meta">1 min clip · 3 min try it · 15 min build · 3 questions</span>
+<span class="outcome-meta">1 min clip · 3 min try it · 15 min build</span>
 </div>
 
 <div class="clip" data-period="8" role="img" aria-label="Each model call fills a budget gauge. A second refund attempt is blocked. When the gauge is full the ticket is handed to a person.">
@@ -59,6 +59,5 @@ title: "3.4 Step 2: budgets"
 </ul>
 </div>
 
-<div class="quiz" data-quiz="2-4"></div>
 
-[Next: 3.5 Step 3: the evidence check →](3-5-the-evidence-check.md){ .next-locked-target .md-button }
+[Next: 3.5 Step 3: the evidence check →](3-5-the-evidence-check.md){ .md-button }

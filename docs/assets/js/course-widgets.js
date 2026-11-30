@@ -290,16 +290,31 @@
     });
   }
 
+  // A chapter quiz lists section quizzes: data-quiz="0-1,0-2:1,0-3". Each entry adds one question
+  // from that section quiz (the first, or the index after the colon). Hamza, 2026-11-29: one quiz
+  // at the end of each chapter, not one per section.
+  function questionsFor(id) {
+    if (!id.includes(",")) return QUIZZES[id];
+    return id.split(",").map(part => {
+      const [qid, idx] = part.trim().split(":");
+      const list = QUIZZES[qid];
+      return list && list[Number(idx || 0)];
+    }).filter(Boolean);
+  }
+
   function mountQuiz(root) {
     const id = root.dataset.quiz;
-    const questions = QUIZZES[id];
-    if (!questions) return;
-    const key = `quiz-passed:${id}`;
+    const questions = questionsFor(id);
+    if (!questions || !questions.length) return;
+    const chapter = id.includes(",");
+    const key = `quiz-passed:${root.dataset.quizKey || id}`;
     const answers = new Array(questions.length).fill(null);
 
     root.innerHTML = "";
+    root.classList.toggle("quiz--chapter", chapter);
     const head = el("div", "sim-head");
-    head.append(el("span", "sim-label quiz-label", "Check"), el("span", "sim-title", `Answer all ${questions.length} to unlock the next section`));
+    head.append(el("span", "sim-label quiz-label", chapter ? "Chapter quiz" : "Check"),
+      el("span", "sim-title", `Answer all ${questions.length} to unlock the next ${chapter ? "chapter" : "section"}`));
     root.append(head);
 
     const status = el("div", "quiz-status");
@@ -336,7 +351,7 @@
       setNextLocked(!unlocked);
       root.classList.toggle("is-passed", unlocked);
       const done = answers.filter(Boolean).length;
-      status.textContent = unlocked ? "✓  Next section unlocked" : `${done} of ${questions.length} correct`;
+      status.textContent = unlocked ? `✓  Next ${chapter ? "chapter" : "section"} unlocked` : `${done} of ${questions.length} correct`;
     }
     render(store_.get(key) === "1");
   }
