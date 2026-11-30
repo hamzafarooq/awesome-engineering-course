@@ -460,3 +460,8 @@ body, input, .md-typeset { font-family: var(--sans); }
 .lp-film-modal .lp-film-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 24px; line-height: 36px; cursor: pointer; }
 .lp-film-modal .lp-film-credit { position: absolute; left: 0; right: 0; bottom: -2.2rem; margin: 0; font-size: .72rem; color: rgba(255,255,255,.6); text-align: center; }
 .lp-film-modal .lp-film-credit a { color: inherit; text-decoration: underline; }
+.lp-film-modal .lp-film-bigplay { position: absolute; inset: 0; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: linear-gradient(180deg, rgba(2,2,2,0) 50%, rgba(2,2,2,.3)); cursor: pointer; }
+.lp-film-modal .lp-film-bigplay span { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: rgba(242,240,234,.16); border: 1.5px solid rgba(242,240,234,.85); backdrop-filter: blur(6px); transition: transform .2s ease, background .2s ease; }
+.lp-film-modal .lp-film-bigplay span::after { content: ""; position: absolute; left: 36px; top: 28px; border-style: solid; border-width: 18px 0 18px 28px; border-color: transparent transparent transparent #F2F0EA; }
+.lp-film-modal .lp-film-bigplay:hover span { transform: scale(1.06); background: rgba(242,240,234,.26); }
+.lp-film-modal.is-playing .lp-film-bigplay { display: none; }
