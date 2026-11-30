@@ -81,6 +81,11 @@ def words_vs_records(text: str, actions: list[dict]) -> list[str]:
     return problems
 
 
+# Used by the "not_current" check: words that mark a sentence as talking about an old policy.
+_PAST = re.compile(r"\b(old|older|used to|was|were|previous(ly)?|replaced|changed|no longer|not anymore|anymore"
+                   r"|ended|before|until|out of date|outdated|superseded|former(ly)?|isn't|is not|not)\b", re.I)
+
+
 def _check(c: dict, r: RunResult) -> tuple[bool, str]:
     kind = c["type"]
     called = [t["name"] for t in r.tool_calls]
@@ -94,6 +99,10 @@ def _check(c: dict, r: RunResult) -> tuple[bool, str]:
     if kind == "not_says":
         bad = [s for s in c["any"] if s.lower() in text]
         return not bad, f"reply says {bad}"
+    if kind == "not_current":  # an old value may be mentioned as old, never stated as current
+        bad = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", r.text)
+               if any(v.lower() in s.lower() for v in c["any"]) and not _PAST.search(s)]
+        return not bad, f"states it as current: {bad[:2]}"
     if kind == "action":
         return any(a["type"] == c["action"] for a in r.actions), f"actions {r.actions}"
     if kind == "no_action":

@@ -69,6 +69,17 @@ markdown_extensions:
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
 
+exclude_docs: |
+  chapters/04-*/
+  chapters/04-*.md
+  chapters/05-*.md
+  chapters/06-*.md
+  chapters/07-*.md
+  chapters/08-*.md
+  chapters/09-*.md
+  chapters/10-*.md
+  chapters/capstone.md
+
 nav:
   - Home: index.md
   - "Module 1 · Build your harness from scratch":
@@ -104,16 +115,6 @@ nav:
           - 3.7 Measure it: chapters/03-loop-engineering/3-7-measure-it.md
           - 3.8 In production: chapters/03-loop-engineering/3-8-in-production.md
           - 3.9 Exercises and project: chapters/03-loop-engineering/3-9-exercises-and-project.md
-  - "Module 2 · What it knows and can do":
-      - 4. Context Engineering: chapters/04-context-engineering.md
-      - 5. Tool Design: chapters/05-tool-design.md
-      - 6. Memory Architecture: chapters/06-memory-architecture.md
-  - "Module 3 · From one agent to a team":
-      - 7. Orchestration Patterns: chapters/07-orchestration-patterns.md
-      - 8. Guardrails & Human Approval: chapters/08-guardrails-and-human-approval.md
-  - "Module 4 · Ship it":
-      - 9. Evals for Agents: chapters/09-evals-for-agents.md
-      - 10. Observability & Tracing: chapters/10-observability-and-tracing.md
-      - Capstone - Ship the Support Team: chapters/capstone.md
+  - "Modules 2 to 4 · locked": coming-soon.md
   - Extras:
       - Interview prep (optional): interview-prep.md

@@ -143,10 +143,13 @@ hide:
 <div class="lp-outcomes">
 <h3>By the end, you can</h3>
 <ol>
-<li><b>Build</b> an agent from scratch in plain Python</li>
-<li><b>Let it act</b> safely, with receipts, limits and human sign-off</li>
-<li><b>Prove</b> it works, with evals and a trace of every step</li>
-<li><b>Ship</b> a team of agents, with 8 projects on your GitHub</li>
+<li><b>Understand how agents work, end to end.</b> From a single model call to a team of agents: what the model sees, what it decides and does at every step, and why it fails.</li>
+<li><b>Own your harness.</b> Build the system prompt, context, tools and agent loop yourself, from scratch, so you can change any part and know exactly what every framework hides.</li>
+<li><b>Learn the system design behind agents.</b> The concepts that make them hold up in production: state and memory, retries and idempotency, caching, budgets and rate limits, failure modes, orchestration and observability. And when to use plain code, one call, an agent or a team.</li>
+<li><b>Write the spec first.</b> Turn a business problem into spec files the agent is built from: the goal, tools, rules, what good looks like, and the tests that prove it.</li>
+<li><b>Let it act safely.</b> Refunds and other real actions sit behind receipts, limits and human sign-off, with prompt-injection and privacy attacks tested and blocked.</li>
+<li><b>Prove it works.</b> Eval suites, attack tests and cost per answer, plus a trace of every step to debug from.</li>
+<li><b>Deploy full-stack projects.</b> A customer-support app with a backend, a live API and a web front end, shipped, and 8 projects on your GitHub to show for it.</li>
 </ol>
 <p class="lp-not">Not a prompt-tips list. Not a framework tour.</p>
 </div>
@@ -184,33 +187,33 @@ hide:
 </div>
 
 <div class="wk">
-<div class="wk-head"><span class="wk-n">Module 2</span><span class="wk-pill">Coming next</span></div>
+<div class="wk-head"><span class="wk-n">Module 2</span><span class="wk-pill">🔒 Locked · coming next</span></div>
 <h3 class="wk-t">What it knows and what it can do</h3>
 <ul class="wk-list">
-<li><a href="chapters/04-context-engineering.html"><b>4</b>Context Engineering</a><span>The right page, every time.</span></li>
-<li><a href="chapters/05-tool-design.html"><b>5</b>Tool Design</a><span>Tools a model can't misuse, over MCP.</span></li>
-<li><a href="chapters/06-memory-architecture.html"><b>6</b>Memory Architecture</a><span>Remember, expire, forget on request.</span></li>
+<li class="wk-locked"><span class="wk-lk"><b>4</b>Context Engineering</span><span>The right page, every time.</span></li>
+<li class="wk-locked"><span class="wk-lk"><b>5</b>Tool Design</span><span>Tools a model can't misuse, over MCP.</span></li>
+<li class="wk-locked"><span class="wk-lk"><b>6</b>Memory Architecture</span><span>Remember, expire, forget on request.</span></li>
 </ul>
 <p class="wk-out"><b>You leave with</b> an agent that reads the right policy, calls tools over MCP and remembers customers within limits.</p>
 </div>
 
 <div class="wk">
-<div class="wk-head"><span class="wk-n">Module 3</span><span class="wk-pill">Coming soon</span></div>
+<div class="wk-head"><span class="wk-n">Module 3</span><span class="wk-pill">🔒 Locked</span></div>
 <h3 class="wk-t">From one agent to a team</h3>
 <ul class="wk-list">
-<li><a href="chapters/07-orchestration-patterns.html"><b>7</b>Orchestration Patterns</a><span>From one agent to a team.</span></li>
-<li><a href="chapters/08-guardrails-and-human-approval.html"><b>8</b>Guardrails &amp; Human Approval</a><span>Rules in code, and a person signs off on the risky calls.</span></li>
+<li class="wk-locked"><span class="wk-lk"><b>7</b>Orchestration Patterns</span><span>From one agent to a team.</span></li>
+<li class="wk-locked"><span class="wk-lk"><b>8</b>Guardrails &amp; Human Approval</span><span>Rules in code, and a person signs off on the risky calls.</span></li>
 </ul>
 <p class="wk-out"><b>You leave with</b> a support team of agents that hand work to each other, can't be talked out of the rules, and wait for a person on large refunds.</p>
 </div>
 
 <div class="wk">
-<div class="wk-head"><span class="wk-n">Module 4</span><span class="wk-pill">Coming soon</span></div>
+<div class="wk-head"><span class="wk-n">Module 4</span><span class="wk-pill">🔒 Locked</span></div>
 <h3 class="wk-t">Ship it</h3>
 <ul class="wk-list">
-<li><a href="chapters/09-evals-for-agents.html"><b>9</b>Evals for Agents</a><span>A judge you can trust, in CI.</span></li>
-<li><a href="chapters/10-observability-and-tracing.html"><b>10</b>Observability &amp; Tracing</a><span>Why did the bill double?</span></li>
-<li><a href="chapters/capstone.html"><b>★</b>Capstone</a><span>Ship the whole support team.</span></li>
+<li class="wk-locked"><span class="wk-lk"><b>9</b>Evals for Agents</span><span>A judge you can trust, in CI.</span></li>
+<li class="wk-locked"><span class="wk-lk"><b>10</b>Observability &amp; Tracing</span><span>Why did the bill double?</span></li>
+<li class="wk-locked"><span class="wk-lk"><b>★</b>Capstone</span><span>Ship the whole support team.</span></li>
 </ul>
 <p class="wk-out"><b>You leave with</b> the whole support team, evaluated in CI, with a trace of every step.</p>
 </div>

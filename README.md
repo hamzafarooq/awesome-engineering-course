@@ -45,14 +45,14 @@ Every page of the course website is a Markdown file in [`docs/`](docs/), and eve
 | Chapter | Outline |
 |---|---|
 | 3. Loop Engineering | [overview](docs/chapters/03-loop-engineering/index.md) · [3.1](docs/chapters/03-loop-engineering/3-1-see-it-break.md) [`naive_agent.py`](chapters/03-loop-engineering/naive_agent.py) · [3.2](docs/chapters/03-loop-engineering/3-2-how-loops-go-wrong.md) · [3.3](docs/chapters/03-loop-engineering/3-3-a-write-tool-with-receipts.md) · [3.4](docs/chapters/03-loop-engineering/3-4-budgets.md) · [3.5](docs/chapters/03-loop-engineering/3-5-the-evidence-check.md) · [3.6](docs/chapters/03-loop-engineering/3-6-safe-retries.md) · [3.7](docs/chapters/03-loop-engineering/3-7-measure-it.md) [`cases.json`](chapters/03-loop-engineering/cases.json) [`run_evals.py`](chapters/03-loop-engineering/run_evals.py) · [3.8](docs/chapters/03-loop-engineering/3-8-in-production.md) · [3.9](docs/chapters/03-loop-engineering/3-9-exercises-and-project.md): [`starter/agent.py`](chapters/03-loop-engineering/starter/agent.py), [`solution/agent.py`](chapters/03-loop-engineering/solution/agent.py), [`test_steps.py`](chapters/03-loop-engineering/test_steps.py), [`system_prompt.md`](chapters/03-loop-engineering/system_prompt.md) |
-| 4. Context Engineering | [outline](docs/chapters/04-context-engineering.md) |
-| 5. Tool Design | [outline](docs/chapters/05-tool-design.md) |
-| 6. Memory Architecture | [outline](docs/chapters/06-memory-architecture.md) |
-| 7. Orchestration Patterns | [outline](docs/chapters/07-orchestration-patterns.md) |
-| 8. Guardrails & Human Approval | [outline](docs/chapters/08-guardrails-and-human-approval.md) |
-| 9. Evals for Agents | [outline](docs/chapters/09-evals-for-agents.md) |
-| 10. Observability & Tracing | [outline](docs/chapters/10-observability-and-tracing.md) |
-| Capstone: Ship the Support Team | [outline](docs/chapters/capstone.md) |
+| 4. Context Engineering | 🔒 locked |
+| 5. Tool Design | 🔒 locked |
+| 6. Memory Architecture | 🔒 locked |
+| 7. Orchestration Patterns | 🔒 locked |
+| 8. Guardrails & Human Approval | 🔒 locked |
+| 9. Evals for Agents | 🔒 locked |
+| 10. Observability & Tracing | 🔒 locked |
+| Capstone: Ship the Support Team | 🔒 locked |
 | Interview prep (optional) | [page](docs/interview-prep.md) |
 
 ## Get started

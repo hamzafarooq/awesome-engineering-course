@@ -52,4 +52,4 @@ Ticket T-06 asks to **hold a delivery**. Track your progress (saved in your brow
 
 <div class="quiz" data-quiz="2-1,2-2,2-3,2-4,2-5,2-6,2-7,2-8,2-9" data-quiz-key="ch3"></div>
 
-[Next chapter: 4. Context Engineering →](../04-context-engineering.md){ .next-locked-target .md-button }
+<p class="module-end">🔒 <b>Module 2 · What it knows and can do</b> opens soon. You've finished Module 1: you built a harness from scratch.</p>

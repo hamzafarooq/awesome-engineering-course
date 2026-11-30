@@ -240,3 +240,4 @@ body, input { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 .md-typeset .page-hero h1 { font-size: clamp(2.2rem, 3.6vw, 3.1rem); }
 .md-typeset .page-hero { grid-template-columns: minmax(min-content, 1fr) minmax(0, 1fr); }
 .md-typeset .clip { max-width: 880px; }
+.md-typeset .module-end { margin-top: 2.4em; padding: 1.1em 1.4em; border-radius: 14px; background: #F0EEE6; }
