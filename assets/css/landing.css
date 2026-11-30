@@ -444,3 +444,19 @@ body, input, .md-typeset { font-family: var(--sans); }
 .md-typeset .wk-list .wk-lk { font-weight: 600; font-size: .9rem; color: var(--ink); display: inline; }
 .md-typeset .wk-list .wk-lk b { display: inline-block; width: 1.8rem; font-family: var(--mono); font-weight: 500; color: var(--coral); }
 .lp-outcomes li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ---- Course film: a hero link that opens it in a pop-up player (2026-11-30). */
+.md-typeset .lp-film-link { display: inline-flex; align-items: center; gap: .9rem; color: var(--ink, #141413); text-decoration: none; }
+.md-typeset .lp-film-thumb { position: relative; display: block; width: 150px; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #020202; box-shadow: 0 14px 30px -18px rgba(17,20,20,.6); flex: none; }
+.md-typeset .lp-film-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; margin: 0 !important; transition: transform .35s ease; }
+.md-typeset .lp-film-link:hover .lp-film-thumb img { transform: scale(1.05); }
+.md-typeset .lp-film-dot { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: rgba(242,240,234,.2); border: 1.5px solid rgba(242,240,234,.85); backdrop-filter: blur(4px); }
+.md-typeset .lp-film-dot::after { content: ""; position: absolute; left: 14px; top: 10px; border-style: solid; border-width: 8px 0 8px 12px; border-color: transparent transparent transparent #F2F0EA; }
+.md-typeset .lp-film-text { font-weight: 600; line-height: 1.25; font-size: 1rem; }
+.md-typeset .lp-film-text small { display: block; margin-top: .3rem; font: 500 .66rem/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #6b6d6f; }
+.lp-film-modal { width: min(1200px, 94vw, calc((100vh - 120px) * 16 / 9)); max-width: none; padding: 0; border: 0; border-radius: 16px; background: #020202; overflow: visible; }
+.lp-film-modal::backdrop { background: rgba(2,2,2,.86); backdrop-filter: blur(4px); }
+.lp-film-modal video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #020202; }
+.lp-film-modal .lp-film-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 24px; line-height: 36px; cursor: pointer; }
+.lp-film-modal .lp-film-credit { position: absolute; left: 0; right: 0; bottom: -2.2rem; margin: 0; font-size: .72rem; color: rgba(255,255,255,.6); text-align: center; }
+.lp-film-modal .lp-film-credit a { color: inherit; text-decoration: underline; }

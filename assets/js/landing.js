@@ -288,3 +288,19 @@
   else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAll);
   else mountAll();
 })();
+
+// Cinematic release: the hero link opens a pop-up player that starts with sound; closing stops it.
+(function () {
+  const link = document.querySelector('.lp-film-link'), dlg = document.querySelector('.lp-film-modal');
+  if (!link || !dlg || !dlg.showModal) return;
+  const v = dlg.querySelector('video');
+  const close = () => { v.pause(); dlg.close(); };
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!v.getAttribute('src')) v.src = link.dataset.film;
+    dlg.showModal(); v.currentTime = 0; v.muted = false; v.play();
+  });
+  dlg.querySelector('.lp-film-close').addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });   // click outside the film
+  dlg.addEventListener('close', () => v.pause());                            // Esc
+})();
