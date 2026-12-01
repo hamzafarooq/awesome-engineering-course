@@ -5,7 +5,7 @@ site_url: https://learn.fdebench.ai/
 repo_url: https://github.com/hamzafarooq/awesome-engineering-course
 repo_name: awesome-engineering-course
 edit_uri: edit/main/docs/   # "Suggest a change" link at the end of each page (overrides/main.html)
-copyright: "Free course by <a href='https://www.linkedin.com/in/hamzafarooq/'>Hamza Farooq</a> · Part of <a href='https://fdebench.ai'>FDEBench</a> · <a href='https://traversaal.ai'>Traversaal.ai</a>"
+copyright: "Free course by <a href='https://www.linkedin.com/in/hamzafarooq/'>Hamza Farooq</a> · Part of <a href='https://fdebench.ai'>FDEBench</a> · <a href='https://traversaal.ai'>Traversaal.ai</a><br><span class='aec-credit'>Our cinematic release: music “Can You Hear The Music” (Oppenheimer) remake by <a href='https://www.youtube.com/channel/UClXVDVAuOUCzTVvrDsTp4sQ' target='_blank' rel='noopener'>MusaNCM – Music For Creators</a>; footage NASA/JPL-Caltech, NASA, Prelinger Archives; full credits at the end of the film.</span>"
 use_directory_urls: false
 
 theme:

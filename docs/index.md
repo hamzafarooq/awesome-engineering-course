@@ -34,7 +34,6 @@ hide:
 <button class="lp-film-close" type="button" aria-label="Close">×</button>
 <video preload="none" playsinline poster="assets/video/course-film-poster.jpg"></video>
 <button class="lp-film-bigplay" type="button" aria-label="Play with sound"><span></span></button>
-<p class="lp-film-credit">Music: “Can You Hear The Music” (Oppenheimer) remake by <a href="https://www.youtube.com/channel/UClXVDVAuOUCzTVvrDsTp4sQ" target="_blank" rel="noopener">MusaNCM – Music For Creators</a>. Footage: NASA/JPL-Caltech, NASA, Prelinger Archives; full credits at the end.</p>
 </dialog>
 
 <section class="lp-strip">
