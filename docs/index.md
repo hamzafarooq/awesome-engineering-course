@@ -16,6 +16,7 @@ hide:
 <a class="lp-film-link" href="#film" data-film="assets/video/course-film.mp4"><span class="lp-film-thumb"><img src="assets/video/course-film-thumb.jpg" alt="" width="480" height="270"><span class="lp-film-dot" aria-hidden="true"></span></span><span class="lp-film-text">Watch our<br>cinematic release<small>52 s · sound on</small></span></a>
 </div>
 <p class="lp-meta2">4 modules · 10 chapters · 8 projects · Python, no framework</p>
+<div class="lp-progress" hidden></div>
 </div>
 <figure class="lp-hero2-art">
 <div class="lp-art-stack" data-halftone="assets/img/hero/agent-color.webp">
@@ -134,6 +135,7 @@ hide:
 <span class="lp-kicker">37 seconds</span>
 <h2 class="lp-h2">The course <em>in short</em></h2>
 <p class="lp-lead">How a chapter works: short video lessons, an interactive exercise after each one, a quiz at the end, and in most chapters a project you build.</p>
+<div class="lp-go"><a class="lp-btn2" href="setup.html">Get started →</a><a class="lp-link2" href="chapters/01-foundations/index.html">Or jump into Chapter 1</a></div>
 <p class="lp-credit" style="font-size:.78rem;opacity:.65;margin-top:.8rem">Music: “Curiosity” by Diego Nava, <a href="https://mixkit.co/free-stock-music/tag/curiosity/">Mixkit</a>. Narration: AI-generated voice.</p>
 </div>
 <video controls preload="metadata" playsinline poster="assets/video/course-tour-poster.jpg"><source src="assets/video/course-tour.mp4" type="video/mp4"></video>
@@ -159,6 +161,7 @@ hide:
 <li><b>Deploy full-stack projects.</b> A customer-support app with a backend, a live API and a web front end, shipped, and 8 projects on your GitHub to show for it.</li>
 </ol>
 <p class="lp-not">Not a prompt-tips list. Not a framework tour.</p>
+<div class="lp-go"><a class="lp-btn2" href="setup.html">Start building →</a><a class="lp-link2" href="#curriculum">See the curriculum</a></div>
 </div>
 </section>
 
@@ -191,6 +194,7 @@ hide:
 <li><a href="chapters/03-loop-engineering/index.html"><b>3</b>Loop Engineering</a><span>Let it move money, safely.</span></li>
 </ul>
 <p class="wk-out"><b>You leave with</b> a support agent that looks up orders and issues refunds, with tests, traces and evals.</p>
+<div class="lp-go"><a class="lp-btn2" href="setup.html">Start Module 1 →</a><a class="lp-link2" href="chapters/01-foundations/index.html">Open Chapter 1</a></div>
 </div>
 
 <div class="wk">
@@ -244,6 +248,7 @@ hide:
 <li>A finished solution if you get stuck</li>
 <li>Plain Python, no framework</li>
 </ul>
+<div class="lp-go"><a class="lp-btn2" href="setup.html">Set up in 15 minutes →</a><a class="lp-link2" href="setup.html">Read the setup steps</a></div>
 </section>
 
 <section class="lp-section lp-voices">
@@ -276,6 +281,7 @@ hide:
 </figure>
 </div>
 <p class="lp-small">4.9 from 460 ratings on Maven. <a href="https://maven.com/boring-bot">Read the reviews ↗</a></p>
+<div class="lp-go"><a class="lp-btn2" href="setup.html">Join them →</a><a class="lp-link2" href="chapters/01-foundations/index.html">Start with Chapter 1</a></div>
 </section>
 
 <section class="lp-section lp-team" id="team">

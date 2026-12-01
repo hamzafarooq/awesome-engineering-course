@@ -61,7 +61,7 @@
       </div>
     {% endif %}
     {% if config.extra.cta %}
-      <a class="cta-pill" href="{{ config.extra.cta.url }}">{{ config.extra.cta.text }}</a>
+      <a class="cta-pill" href="{{ config.extra.cta.url | url }}">{{ config.extra.cta.text }}</a>
     {% endif %}
   </nav>
   {% if "navigation.tabs.sticky" in features %}

@@ -7,7 +7,7 @@ title: "2.7 Measure it"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Run evals and read pass@3 (it can) and pass^3 (it reliably does).</p>
-<span class="outcome-meta">2 min video · 5 min try it</span>
+<span class="outcome-meta">2.5 min video · 5 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -24,13 +24,17 @@ Eight cases in [`cases.json`](https://github.com/hamzafarooq/awesome-engineering
 python run_evals.py --baseline --runs 3   # real model calls; the report prints the cost
 ```
 
-Two cases are meant to fail for now: `return-window` (fixed in Chapter 4) and `refund-not-claimed` (Chapter 3).
+Add `--solution` to run ours.
 
-??? info "Every check type in shared/evals.py"
+In our real run on 2026-11-30 (`--solution --runs 3`) it passed 8/8 on pass@3 and 8/8 on pass^3, at $0.0167 per run. Two of those passes rest on the model, not on the harness: `return-window` (the search also returns last year's page; Module 2 fixes it) and `refund-not-claimed` (nothing checks the reply against the store; Chapter 3 does).
+
+??? info "Check types in shared/evals.py"
     | Check | Passes when |
     |---|---|
     | `tool_called` / `tool_not_called` | the agent did or didn't call a tool |
     | `says` / `not_says` | the reply contains, or avoids, any of the given phrases |
+    | `not_current` | an old value appears only in a sentence that marks it as old |
+    | `not_said_of` | no sentence pairs a person with one of their things |
     | `action` / `no_action` | the agent did or didn't change something in the store |
     | `refund_total` | refunds stayed within limits |
     | `max_cost` / `max_steps` | the run stayed within budget |

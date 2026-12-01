@@ -7,7 +7,7 @@ title: "1.3 What an LLM can't do on its own"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Name the five gaps between a model and an assistant you can rely on.</p>
-<span class="outcome-meta">1 min video · 2 min try it</span>
+<span class="outcome-meta">1.5 min video · 2 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -22,7 +22,7 @@ title: "1.3 What an LLM can't do on its own"
     1. **It can't see your information.** Closed by looking things up (1.4, Chapters 4 and 5).
     2. **It can't do anything.** Closed by tools that act, and checks that they did (Chapter 3).
     3. **It doesn't know the situation.** Closed by your code supplying it (Chapters 2 and 6).
-    4. **Nothing checks its work.** Closed by rules your code enforces, tests and people (Chapter 8).
+    4. **Nothing checks its work.** Closed by rules your code enforces, tests and people (Chapters 8 and 9).
     5. **Nobody can see what happened.** Closed by recording every step (Chapters 2 and 10).
 
 <div class="recap">

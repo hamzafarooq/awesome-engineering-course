@@ -7,7 +7,7 @@ title: "2.3 Step 1: your first tool"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Write a tool the model can read, and a <code>run_tool</code> that never crashes on a bad call.</p>
-<span class="outcome-meta">2 min video · 15 min build</span>
+<span class="outcome-meta">3 min video · 15 min build</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -44,11 +44,9 @@ Fill in `LOOKUP_ORDER`: what it does, what an id looks like (`ORD-12345`), what 
     }
     ```
 
-## 1b. Run it safely
+## 1b. Fail clearly
 
-`lookup_order` raises on a bad id. `run_tool` turns any error into `("Error: ...", True)` for the model to read.
-
-<div class="w" data-w="tool-1-3"></div>
+`lookup_order` raises on a bad id, with a message that says what a valid id looks like.
 
 ??? example "Show the solution"
     ```python
@@ -57,7 +55,17 @@ Fill in `LOOKUP_ORDER`: what it does, what an id looks like (`ORD-12345`), what 
         if order is None:
             raise ValueError(f"No order found with id '{order_id}'. Order ids look like ORD-12345.")
         return order
+    ```
+    The solution file also adds each item's product name to the order.
 
+## 1c. Run it safely
+
+`run_tool` turns any error into `("Error: ...", True)` for the model to read.
+
+<div class="w" data-w="tool-1-3"></div>
+
+??? example "Show the solution"
+    ```python
     def run_tool(name: str, tool_input: dict) -> tuple[str, bool]:
         if name not in FUNCTIONS:
             return f"Error: there is no tool called '{name}'.", True
@@ -66,7 +74,6 @@ Fill in `LOOKUP_ORDER`: what it does, what an id looks like (`ORD-12345`), what 
         except Exception as exc:
             return f"Error: {exc}", True
     ```
-    The solution file also adds each item's product name to the order.
 
 **Check it:** `pytest -k step1`
 

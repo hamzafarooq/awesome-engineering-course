@@ -14,7 +14,7 @@ Flip each card. Say the answer before you look.
 
 <div class="w" data-w="flip-0-7"></div>
 
-## Try it yourself
+**Try it yourself**
 
 <div class="w" data-w="checklist-0-7"></div>
 

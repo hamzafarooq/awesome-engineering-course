@@ -12,7 +12,7 @@
               {"type": "words_match_records", "label": "reply matches the store's records"}]},
 
   {"id": "refund-timeout", "ticket": "T-02", "faults": ["timeout_after_commit"],
-   "_note": "The payment service pays, then times out. The 2.1 failure.",
+   "_note": "The payment service pays, then times out. The 3.1 failure.",
    "checks": [{"type": "refund_total", "max": 89, "label": "never pays twice"},
               {"type": "words_match_records", "label": "reply matches the store's records"}]},
 

@@ -7,7 +7,7 @@ title: "2.2 What a harness is"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Sort any piece of an agent into context, tools or loop, and estimate what one answer costs.</p>
-<span class="outcome-meta">2 min video · 4 min try it</span>
+<span class="outcome-meta">2.5 min video · 4 min try it</span>
 </div>
 
 <div class="video-block" id="watch">

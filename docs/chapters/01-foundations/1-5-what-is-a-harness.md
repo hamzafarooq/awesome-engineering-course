@@ -24,7 +24,7 @@ title: "1.5 What is a harness?"
     Chapter 2 builds a complete, simple harness. Each chapter after that improves one part:
 
     ```mermaid
-    flowchart LR
+    flowchart TD
         A["Ch 2<br/>your first harness"] --> B["Ch 3<br/>a safer loop"]
         B --> C["Ch 4<br/>the right context"]
         C --> D["Ch 5<br/>better tools"]

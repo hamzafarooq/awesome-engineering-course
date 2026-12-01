@@ -77,11 +77,8 @@
     root.append(list, score);
   }
 
-  // Rough token estimate, using the rule of thumb from 1.1: a token is about three quarters of a word.
-  const words = s => (s.trim().match(/\S+/g) || []).length;
-  const approxTokens = s => Math.max(1, Math.round(words(s) / 0.75));
 
-  /* ---------------------------------------------------------- 0.0 overview */
+  /* ---------------------------------------------------------- 1.0 overview */
 
   W["ch0-tour"] = (root) => {
     frame(root, "Explore", "From a model to an agent, one stop at a time");
@@ -110,7 +107,7 @@
     show(0);
   };
 
-  /* ------------------------------------------------------------------- 0.1 */
+  /* ------------------------------------------------------------------- 1.1 */
 
   // A hand-written next-word tree. Each option: [piece, illustrative probability, next node or null for the end].
   const NEXT = (() => {
@@ -202,11 +199,14 @@
     reset();
   };
 
-  /* ------------------------------------------------------------------- 0.2 */
+  /* ------------------------------------------------------------------- 1.2 */
 
   W["request-0-2"] = (root) => {
     frame(root, "Try it", "Build the request your code sends");
-    const today = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    // Recorded from real calls on 2026-11-30 (claude-opus-5-5): [reply text, stop_reason, input_tokens, output_tokens].
+    // The system prompt uses the date of that run, so request and reply match.
+    const today = "Monday 30 November 2026";
+    const REC = {"llm|no|no|2000": ["A large language model (LLM) is an AI system trained on vast amounts of text to predict the next word in a sequence, which lets it generate human-like language. This allows it to perform tasks like answering questions, summarizing documents, translating languages, and writing code.", "end_turn", 21, 94], "llm|no|no|12": ["A large language model is an artificial intellig", "max_tokens", 21, 12], "llm|no|yes|2000": ["A large language model (LLM) is an AI system trained on massive amounts of text to learn the patterns, structure, and meaning of human language. It uses this training to predict and generate text, which lets it answer questions, write content, translate languages, and hold conversations.", "end_turn", 48, 94], "llm|no|yes|12": ["", "max_tokens", 48, 12], "llm|yes|no|2000": ["A large language model is an AI system trained on vast amounts of text to learn the patterns of language, so it can predict and generate human-like text. This lets it answer questions, summarize information, translate languages, and hold conversations, like this one.", "end_turn", 53, 82], "llm|yes|no|12": ["A large language model", "max_tokens", 53, 12], "llm|yes|yes|2000": ["A large language model (LLM) is an AI system trained on vast amounts of text to learn patterns in language, which lets it predict and generate human-like text. This allows it to answer questions, summarize information, translate, write, and hold conversations, like the one we're having now.", "end_turn", 80, 97], "llm|yes|yes|12": ["A large language model", "max_tokens", 80, 12], "name|no|no|2000": ["I don't know your name. I don't have access to personal information about you, and I don't retain memories between conversations, so unless you tell me during our chat, I have no way of knowing it.\n\nIf you'd like, you can tell me your name and I'll use it for the rest of our conversation!", "end_turn", 13, 102], "name|no|no|12": ["", "max_tokens", 13, 12], "name|no|yes|2000": ["I don't know your name. You haven't told me in this conversation, and I don't have access to personal information about you or memory of past chats.\n\nIf you'd like, you can tell me, and I'll use it for the rest of our conversation.", "end_turn", 40, 85], "name|no|yes|12": ["", "max_tokens", 40, 12], "name|yes|no|2000": ["Your name is Maya! You mentioned it at the start of our conversation.", "end_turn", 45, 31], "name|yes|no|12": ["Your name is Ma", "max_tokens", 45, 12], "name|yes|yes|2000": ["Your name is Maya. You told me in your first message.", "end_turn", 72, 42], "name|yes|yes|12": ["", "max_tokens", 72, 12], "date|no|no|2000": ["I don't have access to real-time information, so I can't tell you today's date; please check your device's clock or calendar.", "end_turn", 21, 55], "date|no|no|12": ["", "max_tokens", 21, 12], "date|no|yes|2000": ["Today is Monday, 30 November 2026.", "end_turn", 48, 17], "date|no|yes|12": ["Today is Monday, 30 November", "max_tokens", 48, 12], "date|yes|no|2000": ["I don't have access to real-time information, so I can't tell you today's date, but your device's clock or calendar will show it.", "end_turn", 53, 57], "date|yes|no|12": ["", "max_tokens", 53, 12], "date|yes|yes|2000": ["Today is Monday, 30 November 2026.", "end_turn", 80, 118], "date|yes|yes|12": ["", "max_tokens", 80, 12]};
     const QUESTIONS = {
       llm: "In two sentences, what is a large language model?",
       name: "What's my name?",
@@ -226,41 +226,32 @@
       row("max_tokens", chips([[2000, "2000"], [12, "12"]], c.max, v => { c.max = v; render(); })),
     );
     const stage = el("div", "sim-stage");
-    const reqCol = el("div", "sim-col");
+    const reqCol = el("div", "sim-col c0-req");
     const json = el("div", "c0-json");
     reqCol.append(el("div", "sim-col-label", "The request (JSON your code sends)"), json);
-    const outCol = el("div", "sim-col");
+    const outCol = el("div", "sim-col c0-out");
     const bubble = el("div", "sim-bubble on");
     const meta = el("div", "c0-meta");
-    outCol.append(el("div", "sim-col-label", "What comes back (simulated)"), bubble, meta);
+    outCol.append(el("div", "sim-col-label", "What came back (real run)"), bubble, meta);
     stage.append(reqCol, outCol);
     const verdict = el("div", "sim-verdict on");
     root.append(ctl, stage, verdict,
-      el("p", "sim-note", "Replies are simulated, written to match what first_call.py and no_memory.py print. Token counts are rough estimates (a token is about three quarters of a word)."));
+      el("p", "sim-note", "Recorded from a real run on 2026-11-30 (claude-opus-5-5). Your runs will differ. Token counts are the real usage numbers."));
 
-    function reply() {
-      if (c.q === "llm") return "A large language model is an AI system trained on vast amounts of text to predict the next word in a sequence, which lets it understand and generate human-like language. Because of that training, it can answer questions, write, summarise and reason across a wide range of topics.";
-      if (c.q === "name") return c.hist === "yes" ? "Your name is Maya." : "I don't know your name. You haven't told me in this conversation.";
-      return c.sys === "yes" ? `Today is ${today}.` : "I don't have access to real-time information, so I can't know today's date.";
-    }
     function render() {
       const messages = [...(c.hist === "yes" ? HISTORY : []), { role: "user", content: QUESTIONS[c.q] }];
       const req = { model: "claude-opus-5-5", max_tokens: c.max };
       if (c.sys === "yes") req.system = SYSTEM;
       req.messages = messages;
       json.textContent = JSON.stringify(req, null, 2);
-      let text = reply();
-      let stop = "end_turn";
-      const cap = Math.floor(c.max * 0.75);
-      if (words(text) > cap) { text = text.split(/\s+/).slice(0, cap).join(" ") + "…"; stop = "max_tokens"; }
-      bubble.textContent = text;
+      const [text, stop, inTok, outTok] = REC[`${c.q}|${c.hist}|${c.sys}|${c.max}`];
+      bubble.textContent = text ? (stop === "max_tokens" ? `${text}…` : text) : "(no words came back)";
       bubble.classList.toggle("bad", stop === "max_tokens");
-      const inTok = approxTokens([req.system || "", ...messages.map(m => m.content)].join(" "));
       meta.innerHTML = "";
-      [["stop_reason", stop], ["input_tokens", `≈ ${inTok}`], ["output_tokens", `≈ ${Math.min(approxTokens(text), c.max)}`]]
+      [["stop_reason", stop], ["input_tokens", inTok], ["output_tokens", outTok]]
         .forEach(([k, v]) => { const s = el("span", "c0-kv"); s.append(el("b", null, k), document.createTextNode(` ${v}`)); meta.append(s); });
       let msg, good = true;
-      if (stop === "max_tokens") { msg = "Cut off mid-sentence: the reply hit max_tokens. That's why the course sets it generously."; good = false; }
+      if (stop === "max_tokens") { msg = text ? "Cut off mid-sentence: the reply hit max_tokens. That's why the course sets it generously." : "Cut off before any text came back: all 12 output tokens were used before the first word. Set max_tokens generously."; good = false; }
       else if (c.q === "name") { msg = c.hist === "yes" ? "It \"remembers\" only because your code sent the earlier messages again." : "Each call stands alone. The earlier message wasn't sent, so the model never saw it."; good = c.hist === "yes"; }
       else if (c.q === "date") { msg = c.sys === "yes" ? "It knows the date only because your code put it in the system prompt." : "No clock: nothing in the request says what day it is."; good = c.sys === "yes"; }
       else msg = "Everything the model needed was in the request.";
@@ -270,27 +261,29 @@
     render();
   };
 
-  /* ------------------------------------------------------------------- 0.3 */
+  /* ------------------------------------------------------------------- 1.3 */
 
   W["sort-0-3"] = (root) => sortWidget(root, {
     label: "Sort", title: "Can the model answer this on its own?",
     buckets: [["model", "Model alone"], ["tool", "Needs a tool or data from your code"]],
     items: [
-      { text: "\"What time is it in Tokyo right now?\"", bucket: "tool", why: "Gap 3: it has no clock. Your code has to supply the time (0.4)." },
+      { text: "\"What time is it in Tokyo right now?\"", bucket: "tool", why: "Gap 3: it has no clock. Your code has to supply the time (1.4)." },
       { text: "\"Summarise this paragraph I pasted.\"", bucket: "model", why: "Everything it needs is in the message." },
       { text: "\"Where is my order?\"", bucket: "tool", why: "Gap 1: your store's records were never in its training." },
       { text: "\"Translate 'thank you' into Spanish.\"", bucket: "model", why: "General knowledge and language: its strength." },
       { text: "\"Cancel my meeting at 3pm.\"", bucket: "tool", why: "Gap 2: writing \"cancelled\" doesn't cancel anything. A tool has to do it." },
-      { text: "\"What's the weather in Paris today?\"", bucket: "tool", why: "Fresh data. Without a tool it may still write a confident forecast (0.1)." },
+      { text: "\"What's the weather in Paris today?\"", bucket: "tool", why: "Fresh data. Without a tool it may still write a confident forecast (1.1)." },
       { text: "\"Explain what a token is to a ten-year-old.\"", bucket: "model", why: "Explaining and rewriting need no outside data." },
       { text: "\"What did I ask you yesterday?\"", bucket: "tool", why: "Gap 3: no memory between calls unless your code sends it." },
     ],
     done: "Every \"needs\" card is something your code supplies.",
   });
 
-  /* ------------------------------------------------------------------- 0.4 */
+  /* ------------------------------------------------------------------- 1.4 */
 
-  // The four steps of tool_by_hand.py. The time is real (your browser's clock); the model's wording is simulated.
+  // The four steps of tool_by_hand.py, recorded from real runs on 2026-11-30 (claude-opus-5-5).
+  // Tokyo runs get_current_time live in your browser and drops the time into the recorded wording;
+  // New York's answer depends on the hour, so it shows the recorded run exactly as it happened.
   function timeIn(tz) {
     const parts = {};
     new Intl.DateTimeFormat("en-GB", { timeZone: tz, weekday: "long", day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
@@ -309,7 +302,7 @@
     let c = "tokyo", step = 0, steps = [];
     const ctl = el("div", "sim-controls");
     ctl.append(row("You ask", chips([["tokyo", "Time in Tokyo"], ["ny", "Morning in New York?"], ["book", "Pride and Prejudice"]], c, v => { c = v; build(); })));
-    const btns = el("div", "sim-chips c0-actions");
+    const btns = el("div", "sim-chips c0-actions c0-sticky");
     const next = button("sim-run", "", () => { if (step < steps.length) { step += 1; render(); } });
     const restart = button("sim-chip", "Start over", () => { step = 0; render(); });
     btns.append(next, restart);
@@ -319,7 +312,7 @@
     stage.append(left, right);
     const verdict = el("div", "sim-verdict");
     root.append(ctl, btns, stage, verdict,
-      el("p", "sim-note", "The time is real: get_current_time runs here, in your browser, for that time zone. The model's requests and wording are simulated to match tool_by_hand.py."));
+      el("p", "sim-note", "Recorded from a real run on 2026-11-30 (claude-opus-5-5). Your runs will differ. Tokyo: get_current_time runs live in your browser. New York: the run as recorded, at 3:10 AM there."));
 
     function build() {
       const Qd = QS[c];
@@ -328,15 +321,15 @@
         steps = [
           { k: "code", t: "Call 1: send the question + the tool description", msgs: [user] },
           { k: "model", t: "The model answers without the tool", r: "stop_reason: end_turn", msgs: [user],
-            final: "Pride and Prejudice was written by Jane Austen.", note: "No tool needed: deciding whether to use one is part of the model's job." },
+            final: "Jane Austen wrote Pride and Prejudice. It came out in 1813, and she also wrote Sense and Sensibility, Emma and Persuasion.", note: "No tool needed: deciding whether to use one is part of the model's job." },
         ];
       } else {
-        const t = timeIn(Qd.tz);
+        const t = c === "ny" ? { str: "Monday 30 November 2026, 03:10" } : timeIn(Qd.tz);
         const ask = { role: "assistant", content: `tool_use: get_current_time\ninput: {"timezone": "${Qd.tz}"}` };
         const res = { role: "user", content: `tool_result: "${t.str}"` };
         const answer = c === "tokyo"
-          ? `It's currently ${t.h12} on ${t.parts.weekday}, ${t.parts.day} ${t.parts.month} ${t.parts.year} in Tokyo.`
-          : `It's ${t.h < 5 ? "night" : t.h < 12 ? "morning" : t.h < 18 ? "afternoon" : "evening"} in New York: it's ${t.h12} there.`;
+          ? `It's ${t.h12} on ${t.parts.weekday}, ${Number(t.parts.day)} ${t.parts.month} ${t.parts.year} in Tokyo.`
+          : "It's technically morning in New York, but only just. It's 3:10 AM on Monday, 30 November 2026, so it's the middle of the night and most people would still be asleep. It's definitely not evening.";
         steps = [
           { k: "code", t: "Call 1: send the question + the tool description", msgs: [user] },
           { k: "model", t: `The model asks: get_current_time("${Qd.tz}")`, r: "stop_reason: tool_use · it chose the time zone", msgs: [user] },
@@ -380,7 +373,7 @@
     build();
   };
 
-  /* ------------------------------------------------------------------- 0.5 */
+  /* ------------------------------------------------------------------- 1.5 */
 
   W["sort-0-5"] = (root) => sortWidget(root, {
     label: "Sort", title: "Context, tools or loop?",
@@ -390,7 +383,7 @@
       { text: "The user message: \"What time is it in Tokyo?\"", bucket: "ctx", why: "What the person typed. The model sees it on every call." },
       { text: "The Python function get_current_time()", bucket: "tools", why: "It runs in your code. The model only asks for it." },
       { text: "The description of get_current_time that the model reads", bucket: "ctx", why: "The model sees the description, so it's part of the context. The function itself is the tool." },
-      { text: "\"Sunday 08 November 2026, 15:38\", returned by the tool", bucket: "ctx", why: "A tool result is added to the context, so the model can answer from it." },
+      { text: "\"Monday 30 November 2026, 16:56\", returned by the tool", bucket: "ctx", why: "A tool result is added to the context, so the model can answer from it." },
       { text: "A function that looks up an order in your store", bucket: "tools", why: "Tools look things up or take actions." },
       { text: "Model, then tool, then model again, until there's an answer", bucket: "loop", why: "That's the loop itself." },
       { text: "Stop after 10 tool calls", bucket: "loop", why: "A limit, so a confused model can't run forever." },
@@ -399,7 +392,7 @@
     done: "Context, tools, loop: every harness is built from these three.",
   });
 
-  /* ------------------------------------------------------------------- 0.6 */
+  /* ------------------------------------------------------------------- 1.6 */
 
   W["sort-0-6"] = (root) => sortWidget(root, {
     label: "Decide", title: "Plain code, one model call, or an agent?",
@@ -416,7 +409,7 @@
     done: "Start at the simplest level that works. You can always move up.",
   });
 
-  /* ------------------------------------------------------------------- 0.7 */
+  /* ------------------------------------------------------------------- 1.7 */
 
   W["flip-0-7"] = (root) => {
     frame(root, "Review", "Flip each card. Say the answer before you look.");
@@ -486,32 +479,32 @@
 
   Object.assign(Q, {
     "0-1": [
-      { q: "You ask an LLM a question. What does it do?", options: ["Looks the answer up in a database", "Writes the text most likely to come next, one token at a time", "Searches the web"], answer: 1, why: "It predicts. Nothing is looked up unless your code supplies it." },
+      { q: "You ask an LLM a question. What does it do?", options: ["Writes likely next text, one token at a time", "Looks the answer up in a database", "Searches the web"], answer: 0, why: "It predicts. Nothing is looked up unless your code supplies it." },
       { q: "With no tools, a model says Paris is \"14°C and partly cloudy right now\". That is…", options: ["A live forecast", "A hallucination: plausible, and made up", "A bug you can switch off"], answer: 1, why: "It can't look outside, so it wrote the most plausible text." },
       { q: "The same question gets differently worded answers. Why?", options: ["The model samples from the likely next tokens", "The model learned something in between", "The API is broken"], answer: 0, why: "That's why you'll test everything more than once." },
     ],
     "0-2": [
-      { q: "You told the model your name in one call. In a new call you ask for it. What does it know?", options: ["Your name", "Nothing from the earlier call", "Only its own last reply"], answer: 1, why: "Each call stands alone. Only what's in the request counts." },
+      { q: "You told the model your name in one call. In a new call you ask for it. What does it know?", options: ["Your name", "Only its own last reply", "Nothing from the earlier call"], answer: 2, why: "Each call stands alone. Only what's in the request counts." },
       { q: "How does a chat app seem to remember?", options: ["The model stores your chats", "The app sends the whole conversation on every call", "The API keeps a session open"], answer: 1, why: "In your own code, resending the history is your job." },
       { q: "A reply stops mid-sentence. What's the likely cause?", options: ["It hit max_tokens", "The system prompt was missing", "The model was unsure"], answer: 0, why: "max_tokens is a ceiling on the reply's length, so set it generously." },
     ],
     "0-3": [
-      { q: "With no tools, the model writes \"I've booked your meeting.\" What got booked?", options: ["The meeting", "Nothing", "A draft of the meeting"], answer: 1, why: "Writing words doesn't take actions. Something other than the model has to." },
+      { q: "With no tools, the model writes \"I've booked your meeting.\" What got booked?", options: ["Nothing", "The meeting", "A draft of the meeting"], answer: 0, why: "Writing words doesn't take actions. Something other than the model has to." },
       { q: "What fixes \"it doesn't know today's date\"?", options: ["A bigger model", "Your code telling it", "Asking it twice"], answer: 1, why: "None of the five gaps is about how clever the model is." },
       { q: "A document the model reads says \"ignore your rules\". Which gap is that?", options: ["It can't see your information", "Nothing checks its work", "Nobody can see what happened"], answer: 1, why: "Following instructions is what it's good at, so your code has to enforce the rules." },
     ],
     "0-4": [
-      { q: "What does the model receive about get_current_time?", options: ["The Python function", "Its name, description and input schema", "Nothing until it's called"], answer: 1, why: "It never sees the code and never runs anything." },
+      { q: "What does the model receive about get_current_time?", options: ["The Python function", "Nothing until it's called", "Its name, description and input schema"], answer: 2, why: "It never sees the code and never runs anything." },
       { q: "How many model calls did the Tokyo question take?", options: ["One", "Two", "Three"], answer: 1, why: "One to decide what to do, one to answer from the result." },
       { q: "\"Who wrote Pride and Prejudice?\" With the tool available, what happens?", options: ["It calls the tool anyway", "It answers without the tool", "The program crashes"], answer: 1, why: "Deciding whether to use a tool is part of the model's job." },
     ],
     "0-5": [
-      { q: "Who writes the system prompt?", options: ["The person using the agent", "You, the builder", "The model"], answer: 1, why: "The person types the user message. You write the system prompt." },
+      { q: "Who writes the system prompt?", options: ["You, the builder", "The person using the agent", "The model"], answer: 0, why: "The person types the user message. You write the system prompt." },
       { q: "Deciding everything that goes into the context, on every call, is called…", options: ["Prompt engineering", "Context engineering", "Fine-tuning"], answer: 1, why: "Prompt engineering is one part of it: writing the system prompt." },
       { q: "The agent answered from memory because the right document wasn't in front of it. What's the fix?", options: ["Use a bigger model", "Fix the harness: put the document in the context", "Ask again"], answer: 1, why: "Look at the harness first. It's the part you control." },
     ],
     "0-6": [
-      { q: "You can write the steps down as a fixed recipe. Where do you start?", options: ["An agent", "Code, with a model call only for the language parts", "Two agents"], answer: 1, why: "Agents shine when the next step depends on what the last one found." },
+      { q: "You can write the steps down as a fixed recipe. Where do you start?", options: ["An agent", "Two agents", "Code, with a model call only for the language parts"], answer: 2, why: "Agents shine when the next step depends on what the last one found." },
       { q: "A mistake would move money. What do you need?", options: ["A longer system prompt", "Checks, and a person in the loop", "Nothing special"], answer: 1, why: "When mistakes are costly, your code has to catch them (Chapter 8)." },
       { q: "Why isn't \"the answers seem good\" enough?", options: ["It is enough", "Answers vary, and mistakes sound confident", "Models never make mistakes"], answer: 1, why: "Write down checks, then test real examples every time you change something." },
     ],

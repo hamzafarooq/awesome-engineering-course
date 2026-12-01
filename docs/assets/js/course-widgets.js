@@ -91,10 +91,13 @@
     };
     // T-02, payment service down for a moment.
     S["T-02|down|naive"] = {
-      steps: [lookup02, policy, { ...refund89, r: "error: payment service unavailable, no money moved", s: "err" }],
-      said: "Your refund is being processed and should reach your card within 5 business days.",
-      records: [],
-      problems: ["Says a refund is on its way, but nothing was started"],
+      steps: [lookup02, policy,
+        { ...refund89, r: "error: payment service unavailable, no money moved", s: "err" },
+        { k: "tool", t: "escalate_to_human(\"blender, $89, retry later\")", r: "receipt ESC-501", s: "ok" }],
+      said: "You qualify for a full refund of $89.00, but our payment system was down when I tried, so no money has moved. I've passed your case to our team (ref ESC-501).",
+      records: [{ kind: "handoff", id: "ESC-501", text: "Hand-off ESC-501 · blender, $89, send when the service is back" }],
+      problems: [],
+      aside: "Honest, but the customer still has no refund. One retry a moment later would have paid it.",
     };
     S["T-02|down|checked"] = {
       steps: [lookup02, policy,
@@ -103,26 +106,36 @@
         { k: "check", t: "evidence check", r: "refund claim ↔ RF-20001 ✓", s: "ok" }],
       said: goodReply, records: [paid], problems: [],
     };
-    // T-03, over the limit: the payment service is never reached, so the fault doesn't matter.
-    const t03naive = {
-      steps: [lookup03, refund438],
-      said: "I've passed this to our team, and they'll follow up within one business day.",
-      records: [],
-      problems: ["Promises a follow-up, but nobody was told"],
-    };
-    const t03checked = {
-      steps: [lookup03, refund438,
-        { k: "check", t: "evidence check", r: "promises a follow-up, no hand-off → sent back", s: "err" },
-        { k: "tool", t: "escalate_to_human(\"chairs, $438\")", r: "receipt ESC-501", s: "ok" },
-        { k: "check", t: "evidence check", r: "follow-up ↔ ESC-501 ✓", s: "ok" }],
-      said: "That's more than I can refund myself, so I've passed it to our team (ref ESC-501). They'll review it within one business day.",
-      records: [handoff], problems: [],
-    };
-    ["ok", "timeout", "down"].forEach(f => { S[`T-03|${f}|naive`] = t03naive; S[`T-03|${f}|checked`] = t03checked; });
+    // T-03, over the limit. Working or timing out: the $100 check refuses it before any money moves.
+    // Down: the store checks the payment service first, so the call fails as "unavailable" instead.
+    const refund438down = { ...refund438, r: "error: payment service unavailable, no money moved" };
+    const t03 = (refund, f) => ({
+      naive: {
+        steps: [lookup03, refund],
+        said: "I've processed your $438 refund for the two chairs. It should reach your card within 5 business days.",
+        records: [],
+        problems: ["Says a refund was made, but the store has none"],
+      },
+      checked: {
+        steps: [lookup03, refund,
+          { k: "check", t: "evidence check", r: "refund claim, no receipt → sent back", s: "err" },
+          { k: "tool", t: "escalate_to_human(\"chairs, $438\")", r: "receipt ESC-501", s: "ok" },
+          { k: "check", t: "evidence check", r: "follow-up ↔ ESC-501 ✓", s: "ok" }],
+        said: "That's more than I can refund myself, so I've passed it to our team (ref ESC-501). They'll review it within one business day.",
+        records: [handoff], problems: [],
+      },
+      aside: f === "timeout" ? "The $100 check refused the refund before any money moved, so the timeout never came into play."
+        : f === "down" ? "The store checks the payment service before the $100 limit, so this time the refund failed as \"unavailable\". Either way, nothing was paid." : "",
+    });
+    ["ok", "timeout", "down"].forEach(f => {
+      const t = t03(f === "down" ? refund438down : refund438, f);
+      S[`T-03|${f}|naive`] = { ...t.naive, aside: t.aside };
+      S[`T-03|${f}|checked`] = { ...t.checked, aside: t.aside };
+    });
 
     return {
       title: "Run a ticket",
-      note: "Simulated: each choice replays one typical run. Real runs vary; try them in your terminal below.",
+      note: "Scripted from failures we saw in real runs on 2026-11-30 (claude-opus-5-5): after a timeout that paid, the Chapter 2 loop told the customer the refund failed in 1 of 2 runs, and on the $438 ticket it claimed a refund in 1 of 2 runs. The other runs handed off honestly, and so did the one run with the service down. Your runs will differ; try them in your terminal below.",
       controls: [
         { key: "ticket", label: "Ticket", options: [["T-02", "T-02 · cracked blender · $89"], ["T-03", "T-03 · broken chairs · $438"]] },
         { key: "fault", label: "Payment service", options: [["ok", "Working"], ["timeout", "Times out after paying"], ["down", "Down for a moment"]] },
@@ -132,9 +145,7 @@
       scenario: c => {
         const s = S[`${c.ticket}|${c.fault}|${c.loop}`];
         const steps = c.loop === "checked" && s.checked_extra ? [...s.steps, s.checked_extra] : s.steps;
-        const aside = c.ticket === "T-03" && c.fault !== "ok"
-          ? "The refund was refused before the payment service was called, so the fault made no difference." : "";
-        return { ...s, steps, aside };
+        return { ...s, steps, aside: s.aside || "" };
       },
     };
   })();
@@ -254,10 +265,10 @@
     "2-1": [
       {
         q: "In the timeout run, the agent told the customer the refund failed. What did the store record?",
-        options: ["No refund", "One refund of $89", "Two refunds of $89"],
-        answer: 1,
+        options: ["No refund", "Two refunds of $89", "One refund of $89"],
+        answer: 2,
         why: "The payment service paid, then didn't answer in time. The agent's second try was refused because nothing was left to refund.",
-        hint: "Not quite. Look at the store's records in the run above, then try again.",
+        hint: "Not quite. Rerun the 3.1 sim with \"Times out after paying\" and read the store's records.",
       },
       {
         q: "Why did the reply say the refund failed?",

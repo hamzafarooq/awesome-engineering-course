@@ -7,22 +7,13 @@ title: "3.2 How loops go wrong"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Name the three ways a loop fails once its tools can move money.</p>
-<span class="outcome-meta">1 min clip · 2 min sort</span>
+<span class="outcome-meta">1.5 min video · 2 min sort</span>
 </div>
 
-<div class="clip" data-period="8" role="img" aria-label="The model decides alone when to stop. Three failures flash: stopped too early, didn't stop, claimed what didn't happen.">
-<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="28" class="mono">who decides the loop is done?</text>
-  <g class="pop" data-at="0.2"><rect x="60" y="80" width="110" height="80" rx="14" class="model"/><text x="115" y="125" class="mono-dark" text-anchor="middle" style="fill:#fff">model</text></g>
-  <path d="M170 120 L240 120" stroke="#111414" stroke-width="1.3" class="draw" data-at="0.6"/>
-  <g class="pop" data-at="0.9"><path d="M290 80 L340 120 L290 160 L240 120 Z" fill="#fff" stroke="#111414" stroke-width="1.4"/><text x="290" y="125" class="mono-dark" text-anchor="middle">stop?</text></g>
-  <text x="290" y="186" class="mono" text-anchor="middle" data-at="1.3">the model alone</text>
-  <g class="pop" data-at="2.2"><rect x="400" y="54" width="290" height="40" rx="10" fill="#FFE9E3"/><text x="416" y="79" class="mono-dark">1 · stopped too early</text></g>
-  <g class="pop" data-at="3.2"><rect x="400" y="102" width="290" height="40" rx="10" fill="#FFE9E3"/><text x="416" y="127" class="mono-dark">2 · didn't stop</text></g>
-  <g class="pop" data-at="4.2"><rect x="400" y="150" width="290" height="40" rx="10" fill="#FFE9E3"/><text x="416" y="175" class="mono-dark">3 · claimed what didn't happen</text></g>
-  <path d="M340 120 L400 74 M340 120 L400 122 M340 120 L400 170" stroke="#FF6A4D" stroke-width="1.2" class="draw" data-at="5.0"/>
-  <text x="696" y="222" class="mono-dark" text-anchor="end" data-at="5.8">write tools make all three worse</text>
-</svg>
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-3-2-poster.jpg">
+  <source src="../../assets/video/clip-3-2.mp4" type="video/mp4">
+</video>
 </div>
 
 Sort each case into its failure:

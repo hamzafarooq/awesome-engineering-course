@@ -39,9 +39,13 @@ extra_javascript:
   - assets/js/ch01-widgets.js
   - assets/js/ch02-widgets.js
   - assets/js/landing.js
+  - assets/js/progress.js
 
 extra:
   generator: false
+  cta:
+    text: Get started
+    url: setup.html
 
 markdown_extensions:
   - admonition

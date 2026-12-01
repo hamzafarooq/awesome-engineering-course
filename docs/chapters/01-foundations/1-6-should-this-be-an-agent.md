@@ -7,7 +7,7 @@ title: "1.6 Should this be an agent at all?"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Choose plain code, one model call or an agent for a task, and say what "working" means.</p>
-<span class="outcome-meta">2 min video · 2 min try it</span>
+<span class="outcome-meta">2.5 min video · 2 min try it</span>
 </div>
 
 <div class="video-block" id="watch">

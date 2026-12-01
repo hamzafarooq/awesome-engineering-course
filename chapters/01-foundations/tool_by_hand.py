@@ -30,7 +30,7 @@ def get_current_time(timezone: str) -> str:
     return now.strftime("%A %d %B %Y, %H:%M")
 
 
-# The description the model reads. It never sees the code above.
+# Step 1: describe the tool. This is what the model reads; it never sees the code above.
 get_current_time_tool = {
     "name": "get_current_time",
     "description": (
@@ -57,11 +57,11 @@ if not requests:
     sys.exit()
 
 request = requests[0]
-print(f"1. The model asked to call {request.name} with {request.input}")
+print(f"Step 2. The model asked to call {request.name} with {request.input}")
 
 # Step 3: our code, not the model, runs the function.
 result = get_current_time(**request.input)
-print(f"2. Our code ran it and got: {result}")
+print(f"Step 3. Our code ran it and got: {result}")
 
 # Step 4: send the result back so the model can answer.
 messages.append({"role": "assistant", "content": first.content})
@@ -69,5 +69,5 @@ messages.append({"role": "user", "content": [
     {"type": "tool_result", "tool_use_id": request.id, "content": result},
 ]})
 second = client.messages.create(model=MODEL, max_tokens=2000, tools=[get_current_time_tool], messages=messages)
-print("3. The model's answer:")
+print("Step 4. The model's answer:")
 print("   " + "".join(b.text for b in second.content if b.type == "text"))

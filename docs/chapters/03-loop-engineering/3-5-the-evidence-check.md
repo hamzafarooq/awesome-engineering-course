@@ -7,22 +7,13 @@ title: "3.5 Step 3: the evidence check"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Hold back any reply that claims something no receipt backs up.</p>
-<span class="outcome-meta">1 min clip · 3 min try it · 25 min build</span>
+<span class="outcome-meta">1.5 min video · 3 min try it · 25 min build</span>
 </div>
 
-<div class="clip" data-period="9" role="img" aria-label="A draft reply is scanned, a claim without a receipt is highlighted, the reply is sent back, the rewrite passes.">
-<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="28" class="mono">step 3 of 4 · the evidence check</text>
-  <g data-at="0.2"><rect x="40" y="56" width="420" height="44" rx="12" fill="#FFE9E3"/></g>
-  <text x="58" y="84" class="body" data-at="0.3" data-type="1.2">"Sorry, I wasn't able to process your refund."</text>
-  <rect x="40" y="104" width="420" height="3" fill="#8A6BC1" class="draw" data-at="1.8"/>
-  <g class="pop" data-at="2.4"><rect x="500" y="56" width="190" height="44" rx="10" fill="#E4F1EF"/><text x="595" y="83" class="mono-dark" text-anchor="middle" style="fill:#165E68">receipt RF-20001</text></g>
-  <text x="250" y="132" class="mono" text-anchor="middle" style="fill:#C2412B" data-at="3.0">says it failed · receipt says it worked</text>
-  <g class="pop" data-at="3.8"><rect x="40" y="146" width="240" height="30" rx="8" fill="#EFEAF8"/><text x="56" y="166" class="mono-dark" style="fill:#5B3F92">held back → rewrite once</text></g>
-  <g data-at="5.0"><rect x="40" y="188" width="420" height="40" rx="12" fill="#1D7581"/></g>
-  <text x="58" y="213" class="body" style="fill:#fff" data-at="5.1" data-type="1.0">"I've refunded $89.00 (RF-20001)."</text>
-  <text x="696" y="213" class="mono-dark" text-anchor="end" data-at="6.4">✓ sent</text>
-</svg>
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-3-5-poster.jpg">
+  <source src="../../assets/video/clip-3-5.mp4" type="video/mp4">
+</video>
 </div>
 
 <span class="build-tag">Build step 3 of 4</span>

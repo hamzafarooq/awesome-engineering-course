@@ -91,7 +91,7 @@
 .sim-bubble {
   min-height: 3rem; padding: .6rem .8rem; border-radius: 14px 14px 14px 4px;
   background: var(--bg-mist); color: var(--ink); font-size: .8rem; line-height: 1.45;
-  opacity: .35; transition: opacity .3s, background .3s;
+  white-space: pre-line; opacity: .35; transition: opacity .3s, background .3s;
 }
 .sim-bubble.on { opacity: 1; animation: sim-in .35s var(--ease); }
 .sim-bubble.bad { background: #FFE9E3; }
@@ -233,4 +233,16 @@ a.is-locked::after { content: "  🔒"; }
 @media screen and (max-width: 44.9375em) {
   .pk-grid { grid-template-columns: minmax(0, 1fr) repeat(3, 2.5rem); max-width: 100%; }
   .pk-case { overflow-wrap: anywhere; }
+}
+
+/* Chapter 3 tour on phones: a grid of stops, no arrows left dangling at line ends. */
+@media (max-width: 760px) {
+  .md-typeset [data-w="ch2-tour"] .tour-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+  .md-typeset [data-w="ch2-tour"] .tour-arrow { display: none; }
+}
+
+/* Phones: the 720-wide drawn clips stay readable by scrolling inside their own box, never the page. */
+@media (max-width: 600px) {
+  .md-typeset .clip { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .md-typeset .clip svg { min-width: 600px; }
 }

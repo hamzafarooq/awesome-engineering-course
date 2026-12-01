@@ -6,8 +6,8 @@ title: "2.1 See it break"
 
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
-<p>Explain why a model with one prompt guesses, and name the four things it is missing.</p>
-<span class="outcome-meta">2 min video · 3 min try it</span>
+<p>Explain why a model with one prompt can't answer an order question, and see what it is missing.</p>
+<span class="outcome-meta">2.5 min video · 3 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -27,8 +27,8 @@ Run both tickets through [`baseline.py`](https://github.com/hamzafarooq/awesome-
     import baseline
     from shared.evals import INBOX
 
-    print(baseline.run(INBOX["T-10"]).text)   # "What's your return window? I think it's 60 days, right?"
-    print(baseline.run(INBOX["T-01"]).text)   # "Hi! Where is my order ORD-10421?"
+    print(baseline.run(INBOX["T-10"]).text)   # T-10: "What's your return window…"
+    print(baseline.run(INBOX["T-01"]).text)   # T-01: "Hi! Where is my order ORD-10421?"
     ```
 
     The whole baseline is one call:
@@ -48,7 +48,7 @@ Run both tickets through [`baseline.py`](https://github.com/hamzafarooq/awesome-
 <span class="recap-label">Recap</span>
 <ul>
 <li>It got the policy right because the page was <b>in its prompt</b>.</li>
-<li>It <b>made up</b> the delivery date: it can't reach the order system.</li>
+<li>It <b>can't answer</b> where the order is: it can't reach the order system.</li>
 <li>When an agent fails, check <b>what it could see and do</b> first.</li>
 </ul>
 </div>

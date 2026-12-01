@@ -1,5 +1,5 @@
 ---
-title: "0. Foundations"
+title: "1. Foundations"
 description: Start here. What a large language model is, how to talk to one from code, what it can't do on its own, and how tools and a harness turn it into an agent.
 ---
 
@@ -20,22 +20,6 @@ description: Start here. What a large language model is, how to talk to one from
 </div>
 
 ![A man and a woman at a whiteboard sketching how a language model predicts the next word](../../assets/img/art/ch00-hero.webp)
-</div>
-
-<div class="clip clip--desktop" data-period="9" role="img" aria-label="A model predicts the next token. Three pieces of code appear around it: context, tools and a loop. Together they are the harness. An agent is a model plus a harness.">
-<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="28" class="mono">chapter 1 · from a model to an agent</text>
-  <g class="pop" data-at="0.2"><rect x="40" y="84" width="120" height="60" rx="12" class="model"/><text x="100" y="119" class="mono-dark" text-anchor="middle" style="fill:#fff">model</text></g>
-  <text x="100" y="170" class="mono" text-anchor="middle" data-at="0.8" data-type="1.0">predicts next token</text>
-  <path d="M160 114 L240 114" stroke="#111414" stroke-width="1.3" class="draw" data-at="1.8"/>
-  <g class="pop" data-at="2.1"><rect x="240" y="94" width="120" height="40" rx="10" class="box store"/><text x="300" y="119" class="mono-dark" text-anchor="middle">context</text></g>
-  <path d="M360 114 L400 114" stroke="#111414" stroke-width="1.3" class="draw" data-at="2.6"/>
-  <g class="pop" data-at="2.8"><rect x="400" y="94" width="120" height="40" rx="10" class="box store"/><text x="460" y="119" class="mono-dark" text-anchor="middle">tools</text></g>
-  <path d="M520 114 L560 114" stroke="#111414" stroke-width="1.3" class="draw" data-at="3.3"/>
-  <g class="pop" data-at="3.5"><rect x="560" y="94" width="120" height="40" rx="10" class="box store"/><text x="620" y="119" class="mono-dark" text-anchor="middle">loop</text></g>
-  <g data-at="4.3"><rect x="224" y="62" width="472" height="96" rx="14" fill="none" stroke="#1D7581" stroke-width="1.4" stroke-dasharray="6 5"/><text x="240" y="54" class="mono" style="fill:#1D7581">harness · the code you write</text></g>
-  <g class="pop" data-at="5.4"><rect x="380" y="180" width="316" height="36" rx="12" fill="#1D7581"/><text x="538" y="203" class="mono-dark" text-anchor="middle" style="fill:#fff">agent = model + harness</text></g>
-</svg>
 </div>
 
 <div class="outcome">

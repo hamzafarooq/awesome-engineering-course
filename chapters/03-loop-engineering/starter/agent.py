@@ -152,7 +152,9 @@ def rewrite_request(problems: list[str]) -> str:
     """The note the harness sends back to the model when a reply fails the check."""
     bullets = "\n".join(f"- {p}" for p in problems)
     return ("[Harness check] Your reply was not sent to the customer, because it says things the "
-            f"tool results don't back up:\n{bullets}\nWrite the reply again so it only states what the tools did.")
+            f"tool results don't back up:\n{bullets}\nWrite the reply again so it only states what the tools did. "
+            "Your next message goes straight to the customer: write only that message, and don't mention "
+            "this check, an earlier draft or that you are rewriting.")
 
 
 # ---------------------------------------------------------------- Step 4: safe retries

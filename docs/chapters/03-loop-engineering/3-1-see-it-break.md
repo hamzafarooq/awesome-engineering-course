@@ -16,7 +16,7 @@ title: "3.1 See it break"
 </video>
 </div>
 
-The agent gets one new tool, **`issue_refund`**. Then the payment service times out. Run it, compare the reply with the records, then switch on this chapter's checks.
+The agent gets two new tools that act: **`issue_refund`** and **`escalate_to_human`**. Then the payment service times out. Run it, compare the reply with the records, then switch on this chapter's checks.
 
 <div class="sim" data-sim="loop-2-1"></div>
 

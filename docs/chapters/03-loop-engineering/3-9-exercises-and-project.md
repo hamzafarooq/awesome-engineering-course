@@ -7,7 +7,7 @@ title: "3.9 Exercises and project"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Make a second action, holding a delivery, as safe as refunds, and prove it with numbers.</p>
-<span class="outcome-meta">1 min clip · 45 min project · chapter quiz (9 questions)</span>
+<span class="outcome-meta">short clip · 45 min project · chapter quiz (9 questions)</span>
 </div>
 
 <div class="clip" data-period="7" role="img" aria-label="A checklist ticks off: hold tool, budget rule, claim pattern, key decision, tests, eval cases, then PROJECT.md is pushed to GitHub.">
@@ -22,15 +22,15 @@ title: "3.9 Exercises and project"
 </svg>
 </div>
 
-Ticket T-06 asks to **hold a delivery**. Track your progress (saved in your browser):
+Ticket T-06 asks to **hold a delivery**. Tick off each step as you go (saved in your browser):
 
 <div class="w" data-w="checklist-2-9"></div>
 
 ??? info "Exercises"
     - **Evidence check:** delete the `follow_up` pattern and run `python run_evals.py --runs 3`. Which case shows it?
     - **Rewrites:** `MAX_REWRITES = 0`. How many more hand-offs?
-    - **Retries:** `RETRY_DELAYS = ()`, run T-02 with `--fault timeout_after_commit`. Who cleans up?
-    - **The key:** drop the ticket id from `refund_key()`. Which case breaks?
+    - **Retries:** set `RETRY_DELAYS = ()` in `starter/agent.py`, then run `python starter/agent.py --ticket T-02 --fault timeout_after_commit`. Who cleans up?
+    - **The key:** drop the ticket id from `refund_key()`. Which test fails, and why can't any eval case catch it?
     - **Budgets:** `MAX_COST_USD = 0.02`. Which cases hit it first?
 
 ??? info "Project: done when"

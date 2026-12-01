@@ -16,7 +16,7 @@
     { n: 0, t: "Foundations", add: "A model and one tool: it can tell the time.", br: "A model alone can't look anything up.", href: "chapters/01-foundations/index.html" },
     { n: 1, t: "Harness Engineering", add: "Context, tools and a loop, with a trace of every step.", br: "It guessed a delivery date.", href: "chapters/02-harness-engineering/index.html" },
     { n: 2, t: "Loop Engineering", add: "Receipts, budgets, an evidence check and safe retries.", br: "It said the refund failed. $89 went out.", href: "chapters/03-loop-engineering/index.html" },
-    { n: 3, t: "Context Engineering", add: "Search that finds the current page, and only what's needed.", br: "It quoted last year's 60-day policy.", href: "chapters/04-context-engineering.html" },
+    { n: 3, t: "Context Engineering", add: "Search that finds the current page, and only what's needed.", br: "It quoted last year's 60-day policy.", href: "chapters/04-context-engineering/index.html" },
     { n: 4, t: "Tool Design", add: "Tools the model can't misuse, served over MCP.", br: "It picked the wrong tool for the job.", href: "chapters/05-tool-design.html" },
     { n: 5, t: "Memory Architecture", add: "Memory that expires on time and forgets on request.", br: "It forgot the customer between messages.", href: "chapters/06-memory-architecture.html" },
     { n: 6, t: "Orchestration Patterns", add: "A front desk, three specialists and a reviewer.", br: "One agent, far too many rules.", href: "chapters/07-orchestration-patterns.html" },

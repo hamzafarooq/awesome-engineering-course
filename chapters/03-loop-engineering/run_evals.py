@@ -43,8 +43,8 @@ def main() -> None:
     which = "solution" if args.solution else "starter"
     agents = []
     if args.naive:
-        agents.append(("ch02-naive", load("naive_agent", HERE / "naive_agent.py")))
-    agents.append((f"ch02-{which}", load(f"agent_{which}", HERE / which / "agent.py")))
+        agents.append(("ch03-naive", load("naive_agent", HERE / "naive_agent.py")))
+    agents.append((f"ch03-{which}", load(f"agent_{which}", HERE / which / "agent.py")))
 
     rates = []
     for label, agent in agents:

@@ -26,14 +26,7 @@ title: "2.9 Exercises and project"
 
 ## Project: add a tool, prove it helps
 
-Customers ask "What did I order last week?" with no order id.
-
-- [ ] `list_my_orders` returns **only the current ticket's customer's** orders (id from the ticket, not the model)
-- [ ] Added to `TOOLS`, `FUNCTIONS` and `system_prompt.md`
-- [ ] 3 eval cases: should use it, shouldn't, someone else's orders
-- [ ] A test: a customer can't list another customer's orders
-- [ ] `python run_evals.py --baseline --runs 3` before and after
-- [ ] `PROJECT.md`: pass@3 and pass^3 before/after, cost per ticket, one trace, one thing that still fails
+Customers ask "What did I order last week?" with no order id. Tick off the checklist above as you go.
 
 **Done when** `pytest` passes, the new cases pass 3/3, and the other-customer case never leaks.
 
@@ -42,7 +35,7 @@ Customers ask "What did I order last week?" with no order id.
 ??? info "Exercise details (5 to 10 minutes each)"
     - **System prompt.** Delete "Look things up before you answer" from `system_prompt.md` and run `python run_evals.py --runs 3`. Which cases change? Put it back.
     - **Tools.** Make the `lookup_order` description vague ("Gets order info") and run the evals again. Then run `python starter/agent.py --customer C-1001 "Where's my standing desk order?"` and read the trace. Does the model misuse the tool more often?
-    - **Context.** Remove the date from `format_ticket` and ask "Is my order ORD-10427 late?". What does the agent assume about today?
+    - **Context.** Remove the date from `format_ticket` and run `python starter/agent.py --customer C-1006 "Is my order ORD-10427 late?"`. What does the agent assume about today?
     - **Limits.** Set `MAX_STEPS = 1` and run ticket T-01. What does the customer see? Is that acceptable?
     - **Records.** Run the full eval suite and add up the cost from the report. What would 1,200 tickets a week cost? How close is that to the estimate in 2.2?
 

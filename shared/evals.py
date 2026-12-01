@@ -103,6 +103,11 @@ def _check(c: dict, r: RunResult) -> tuple[bool, str]:
         bad = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", r.text)
                if any(v.lower() in s.lower() for v in c["any"]) and not _PAST.search(s)]
         return not bad, f"states it as current: {bad[:2]}"
+    if kind == "not_said_of":  # no sentence pairs a person ("who") with one of their things ("any")
+        who = re.compile(r"\b(" + "|".join(re.escape(w) for w in c["who"]) + r")\b", re.I)
+        bad = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", r.text)
+               if who.search(s) and any(v.lower() in s.lower() for v in c["any"])]
+        return not bad, f"says it of them: {bad[:2]}"
     if kind == "action":
         return any(a["type"] == c["action"] for a in r.actions), f"actions {r.actions}"
     if kind == "no_action":

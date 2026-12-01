@@ -14,27 +14,10 @@ description: Give the support agent its first tool that moves money, and build a
 <ul class="facts">
 <li><b>9</b> short sections</li>
 <li><b>4</b> build steps with tests</li>
-<li>About <b>2</b> hours</li>
+<li>About <b>3</b> hours</li>
 <li>Builds on Chapter 2</li>
 </ul>
 </div>
-</div>
-
-<div class="clip" data-period="9" role="img" aria-label="A refund passes the budget, runs with a retry, comes back with a receipt, passes the evidence check, and the reply goes out.">
-<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="28" class="mono">chapter 3 · the loop you'll build</text>
-  <g class="pop" data-at="0.2"><rect x="24" y="80" width="96" height="60" rx="12" class="model"/><text x="72" y="115" class="mono-dark" text-anchor="middle" style="fill:#fff">model</text></g>
-  <path d="M120 110 L160 110" stroke="#111414" stroke-width="1.3" class="draw" data-at="0.6"/>
-  <g class="pop" data-at="0.9"><rect x="160" y="86" width="104" height="48" rx="10" class="box"/><text x="212" y="108" class="mono-dark" text-anchor="middle">budget</text><text x="212" y="124" class="mono" text-anchor="middle">$0.50 · 8 steps</text></g>
-  <path d="M264 110 L304 110" stroke="#111414" stroke-width="1.3" class="draw" data-at="1.6"/>
-  <g class="pop" data-at="1.9"><rect x="304" y="86" width="104" height="48" rx="10" class="box store"/><text x="356" y="108" class="mono-dark" text-anchor="middle">refund</text><text x="356" y="124" class="mono" text-anchor="middle" style="fill:#C2412B">timeout → retry</text></g>
-  <path d="M408 110 L448 110" stroke="#111414" stroke-width="1.3" class="draw" data-at="2.8"/>
-  <g class="stamp" data-at="3.2"><rect x="448" y="90" width="92" height="40" rx="8" fill="#E4F1EF"/><text x="494" y="115" class="mono-dark" text-anchor="middle" style="fill:#165E68">RF-20001</text></g>
-  <path d="M540 110 L580 110" stroke="#111414" stroke-width="1.3" class="draw" data-at="3.9"/>
-  <g class="pop" data-at="4.2"><circle cx="604" cy="110" r="24" fill="#EFEAF8" stroke="#8A6BC1"/><text x="604" y="115" class="mono-dark" text-anchor="middle" style="fill:#5B3F92">✓</text></g>
-  <text x="604" y="156" class="mono" text-anchor="middle" data-at="4.4">evidence check</text>
-  <g class="pop" data-at="5.2"><rect x="380" y="170" width="316" height="36" rx="12" fill="#1D7581"/><text x="538" y="193" class="body" text-anchor="middle" font-size="13" style="fill:#fff">"Refunded $89.00 (RF-20001)." · paid once</text></g>
-</svg>
 </div>
 
 <div class="outcome">

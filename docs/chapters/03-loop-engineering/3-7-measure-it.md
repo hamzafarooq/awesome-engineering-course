@@ -7,22 +7,13 @@ title: "3.7 Measure it"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Measure how often the agent's words and the store's records disagree, before and after.</p>
-<span class="outcome-meta">1 min clip · 3 min try it · 20 min run</span>
+<span class="outcome-meta">2 min video · 3 min try it · 20 min run</span>
 </div>
 
-<div class="clip" data-period="8" role="img" aria-label="Eight cases run three times each for the naive agent and the checked agent. Mismatch marks appear on the naive side only.">
-<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="28" class="mono">8 cases × 3 runs · before and after</text>
-  <text x="60" y="62" class="mono-dark" data-at="0.2">naive</text>
-  <text x="420" y="62" class="mono-dark" data-at="0.2">with checks</text>
-  <g data-at="0.6"><rect x="60" y="76" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="88" y="76" width="22" height="22" rx="5" fill="#FFE9E3"/><rect x="116" y="76" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="144" y="76" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="172" y="76" width="22" height="22" rx="5" fill="#FFE9E3"/><rect x="200" y="76" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="228" y="76" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="256" y="76" width="22" height="22" rx="5" fill="#FFE9E3"/></g>
-  <g data-at="1.2"><rect x="60" y="104" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="88" y="104" width="22" height="22" rx="5" fill="#FFE9E3"/><rect x="116" y="104" width="22" height="22" rx="5" fill="#FFE9E3"/><rect x="144" y="104" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="172" y="104" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="200" y="104" width="22" height="22" rx="5" fill="#FFE9E3"/><rect x="228" y="104" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="256" y="104" width="22" height="22" rx="5" fill="#E4F1EF"/></g>
-  <g data-at="1.8"><rect x="60" y="132" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="88" y="132" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="116" y="132" width="22" height="22" rx="5" fill="#FFE9E3"/><rect x="144" y="132" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="172" y="132" width="22" height="22" rx="5" fill="#FFE9E3"/><rect x="200" y="132" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="228" y="132" width="22" height="22" rx="5" fill="#E4F1EF"/><rect x="256" y="132" width="22" height="22" rx="5" fill="#E4F1EF"/></g>
-  <g data-at="2.6"><rect x="420" y="76" width="246" height="22" rx="5" fill="#E4F1EF"/><rect x="420" y="104" width="246" height="22" rx="5" fill="#E4F1EF"/><rect x="420" y="132" width="246" height="22" rx="5" fill="#E4F1EF"/></g>
-  <text x="60" y="190" class="mono" data-at="3.4" style="fill:#C2412B">≠ reply disagrees with the records</text>
-  <text x="420" y="190" class="mono" data-at="3.8" style="fill:#1D7581">✓ words match records</text>
-  <text x="696" y="222" class="mono-dark" text-anchor="end" data-at="4.6">illustration · your numbers come from your runs</text>
-</svg>
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-3-7-poster.jpg">
+  <source src="../../assets/video/clip-3-7.mp4" type="video/mp4">
+</video>
 </div>
 
 The number is the **mismatch rate**. Feel the difference between **pass@3** (passed once) and **pass^3** (passed every time):
@@ -32,6 +23,8 @@ The number is the **mismatch rate**. Feel the difference between **pass@3** (pas
 ```bash
 python run_evals.py --naive --runs 3   # needs an API key
 ```
+
+That is 48 live runs (8 cases × 3, for the naive agent and yours), about **$1.75** at the $0.036 per run we measured. It runs your `starter/` agent, so finish the build first, or add `--solution` to run ours. In our 1-run test the naive agent disagreed with the records on 2 of 8 cases, the solution on 0 of 8. The video shows that run; only its pass@3 and pass^3 rows are an illustration.
 
 ??? info "What's in the eval"
     [`cases.json`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/03-loop-engineering/cases.json) has 8 cases: refunds, timeouts, outages, over the limit, an injection. Read the mismatch rate first, then money checks, then pass^3, then cost per run. Open failures with `python -m shared.trace traces/<id>.jsonl`.

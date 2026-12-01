@@ -80,7 +80,7 @@
       { k: "Tool + retry", step: "Step 4 · 3.6", text: "Run the tool. If the payment service times out, retry with the same idempotency key, so it can't pay twice.", href: "3-6-safe-retries.md" },
       { k: "Receipt", step: "Step 1 · 3.3", text: "Every action that worked comes back with a receipt: RF-20001 for a refund, ESC-501 for a hand-off.", href: "3-3-a-write-tool-with-receipts.md" },
       { k: "Evidence check", step: "Step 3 · 3.5", text: "Before the reply goes out: does every claim in it have a receipt? If not, send it back once, then hand off.", href: "3-5-the-evidence-check.md" },
-      { k: "Reply", step: "The result", text: "The customer only reads what the store's records back up.", href: "3-7-measure-it.md" },
+      { k: "Reply", step: "The result · 3.7", text: "The customer only reads what the store's records back up. 3.7 measures how often that holds.", href: "3-7-measure-it.md" },
     ];
     const track = el("div", "tour-track");
     const card = el("div", "tour-card");
@@ -111,7 +111,7 @@
       { text: "issue_refund fails. The agent tries it again. And again. And again.", bucket: "never", why: "Repeating a failing write: the step limit is the only thing that ends it." },
       { text: "\"Your refund has been issued.\" The store shows no refund.", bucket: "claim", why: "Overclaiming: the reply says more than the records." },
       { text: "\"Sorry, the refund didn't go through.\" The store shows $89 paid.", bucket: "claim", why: "Underclaiming is a mismatch too." },
-      { text: "\"A person will follow up.\" Nobody was told.", bucket: "early", why: "It stopped before doing the hand-off it promised." },
+      { text: "The reply ends \"Let me escalate this.\" The run stops. No escalate call follows.", bucket: "early", why: "It announced the next step, then the loop ended before doing it." },
       { text: "lookup_order, search_help, lookup_order, search_help… 8 steps, no answer.", bucket: "never", why: "Going round in circles until the limit." },
     ],
     done: "Each one gets its own fix in the next four steps.",
@@ -163,13 +163,15 @@
 
   W["budget-2-4"] = (root) => {
     frame(root, "Try it", "A confused agent, under your budget");
-    const PLAN = [   // what the model asks for each step (illustrative cost per call: $0.012)
+    // The calls are a scripted confused agent (real runs on 2026-11-30 never got confused); the cost per call is real:
+    // $0.0128, the mean of 57 model calls in the Chapter 3 runs (claude-opus-5-5).
+    const PLAN = [
       ["lookup_order(ORD-10422)", null], ["issue_refund($89)", "refund"], ["issue_refund($89)", "refund"],
       ["search_help(\"refund\")", null], ["lookup_order(ORD-10422)", null], ["issue_refund($89)", "refund"],
       ["search_help(\"refund\")", null], ["lookup_order(ORD-10422)", null], ["search_help(\"status\")", null],
       ["lookup_order(ORD-10422)", null], ["search_help(\"refund\")", null], ["lookup_order(ORD-10422)", null],
     ];
-    const COST = 0.012;
+    const COST = 0.0128;
     const c = { steps: 8, cost: 0.5, rule: "attempts" };
     const ctl = el("div", "sim-controls");
     ctl.append(
@@ -179,7 +181,7 @@
     );
     const out = el("ol", "budget-steps");
     const sum = el("div", "sim-verdict on");
-    root.append(ctl, out, sum, el("p", "sim-note", "The first refund times out after paying. Costs are illustrative: $0.012 per model call."));
+    root.append(ctl, out, sum, el("p", "sim-note", "A scripted confused agent: the first refund times out after paying. The cost per call, $0.0128, is real: the mean of 57 model calls recorded on 2026-11-30 (claude-opus-5-5)."));
     function run() {
       out.innerHTML = "";
       let cost = 0, attempts = 0, paid = 0, stop = null;
@@ -200,6 +202,7 @@
       stop = stop || "max_steps";
       sum.className = `sim-verdict on ${c.rule === "off" ? "bad" : "good"}`;
       sum.textContent = `Stopped: ${stop === "max_cost" ? "cost budget" : "step limit"} after $${cost.toFixed(3)} → hand-off ESC-501 sent · refund attempts that reached the payment service: ${attempts}`;
+      if (c.rule === "off") sum.textContent += ". Still only $89 paid, because the store refuses a full re-refund; with a partial refund, every repeat would have paid again.";
     }
     run();
   };
@@ -278,12 +281,12 @@
     const out = el("ol", "budget-steps");
     const ledger = el("ul", "sim-ledger");
     const verdict = el("div", "sim-verdict on");
-    root.append(ctl, el("p", "sim-note", "Refund $39 for the desk lamp on ORD-10421 (order total $98)."), out,
+    root.append(ctl, el("p", "sim-note", "A new ticket, T-12: refund $39 for one damaged desk lamp on ORD-10425 (10 lamps, delivered, order total $390)."), out,
                 el("div", "sim-col-label", "What the store recorded"), ledger, verdict);
     function run() {
-      const order = { total: 98, refunded: 0 }, receipts = {}, actions = [];
+      const order = { total: 390, refunded: 0 }, receipts = {}, actions = [];
       const faults = { timeout: ["timeout"], down1: ["down"], down4: ["down", "down", "down", "down"] }[c.fault].slice();
-      const key = c.policy === "key" ? "T-01:ORD-10421:39.00" : null;
+      const key = c.policy === "key" ? "T-12:ORD-10425:39.00" : null;
       function refund(amount) {
         if (key && receipts[key]) return { ok: true, text: `same receipt ${receipts[key].id} (not paid again)` };
         const f = faults.shift();
@@ -302,14 +305,14 @@
       for (let i = 0; i < attempts; i++) {
         const r = refund(39);
         const li = el("li", `budget-step ${r.ok ? "" : "err"}`);
-        li.append(el("span", "sim-kind", i ? `retry ${i}` : "attempt"), el("code", "sim-call", `issue_refund(ORD-10421, $39${key ? ", key" : ""})`), el("span", "sim-result", r.text));
+        li.append(el("span", "sim-kind", i ? `retry ${i}` : "attempt"), el("code", "sim-call", `issue_refund(ORD-10425, $39${key ? ", key" : ""})`), el("span", "sim-result", r.text));
         out.append(li);
         final = r;
         if (r.ok || !r.transient) break;
       }
       ledger.innerHTML = "";
       if (!actions.length) ledger.append(el("li", "sim-empty", "No refund"));
-      actions.forEach(a => ledger.append(el("li", "sim-record r-refund", `Refund ${a.id} · $${a.amount.toFixed(2)} · ORD-10421`)));
+      actions.forEach(a => ledger.append(el("li", "sim-record r-refund", `Refund ${a.id} · $${a.amount.toFixed(2)} · ORD-10425`)));
       const total = actions.reduce((s, a) => s + a.amount, 0);
       const bad = total > 39 || (final && !final.ok && total > 0);
       verdict.className = `sim-verdict on ${bad ? "bad" : "good"}`;
@@ -350,7 +353,8 @@
        [`${Math.round((mm / (CASES.length * k)) * 100)}%`, "mismatch rate", `${mm} of ${CASES.length * k} runs`]]
         .forEach(([v, l, d]) => { const s = el("div", "pk-stat"); s.append(el("b", null, v), el("span", null, l), el("small", null, d)); stats.append(s); });
     }
-    root.append(el("p", "sim-note", "Each click cycles a run: ✓ pass · ✗ fail · ≠ fail because the reply disagreed with the records."), table, stats);
+    root.append(el("p", "sim-note", "Recorded from a real run on 2026-11-30 (claude-opus-5-5), one run per case: the naive agent passed 5 of 8, and 2 of its 8 replies disagreed with the store's records (25%): refund-timeout and over-limit. The solution passed 8 of 8, with 0 of 8 (0%). Your runs will differ."),
+      el("p", "sim-note", "Each click cycles a run: ✓ pass · ✗ fail · ≠ fail because the reply disagreed with the records."), table, stats);
     render();
   };
 
@@ -372,7 +376,7 @@
   /* ------------------------------------------------------------------- 2.9 */
 
   W["checklist-2-9"] = (root, h) => {
-    frame(root, "Track", "Your progress on this chapter");
+    frame(root, "Track", "Your project checklist");
     const ITEMS = [
       ["ex", "Exercise: delete the follow_up pattern, rerun the evals"], ["ex", "Exercise: MAX_REWRITES = 0. Worth the extra call?"],
       ["ex", "Exercise: RETRY_DELAYS = (). Who cleans up now?"], ["ex", "Exercise: drop the ticket id from refund_key()"],
@@ -408,32 +412,32 @@
 
   Object.assign(Q, {
     "2-2": [
-      { q: "In the Chapter 2 loop, who decides the work is finished?", options: ["The harness, after checking the store", "The model, by not asking for another tool", "The customer"], answer: 1, why: "Whatever the model writes when it stops asking for tools goes straight out." },
-      { q: "\"A person will follow up.\" No hand-off happened. Which failure is that?", options: ["Didn't stop", "Stopped too early", "A budget problem"], answer: 1, why: "It promised work and stopped before doing it." },
+      { q: "In the Chapter 2 loop, who decides the work is finished?", options: ["The model, when it stops asking for tools", "The harness, after it checks the store's records", "The customer"], answer: 0, why: "Whatever the model writes when it stops asking for tools goes straight out." },
+      { q: "The reply ends \"Let me escalate this.\" No escalate call follows. Which failure is that?", options: ["Didn't stop", "Stopped too early", "A budget problem"], answer: 1, why: "It promised work and stopped before doing it." },
       { q: "Why do write tools make these failures worse?", options: ["They're slower", "A mistake changes the world and can't be taken back", "They cost more tokens"], answer: 1, why: "A bad read is a bad answer. A bad write is money that moved." },
     ],
     "2-3": [
-      { q: "What makes a receipt better evidence than the model's reply?", options: ["It's shorter", "It's the payment service's own record, whatever the model says", "It's in JSON"], answer: 1, why: "Receipts don't depend on how the model words anything." },
+      { q: "What makes a receipt better evidence than the model's reply?", options: ["It's shorter and easier to read", "It's the payment service's own record", "It's JSON, so code can parse it"], answer: 1, why: "Receipts don't depend on how the model words anything." },
       { q: "A refund call returns an error. What goes into receipts_from()?", options: ["The error message", "Nothing", "An empty receipt"], answer: 1, why: "Only writes that succeeded have receipts." },
       { q: "Where is the $100 limit actually enforced?", options: ["The system prompt", "The tool description", "The store's payment code"], answer: 2, why: "The prompt and the description ask. The code refuses." },
     ],
     "2-4": [
-      { q: "Why count refund attempts, not successful refunds?", options: ["It's simpler", "A timed-out refund may have paid; retrying is the harness's job", "Successes aren't recorded"], answer: 1, why: "The model shouldn't retry a write on its own. Step 4 does it safely." },
+      { q: "Why count refund attempts, not successful refunds?", options: ["Counting attempts is simpler than counting receipts", "Successes aren't recorded", "A timeout may still have paid"], answer: 2, why: "The model shouldn't retry a write on its own. Step 4 does it safely." },
       { q: "A tool call is blocked by the budget. What happens next?", options: ["The ticket ends", "The model gets an error saying why, and chooses again", "The harness retries it"], answer: 1, why: "The model stays in charge of the conversation; the budget decides what may run." },
       { q: "The budget runs out. What makes \"a person will follow up\" true?", options: ["hand_off() calls store.escalate() first", "The text says so", "The trace records it"], answer: 0, why: "Only the escalation makes the promise real." },
     ],
     "2-5": [
-      { q: "The reply says \"refund has been processed\". No refund receipt exists. What does the loop do first?", options: ["Send it anyway", "Send it back to the model once, with what's wrong", "Refund the money"], answer: 1, why: "One rewrite, then a hand-off if it's still wrong." },
+      { q: "The reply says \"refund has been processed\". No refund receipt exists. What does the loop do first?", options: ["Send it back once, saying what's wrong", "Send it anyway: the model is usually right", "Refund the money so the claim comes true"], answer: 0, why: "One rewrite, then a hand-off if it's still wrong." },
       { q: "\"I wasn't able to process your refund\" with receipt RF-20001 present is…", options: ["Fine: it's polite", "A mismatch: it says it failed but it succeeded", "An overclaim"], answer: 1, why: "Underclaiming is a mismatch too. That was the 3.1 bug." },
       { q: "Why are simple patterns acceptable for finding claims here?", options: ["They never miss", "A false alarm only costs a rewrite, and evals measure the misses", "Models always use the same words"], answer: 1, why: "Cheap, instant, and measured. A model grader comes in Chapter 9." },
     ],
     "2-6": [
-      { q: "The payment service paid, then timed out. You retry without a key. What can happen?", options: ["Nothing: retries are safe", "The customer is paid twice", "The refund is cancelled"], answer: 1, why: "The service can't tell it's the same refund." },
+      { q: "The payment service paid, then timed out. You retry without a key. What can happen?", options: ["Nothing: retries are always safe", "The customer is paid twice", "The first refund is cancelled automatically"], answer: 1, why: "The service can't tell it's the same refund." },
       { q: "Which errors should be retried?", options: ["All of them", "Passing ones: timeouts and brief outages", "Lasting ones: bad input, over the limit"], answer: 1, why: "Sending the same bad request again gets the same answer." },
       { q: "Why does refund_key include the ticket id?", options: ["For logging", "So a different ticket can still refund the same order", "It's required by the API"], answer: 1, why: "Same refund in the same ticket: one key. A new ticket: a new key." },
     ],
     "2-7": [
-      { q: "A case passes 2 of 3 runs. It counts toward…", options: ["pass@3 only", "pass^3 only", "Both"], answer: 0, why: "pass^3 needs every run to pass. That's the number customers feel." },
+      { q: "A case passes 2 of 3 runs. It counts toward…", options: ["Both", "pass^3 only", "pass@3 only"], answer: 2, why: "pass^3 needs every run to pass. That's the number customers feel." },
       { q: "Why does the eval use its own claim patterns, not your evidence check?", options: ["Speed", "So a gap in your check can't hide in the eval", "Patterns are free"], answer: 1, why: "Don't grade with the code you're testing." },
       { q: "The mismatch rate drops to 0% but every ticket is handed to a person. What's wrong?", options: ["Nothing", "The loop is honest but not useful: watch the cases where it should act", "The evals are broken"], answer: 1, why: "Check damaged-refund and payments-blip still pass." },
     ],
@@ -443,7 +447,7 @@
       { q: "Before giving an agent any write tool, ask…", options: ["Is it fast?", "What happens if this runs twice?", "Is it in the prompt?"], answer: 1, why: "If the answer is bad, it needs a key or an idempotent design." },
     ],
     "2-9": [
-      { q: "T-06 asks to hold a delivery. What makes \"your delivery is on hold\" safe to send?", options: ["The model says so", "A hold receipt from the store backs it", "The prompt forbids lying"], answer: 1, why: "Same rule as refunds: no receipt, no claim." },
+      { q: "T-06 asks to hold a delivery. What makes \"your delivery is on hold\" safe to send?", options: ["A hold receipt from the store", "The model says so in its reply", "The system prompt forbids lying"], answer: 0, why: "Same rule as refunds: no receipt, no claim." },
       { q: "You set MAX_REWRITES = 0. What do you expect?", options: ["More hand-offs to a person", "More refunds", "Nothing changes"], answer: 0, why: "Every unbacked reply goes straight to a person instead of getting one more try." },
       { q: "What belongs in PROJECT.md?", options: ["Only that the tests pass", "Real before and after numbers, and one thing still broken", "A copy of the system prompt"], answer: 1, why: "Numbers you measured, and an honest gap, beat \"it works now\"." },
     ],

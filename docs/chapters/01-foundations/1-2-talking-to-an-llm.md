@@ -56,7 +56,7 @@ Build the request your code sends. Ask for the name with and without the earlier
     Code: [`first_call.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/01-foundations/first_call.py) · [`no_memory.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/01-foundations/no_memory.py). Wording and token counts differ a little each run.
 
 ??? info "What does a call cost?"
-    You pay per million tokens, in and out. At Claude Opus 5.5's list price ( in,  out), a call like `first_call.py` costs about a tenth of a cent. Agents make several calls per question, and every call in a conversation grows, because the whole history goes along.
+    You pay per million tokens, in and out. At Claude Opus 5.5's list price ($4 per million tokens in, $20 out), a call like `first_call.py` (about 20 tokens in, 110 out) costs about a quarter of a cent. Agents make several calls per question, and every call in a conversation grows, because the whole history goes along.
 
 <div class="recap">
 <span class="recap-label">Recap</span>

@@ -7,22 +7,13 @@ title: "3.4 Step 2: budgets"
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Cap what one ticket may do, and hand off to a person for real when the cap is hit.</p>
-<span class="outcome-meta">1 min clip · 3 min try it · 15 min build</span>
+<span class="outcome-meta">1.5 min video · 3 min try it · 15 min build</span>
 </div>
 
-<div class="clip" data-period="8" role="img" aria-label="Each model call fills a budget gauge. A second refund attempt is blocked. When the gauge is full the ticket is handed to a person.">
-<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="28" class="mono">step 2 of 4 · budgets</text>
-  <rect x="40" y="70" width="420" height="26" rx="13" fill="#F6F5F1" stroke="#CDD1CE"/>
-  <rect x="40" y="70" width="105" height="26" rx="13" class="model" data-at="0.6"/>
-  <rect x="40" y="70" width="210" height="26" rx="13" class="model" data-at="1.4"/>
-  <rect x="40" y="70" width="315" height="26" rx="13" class="model" data-at="2.2"/>
-  <rect x="40" y="70" width="420" height="26" rx="13" class="model" data-at="3.6"/>
-  <text x="40" y="120" class="mono" data-at="0.6">model calls · cost · refund attempts</text>
-  <g class="pop" data-at="2.6"><rect x="40" y="140" width="300" height="34" rx="8" fill="#F0F0EE"/><text x="56" y="162" class="mono-dark">2nd refund on ORD-10422 → BLOCKED</text></g>
-  <g class="pop" data-at="4.2"><rect x="500" y="60" width="190" height="50" rx="12" fill="#EFEAF8"/><text x="595" y="90" class="mono-dark" text-anchor="middle" style="fill:#5B3F92">hand-off ESC-501</text></g>
-  <text x="595" y="134" class="mono" text-anchor="middle" data-at="4.6">the promise is real</text>
-</svg>
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-3-4-poster.jpg">
+  <source src="../../assets/video/clip-3-4.mp4" type="video/mp4">
+</video>
 </div>
 
 <span class="build-tag">Build step 2 of 4</span>
