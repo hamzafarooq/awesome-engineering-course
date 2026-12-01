@@ -261,3 +261,18 @@ body, input { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 .md-typeset .live-card .md-button { margin: 0; }
 .md-banner .md-banner__button { color: #fff; }
 .md-banner .md-banner__inner { padding-right: 2.2rem; }
+
+/* "Suggest a change" / "Report a problem" at the end of each page (overrides/main.html) */
+.md-typeset .page-suggest { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: 3rem 0 0; padding-top: .9rem; border-top: 1px solid var(--md-default-fg-color--lightest); font-size: .72rem; color: var(--md-default-fg-color--light); }
+.md-typeset .page-suggest a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.md-typeset .page-suggest a:hover { color: var(--md-accent-fg-color); }
+
+/* Lesson clips: the subtitles are burned in near the bottom of the picture, right where the browser draws
+   its controls. The player is a strip taller than the picture: the picture sits at the top, and the controls
+   sit in the strip below it (same colour as the clips' background), so they never cover a subtitle. */
+.md-typeset .video-block { container-type: inline-size; }
+.md-typeset .video-block video { aspect-ratio: auto; height: calc(100cqw * 9 / 16 + 64px); object-fit: contain; object-position: center top; background: #FDFFFF; }
+.md-typeset .video-block video:fullscreen { object-position: center; background: #000; }
+/* Chrome/Edge: drop the dark fade that rises over the picture, and draw the (white) controls dark on the light strip. */
+.md-typeset .video-block video:not(:fullscreen)::-webkit-media-controls-panel { background-image: none; background-color: transparent; }
+.md-typeset .video-block video:not(:fullscreen)::-webkit-media-controls-enclosure { filter: invert(1) hue-rotate(180deg); }

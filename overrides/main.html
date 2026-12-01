@@ -24,3 +24,19 @@
 {% block announce %}
   <a class="live-bar" href="https://maven.com/boring-bot/ai-system-design" target="_blank" rel="noopener"><b>Learn it live with Hamza:</b> the Forward Deployed Engineering Bootcamp <span aria-hidden="true">→</span></a>
 {% endblock %}
+
+{#- End of every page except the landing: "Suggest a change" opens this page's source in GitHub's editor
+    (GitHub forks the repo and opens a pull request for the learner); "Report a problem" opens a new issue
+    with the page filled in. -#}
+{% block content %}
+  {{ super() }}
+  {%- if page and not page.is_homepage and page.edit_url %}
+  {%- set issue_title = "Problem on " ~ page.title -%}
+  {%- set issue_body = "Page: " ~ page.canonical_url ~ "\n\nWhat is wrong or unclear?\n\n" -%}
+  <p class="page-suggest">
+    <span>Spot a mistake?</span>
+    <a href="{{ page.edit_url }}" target="_blank" rel="noopener">Suggest a change</a>
+    <a href="{{ config.repo_url }}/issues/new?title={{ issue_title | urlencode }}&amp;body={{ issue_body | urlencode }}" target="_blank" rel="noopener">Report a problem</a>
+  </p>
+  {%- endif %}
+{% endblock %}
