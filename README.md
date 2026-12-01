@@ -12,15 +12,19 @@ By [Hamza Farooq](https://www.linkedin.com/in/hamzafarooq/), founder of [Travers
 
 ## What you'll build
 
-Each chapter gives the same support agent one more ability, and each one starts by watching the agent fail.
+Each chapter gives the same support agent one more ability. From Chapter 2 on, each one starts by watching the agent fail.
 
-<table>
-<tr>
-<td width="33%" valign="top"><a href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/01-foundations/1-4-from-model-to-agent.html"><img src="docs/assets/readme/ch1-tools.jpg" alt="A model is a friend with no watch: it can't tell the time without a tool"></a><br><b>1 · Foundations</b><br>What an LLM is, your first call, and why a model needs tools: it's a friend with no watch.</td>
-<td width="33%" valign="top"><a href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/02-harness-engineering/2-5-the-agent-loop.html"><img src="docs/assets/readme/ch2-loop.jpg" alt="The agent loop: call the model, run every tool it asks for, send the results back"></a><br><b>2 · Harness Engineering</b><br>Context, tools and a loop around the model: a working agent that looks up orders.</td>
-<td width="33%" valign="top"><a href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/03-loop-engineering/3-2-how-loops-go-wrong.html"><img src="docs/assets/readme/ch3-write-tools.jpg" alt="Read tools are safe to run twice; write tools move money and need a receipt"></a><br><b>3 · Loop Engineering</b><br>Let it move money, safely: receipts, budgets, an evidence check and safe retries.</td>
-</tr>
-</table>
+**1 · Foundations.** What an LLM is, your first call, and why a model needs tools: on its own it's a friend with no watch.
+
+<a href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/01-foundations/1-4-from-model-to-agent.html"><img src="docs/assets/readme/ch1-tools.jpg" width="100%" alt="A model is a friend with no watch: it can't tell the time in Tokyo without a tool"></a>
+
+**2 · Harness Engineering.** Context, tools and a loop around the model: a working agent that looks up orders.
+
+<a href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/02-harness-engineering/2-5-the-agent-loop.html"><img src="docs/assets/readme/ch2-loop.jpg" width="100%" alt="The agent loop: call the model, run every tool it asks for, send all the results back, stop when it answers"></a>
+
+**3 · Loop Engineering.** Let it move money, safely: receipts, budgets, an evidence check and safe retries.
+
+<a href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/03-loop-engineering/3-2-how-loops-go-wrong.html"><img src="docs/assets/readme/ch3-write-tools.jpg" width="100%" alt="Write tools move money: no undo, running twice can pay twice, and the proof is a receipt"></a>
 
 <br>
 
