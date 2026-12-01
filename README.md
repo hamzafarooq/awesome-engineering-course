@@ -94,7 +94,7 @@ pip install mkdocs-material
 mkdocs serve        # http://127.0.0.1:8000
 ```
 
-Pushing to `main` publishes the site to GitHub Pages ([`.github/workflows/site.yml`](.github/workflows/site.yml)).
+The live site is built from `docs/` with `mkdocs build` and served by GitHub Pages from the `gh-pages` branch.
 
 ## Go deeper
 
