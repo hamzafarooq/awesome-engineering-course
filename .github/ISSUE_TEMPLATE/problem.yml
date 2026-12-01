@@ -1,0 +1,23 @@
+name: Report a problem
+description: A mistake, broken link, confusing explanation or bug in the course
+labels: ["problem"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page or file?
+      placeholder: https://hamzafarooq.github.io/awesome-engineering-course/... or chapters/02-harness-engineering/...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong or unclear?
+      description: If you ran code, paste the command and the error. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Do you know the fix? (optional)
+      description: Even better, send it as a pull request with "Suggest a change" at the end of the page.

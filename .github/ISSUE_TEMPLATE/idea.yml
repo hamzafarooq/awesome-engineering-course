@@ -1,0 +1,14 @@
+name: Suggest an idea
+description: Something you'd like the course to cover or do better
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help you?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Which chapter or page does it relate to? (optional)

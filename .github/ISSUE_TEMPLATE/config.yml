@@ -1,0 +1,5 @@
+blank_issues_enabled: true   # the site's "Report a problem" link opens a pre-filled blank issue
+contact_links:
+  - name: Learn it live with Hamza
+    url: https://maven.com/boring-bot/ai-system-design
+    about: Questions about the Forward Deployed Engineering Bootcamp

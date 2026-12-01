@@ -100,6 +100,10 @@ Pushing to `main` publishes the site to GitHub Pages ([`.github/workflows/site.y
 
 - [The Production Gap](https://boringbot.substack.com): weekly newsletter on taking AI from demo to production.
 
+## Help improve it
+
+Spotted a mistake or a confusing bit? Every course page ends with **Suggest a change**: it opens that page in GitHub's editor and turns your edit into a pull request, with no setup. Or **Report a problem** and we'll fix it. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 - **Code** (everything in `chapters/`, `shared/` and `scripts/`): [Apache License 2.0](LICENSE). Use it, change it, ship it, including commercially.
