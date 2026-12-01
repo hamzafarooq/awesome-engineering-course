@@ -1,6 +1,7 @@
 /* Course progress, saved in this browser only (no accounts).
    A section counts as done when its recap comes into view.
-   Shows: a check beside done sections in the menu, and turns the header's "Get started" pill into
+   Shows: a check beside done sections in the menu. The header's "Get started" pill shows on the landing page only;
+   inside the course it is hidden until there is progress, then it becomes
    "Continue →" (the section after the one finished last) once a learner has started. The pill hides
    on that very section, and once every open section is done. */
 (function () {
@@ -49,11 +50,13 @@
     const started = list.some(s => data[s.id]);
     const allDone = list.every(s => data[s.id]);
     const next = resumeAt(list, data);
+    const onLanding = !!document.querySelector(".lp-hero2");   // the home page's hero; every other page is "in the course"
     if (!started) {
+      // "Get started" belongs on the landing page only: anyone reading a course page has already started.
       pill.textContent = pill.dataset.startText;
       pill.setAttribute("href", pill.dataset.startHref);
       pill.removeAttribute("title");
-      pill.hidden = false;
+      pill.hidden = !onLanding;
     } else if (allDone || !next || next.id === idOf(location.href)) {
       pill.hidden = true;
     } else {

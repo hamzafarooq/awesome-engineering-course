@@ -13,11 +13,11 @@ Lesson pages are Markdown files in [`docs/`](docs/), so you can also browse ther
 
 ## Report a problem instead
 
-Not sure what the fix is? Click **Report a problem** at the end of the page, or [open an issue](../../issues/new/choose). Say which page and what's wrong or unclear. Screenshots help.
+Not sure what the fix is? Click **Report a problem** at the end of the page, or [open an issue](https://github.com/hamzafarooq/awesome-engineering-course/issues/new/choose). Say which page and what's wrong or unclear. Screenshots help.
 
 ## Change the code
 
-For a bug in `chapters/` or `shared/`, or a bigger change to a lesson, [open an issue](../../issues/new/choose) first so we can agree on the fix. Then:
+For a bug in `chapters/` or `shared/`, or a bigger change to a lesson, [open an issue](https://github.com/hamzafarooq/awesome-engineering-course/issues/new/choose) first so we can agree on the fix. Then:
 
 ```bash
 git clone https://github.com/<you>/awesome-engineering-course && cd awesome-engineering-course

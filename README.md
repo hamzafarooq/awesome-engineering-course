@@ -1,61 +1,66 @@
 # Awesome Agent Engineering Course
 
-*Ten concepts, from one agent to multi-agent systems.*
+A free, hands-on course on building AI agents you can actually trust. You start with one model call and one tool, and build up, one idea at a time, to a team of agents running a complete customer support system. You write every line yourself, in plain Python with no framework, with a test for every step, evals that measure your work and a trace of every run.
 
-**Take the course at [learn.fdebench.ai](https://learn.fdebench.ai).**
+<a href="https://hamzafarooq.github.io/awesome-engineering-course/?film"><img src="docs/assets/video/course-film-email.jpg" width="720" alt="Watch the 60-second course film"></a>
 
-**A free, hands-on course on building AI agents.** It starts from the very beginning, with what a large language model is and a model connected to a single tool, and builds up one idea at a time to a team of agents running a complete customer support system. You write the code yourself, with tests for every step, evals to measure your work, and a trace of every run.
+**[Take the course →](https://hamzafarooq.github.io/awesome-engineering-course/)** · [Watch the 60 s film](https://hamzafarooq.github.io/awesome-engineering-course/?film) · [Set up your computer](docs/setup.md)
 
-By [Hamza Farooq](https://www.linkedin.com/in/hamzafarooq/), founder of [Traversaal.ai](https://traversaal.ai), adjunct professor at UCLA and UMN.
+By [Hamza Farooq](https://www.linkedin.com/in/hamzafarooq/), founder of [Traversaal.ai](https://traversaal.ai) and adjunct professor at UCLA and UMN, who has taught AI engineering to 20K+ learners.
 
-## Course map
+<br>
 
-Every page of the course website is a Markdown file in [`docs/`](docs/), and every program is in [`chapters/`](chapters/).
+## What you'll build
 
-### 1. Foundations ([code](chapters/01-foundations/))
+Each chapter gives the same support agent one more ability, and each one starts by watching the agent fail.
 
-| Section | Code |
-|---|---|
-| [Overview and setup](docs/chapters/01-foundations/index.md) | |
-| [1.1 What is a large language model?](docs/chapters/01-foundations/1-1-what-is-an-llm.md) | |
-| [1.2 Talking to an LLM from code](docs/chapters/01-foundations/1-2-talking-to-an-llm.md) | [`first_call.py`](chapters/01-foundations/first_call.py), [`no_memory.py`](chapters/01-foundations/no_memory.py) |
-| [1.3 What an LLM can't do on its own](docs/chapters/01-foundations/1-3-what-an-llm-cant-do.md) | |
-| [1.4 From model to agent: tools](docs/chapters/01-foundations/1-4-from-model-to-agent.md) | [`tool_by_hand.py`](chapters/01-foundations/tool_by_hand.py) |
-| [1.5 What is a harness?](docs/chapters/01-foundations/1-5-what-is-a-harness.md) | |
-| [1.6 Should this be an agent at all?](docs/chapters/01-foundations/1-6-should-this-be-an-agent.md) | |
-| [1.7 Recap and what's next](docs/chapters/01-foundations/1-7-recap.md) | |
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/01-foundations/1-4-from-model-to-agent.html"><img src="docs/assets/readme/ch1-tools.jpg" alt="A model is a friend with no watch: it can't tell the time without a tool"></a><br><b>1 · Foundations</b><br>What an LLM is, your first call, and why a model needs tools: it's a friend with no watch.</td>
+<td width="33%" valign="top"><a href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/02-harness-engineering/2-5-the-agent-loop.html"><img src="docs/assets/readme/ch2-loop.jpg" alt="The agent loop: call the model, run every tool it asks for, send the results back"></a><br><b>2 · Harness Engineering</b><br>Context, tools and a loop around the model: a working agent that looks up orders.</td>
+<td width="33%" valign="top"><a href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/03-loop-engineering/3-2-how-loops-go-wrong.html"><img src="docs/assets/readme/ch3-write-tools.jpg" alt="Read tools are safe to run twice; write tools move money and need a receipt"></a><br><b>3 · Loop Engineering</b><br>Let it move money, safely: receipts, budgets, an evidence check and safe retries.</td>
+</tr>
+</table>
 
-### 2. Harness Engineering ([code](chapters/02-harness-engineering/))
+<br>
 
-| Section | Code |
-|---|---|
-| [Overview](docs/chapters/02-harness-engineering/index.md) | |
-| [2.1 See it break](docs/chapters/02-harness-engineering/2-1-see-it-break.md) | [`baseline.py`](chapters/02-harness-engineering/baseline.py) |
-| [2.2 What a harness is](docs/chapters/02-harness-engineering/2-2-what-a-harness-is.md) | [`system_prompt.md`](chapters/02-harness-engineering/system_prompt.md) |
-| [2.3 Step 1: your first tool](docs/chapters/02-harness-engineering/2-3-your-first-tool.md) | [`starter/agent.py`](chapters/02-harness-engineering/starter/agent.py) |
-| [2.4 Step 2: give it context](docs/chapters/02-harness-engineering/2-4-give-it-context.md) | [`starter/agent.py`](chapters/02-harness-engineering/starter/agent.py) |
-| [2.5 Step 3: the agent loop](docs/chapters/02-harness-engineering/2-5-the-agent-loop.md) | [`starter/agent.py`](chapters/02-harness-engineering/starter/agent.py) |
-| [2.6 Step 4: record every step](docs/chapters/02-harness-engineering/2-6-record-every-step.md) | [`shared/trace.py`](shared/trace.py) |
-| [2.7 Measure it](docs/chapters/02-harness-engineering/2-7-measure-it.md) | [`cases.json`](chapters/02-harness-engineering/cases.json), [`run_evals.py`](chapters/02-harness-engineering/run_evals.py), [`shared/evals.py`](shared/evals.py) |
-| [2.8 In production](docs/chapters/02-harness-engineering/2-8-in-production.md) | |
-| [2.9 Exercises and project](docs/chapters/02-harness-engineering/2-9-exercises-and-project.md) | [`solution/agent.py`](chapters/02-harness-engineering/solution/agent.py), [`test_steps.py`](chapters/02-harness-engineering/test_steps.py) |
+## Table of contents
 
-### Chapters being written
+The course is ten chapters in four modules, plus a capstone. Module 1 is open; the next modules open one at a time.
 
-| Chapter | Outline |
-|---|---|
-| 3. Loop Engineering | [overview](docs/chapters/03-loop-engineering/index.md) · [3.1](docs/chapters/03-loop-engineering/3-1-see-it-break.md) [`naive_agent.py`](chapters/03-loop-engineering/naive_agent.py) · [3.2](docs/chapters/03-loop-engineering/3-2-how-loops-go-wrong.md) · [3.3](docs/chapters/03-loop-engineering/3-3-a-write-tool-with-receipts.md) · [3.4](docs/chapters/03-loop-engineering/3-4-budgets.md) · [3.5](docs/chapters/03-loop-engineering/3-5-the-evidence-check.md) · [3.6](docs/chapters/03-loop-engineering/3-6-safe-retries.md) · [3.7](docs/chapters/03-loop-engineering/3-7-measure-it.md) [`cases.json`](chapters/03-loop-engineering/cases.json) [`run_evals.py`](chapters/03-loop-engineering/run_evals.py) · [3.8](docs/chapters/03-loop-engineering/3-8-in-production.md) · [3.9](docs/chapters/03-loop-engineering/3-9-exercises-and-project.md): [`starter/agent.py`](chapters/03-loop-engineering/starter/agent.py), [`solution/agent.py`](chapters/03-loop-engineering/solution/agent.py), [`test_steps.py`](chapters/03-loop-engineering/test_steps.py), [`system_prompt.md`](chapters/03-loop-engineering/system_prompt.md) |
-| 4. Context Engineering | 🔒 locked |
-| 5. Tool Design | 🔒 locked |
-| 6. Memory Architecture | 🔒 locked |
-| 7. Orchestration Patterns | 🔒 locked |
-| 8. Guardrails & Human Approval | 🔒 locked |
-| 9. Evals for Agents | 🔒 locked |
-| 10. Observability & Tracing | 🔒 locked |
-| Capstone: Ship the Support Team | 🔒 locked |
-| Interview prep (optional) | [FDEBench](https://fdebench.ai) |
+<img src="docs/assets/readme/roadmap.jpg" width="100%" alt="The roadmap: Module 1 Build your harness from scratch (chapters 1-3), Module 2 What it knows and what it can do (4-6), Module 3 From one agent to a team (7-8), Module 4 Ship it (9, 10 and the capstone)">
 
-## Get started
+| Chapter | Lessons | Main code | All code |
+|---|---|---|---|
+| 1. Foundations | [1.1 – 1.7](https://hamzafarooq.github.io/awesome-engineering-course/chapters/01-foundations/index.html) | [`first_call.py`](chapters/01-foundations/first_call.py), [`tool_by_hand.py`](chapters/01-foundations/tool_by_hand.py) | [`chapters/01-foundations/`](chapters/01-foundations/) |
+| 2. Harness Engineering | [2.1 – 2.9](https://hamzafarooq.github.io/awesome-engineering-course/chapters/02-harness-engineering/index.html) | [`starter/agent.py`](chapters/02-harness-engineering/starter/agent.py) | [`chapters/02-harness-engineering/`](chapters/02-harness-engineering/) |
+| 3. Loop Engineering | [3.1 – 3.9](https://hamzafarooq.github.io/awesome-engineering-course/chapters/03-loop-engineering/index.html) | [`starter/agent.py`](chapters/03-loop-engineering/starter/agent.py) | [`chapters/03-loop-engineering/`](chapters/03-loop-engineering/) |
+| 4. Context Engineering | 🔒 coming next | | |
+| 5. Tool Design | 🔒 | | |
+| 6. Memory Architecture | 🔒 | | |
+| 7. Orchestration Patterns | 🔒 | | |
+| 8. Guardrails & Human Approval | 🔒 | | |
+| 9. Evals for Agents | 🔒 | | |
+| 10. Observability & Tracing | 🔒 | | |
+| Capstone: Ship the Support Team | 🔒 | | |
+
+Every lesson page is a Markdown file in [`docs/`](docs/), so you can read the course right here on GitHub too.
+
+<br>
+
+## How every chapter works
+
+<img src="docs/assets/readme/evals.jpg" width="100%" alt="An eval run: every case three times, pass@3 means it passed at least once in three runs">
+
+1. **Watch** a short video lesson for each section (2 to 4 minutes).
+2. **Try** the idea in the browser: break it before you build it.
+3. **Build** it in [`starter/`](chapters/02-harness-engineering/starter/), where the TODOs are. A finished [`solution/`](chapters/02-harness-engineering/solution/) is there if you get stuck.
+4. **Prove** it works: offline tests for every build step (free, no API key), then evals that run the real model several times and report pass@k and the cost.
+5. **Unlock** the next chapter with the quiz at the end.
+
+<br>
+
+## Quick start
 
 Step by step, with fixes for common problems: [Set up your computer](docs/setup.md). The short version:
 
@@ -70,39 +75,81 @@ python scripts/check_setup.py --call                 # check everything is ready
 python chapters/01-foundations/first_call.py         # your first LLM call
 ```
 
-Then open a coding assistant **inside this folder**, so it can explain the code, give hints on the exercises and run the tests with you. Both read [`AGENTS.md`](AGENTS.md):
+Then run a chapter's tests, which fail until you fill in the TODOs:
+
+```bash
+cd chapters/02-harness-engineering
+python -m pytest -q              # your code in starter/ (offline, free)
+python run_evals.py --solution   # the reference agent on the real model (live calls cost money; it prints the cost)
+```
+
+**Learn with a coding assistant.** Open Claude Code or Codex *inside this folder*. Both read [`AGENTS.md`](AGENTS.md), which tells them to teach rather than hand you answers: they explain the idea, give a hint, run the tests with you and walk through traces.
 
 ```bash
 claude      # Claude Code: curl -fsSL https://claude.ai/install.sh | bash
 codex       # Codex: npm install -g @openai/codex
 ```
 
-## Shared code
+<br>
 
-| File | What it is |
+## What's in this repo
+
+```
+chapters/NN-name/   starter/ (your TODOs), solution/, test_steps.py, cases.json, run_evals.py
+shared/             code every chapter uses
+docs/               the course website: one Markdown file per lesson
+scripts/            check_setup.py and the local site preview
+```
+
+| Shared file | What it does |
 |---|---|
-| [`shared/llm.py`](shared/llm.py) | One place that calls the model: model choice, refusal fallback, cost |
+| [`shared/llm.py`](shared/llm.py) | The one place that calls the model: model choice, refusal fallback, cost |
 | [`shared/trace.py`](shared/trace.py) | A small tracer: every run writes `traces/<id>.jsonl` |
 | [`shared/evals.py`](shared/evals.py) | The eval runner: checks on what the agent said and did, pass@k and pass^k |
 | [`shared/tools.py`](shared/tools.py) | Ready-made tools used from Chapter 2 on |
-| [`shared/store/`](shared/store/) | Synthetic data for the later chapters' online store |
+| [`shared/store/`](shared/store/) | Synthetic data for the online store the agent supports |
 
-## Run the course website locally
+To run the website locally: `pip install mkdocs-material && mkdocs serve`, then open http://127.0.0.1:8000. The live site is built from `docs/` with `mkdocs build` and served by GitHub Pages from the `gh-pages` branch.
 
-```bash
-pip install mkdocs-material
-mkdocs serve        # http://127.0.0.1:8000
-```
-
-The live site is built from `docs/` with `mkdocs build` and served by GitHub Pages from the `gh-pages` branch.
+<br>
 
 ## Go deeper
 
-- [The Production Gap](https://boringbot.substack.com): weekly newsletter on taking AI from demo to production.
+**[FDE Build Series: Demo to Production](https://www.youtube.com/playlist?list=PLYqzmxXfTr4Q).** Long conversations with people who ship AI: evals, retrieval, inference, spec-driven development.
 
-## Help improve it
+<a href="https://www.youtube.com/watch?v=r8qN4S7e2io&list=PLYqzmxXfTr4Q"><img src="docs/assets/img/fde-series/r8qN4S7e2io.jpg" width="24%" alt="Proving your AI works, with Hamza Farooq"></a>
+<a href="https://www.youtube.com/watch?v=wdcUdIhBD_0&list=PLYqzmxXfTr4Q"><img src="docs/assets/img/fde-series/wdcUdIhBD_0.jpg" width="24%" alt="Spec-driven development, with Gayathri Keerthana"></a>
+<a href="https://www.youtube.com/watch?v=Dm4kJ9Usx0I&list=PLYqzmxXfTr4Q"><img src="docs/assets/img/fde-series/Dm4kJ9Usx0I.jpg" width="24%" alt="Wormhole vectors for search, with Trey Grainger"></a>
+<a href="https://www.youtube.com/watch?v=X9jtc7Cbwfg&list=PLYqzmxXfTr4Q"><img src="docs/assets/img/fde-series/X9jtc7Cbwfg.jpg" width="24%" alt="GPU inference, with Abi Aryan"></a>
 
-Spotted a mistake or a confusing bit? Every course page ends with **Suggest a change**: it opens that page in GitHub's editor and turns your edit into a pull request, with no setup. Or **Report a problem** and we'll fix it. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
+- **[The Production Gap](https://boringbot.substack.com):** a weekly newsletter on taking AI from demo to production.
+- **[FDEBench](https://fdebench.ai):** interview practice for AI and forward deployed engineers, with full rubrics.
+- **Books:** [Forward Deployed Engineering Playbook](https://www.amazon.com/dp/1808820797) (Packt) · [Build an Advanced RAG Application (From Scratch)](https://www.manning.com/books/build-an-advanced-rag-application-from-scratch) (Manning) · [Claude Code: A Practitioner's Approach](https://traversaal.ai/academy/books/claude-code-a-practitioners-approach) (free web book)
+- **Learn it live:** [the Forward Deployed Engineering Bootcamp](https://maven.com/boring-bot/ai-system-design), Hamza's live course.
+
+<br>
+
+## Questions, feedback and contributing
+
+Spotted a mistake or a confusing bit? Every course page has a 💡 **Suggest a change** link: it opens that page in GitHub's editor and turns your edit into a pull request, with no setup. Or [report a problem](https://github.com/hamzafarooq/awesome-engineering-course/issues/new/choose) and we'll fix it. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+If the course helps you, a ⭐ on the repo helps other people find it.
+
+<br>
+
+## Citation
+
+If you use this course or its code in your own work, please cite it:
+
+```bibtex
+@misc{farooq2026agentengineering,
+  author       = {Hamza Farooq},
+  title        = {Awesome Agent Engineering Course},
+  year         = {2026},
+  publisher    = {GitHub},
+  howpublished = {\url{https://github.com/hamzafarooq/awesome-engineering-course}}
+}
+```
 
 ## License
 
