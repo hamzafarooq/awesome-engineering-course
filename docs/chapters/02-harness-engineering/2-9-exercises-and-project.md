@@ -43,7 +43,7 @@ Customers ask "What did I order last week?" with no order id. Tick off the check
     [`starter/`](https://github.com/hamzafarooq/awesome-engineering-course/tree/main/chapters/02-harness-engineering/starter/) · [`cases.json`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/cases.json) · [`test_steps.py`](https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/test_steps.py)
 
 ??? question "Interview practice (optional)"
-    Three questions with full answers are on the [Interview prep](../../interview-prep.md) page: what a harness adds over a single prompt, comparing two teams' harnesses, and whether a failing tool should raise or report. Full rubric for the first on [FDEBench](https://fdebench.ai/q/what-is-an-agent-harness-and-what-specifically-does-it-add-o-bank-134.html).
+    Practise interview questions on these ideas at [FDEBench](https://fdebench.ai). Start with [what a harness adds over a single prompt](https://fdebench.ai/q/what-is-an-agent-harness-and-what-specifically-does-it-add-o-bank-134.html), which has a full rubric.
 
 <div class="recap">
 <span class="recap-label">Recap</span>

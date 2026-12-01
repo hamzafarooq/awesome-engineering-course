@@ -320,6 +320,23 @@ hide:
 </div>
 </section>
 
+<section class="lp-section lp-series" id="series">
+<span class="lp-kicker">FDE Build Series · The Production Gap</span>
+<h2 class="lp-h2">From demo to <em>production</em></h2>
+<p class="lp-sub2">Long conversations with people who ship AI. Watch them alongside the course.</p>
+<div class="lp-yt-grid">
+<a class="lp-yt" href="https://www.youtube.com/watch?v=73CeyaOv5vc&amp;list=PLYqzmxXfTr4Q" data-yt="73CeyaOv5vc" target="_blank" rel="noopener"><span class="lp-yt-img"><img src="assets/img/fde-series/73CeyaOv5vc.jpg" alt="" width="640" height="360" loading="lazy"><span class="lp-yt-len">44 min</span></span><b>From PM to FDE</b><span>Travis Jepson</span></a>
+<a class="lp-yt" href="https://www.youtube.com/watch?v=BngeWfKTPl8&amp;list=PLYqzmxXfTr4Q" data-yt="BngeWfKTPl8" target="_blank" rel="noopener"><span class="lp-yt-img"><img src="assets/img/fde-series/BngeWfKTPl8.jpg" alt="" width="640" height="360" loading="lazy"><span class="lp-yt-len">40 min</span></span><b>Responsible AI</b><span>Ashok Prakash</span></a>
+<a class="lp-yt" href="https://www.youtube.com/watch?v=r8qN4S7e2io&amp;list=PLYqzmxXfTr4Q" data-yt="r8qN4S7e2io" target="_blank" rel="noopener"><span class="lp-yt-img"><img src="assets/img/fde-series/r8qN4S7e2io.jpg" alt="" width="640" height="360" loading="lazy"><span class="lp-yt-len">38 min</span></span><b>Proving your AI works</b><span>Hamza Farooq</span></a>
+<a class="lp-yt" href="https://www.youtube.com/watch?v=wdcUdIhBD_0&amp;list=PLYqzmxXfTr4Q" data-yt="wdcUdIhBD_0" target="_blank" rel="noopener"><span class="lp-yt-img"><img src="assets/img/fde-series/wdcUdIhBD_0.jpg" alt="" width="640" height="360" loading="lazy"><span class="lp-yt-len">50 min</span></span><b>Spec-driven development</b><span>Gayathri Keerthana</span></a>
+<a class="lp-yt" href="https://www.youtube.com/watch?v=X9jtc7Cbwfg&amp;list=PLYqzmxXfTr4Q" data-yt="X9jtc7Cbwfg" target="_blank" rel="noopener"><span class="lp-yt-img"><img src="assets/img/fde-series/X9jtc7Cbwfg.jpg" alt="" width="640" height="360" loading="lazy"><span class="lp-yt-len">56 min</span></span><b>GPU inference</b><span>Abi Aryan</span></a>
+<a class="lp-yt" href="https://www.youtube.com/watch?v=gHI3qjKbrIY&amp;list=PLYqzmxXfTr4Q" data-yt="gHI3qjKbrIY" target="_blank" rel="noopener"><span class="lp-yt-img"><img src="assets/img/fde-series/gHI3qjKbrIY.jpg" alt="" width="640" height="360" loading="lazy"><span class="lp-yt-len">30 min</span></span><b>A note-taker that remembers</b><span>Elie Bassil</span></a>
+<a class="lp-yt" href="https://www.youtube.com/watch?v=Dm4kJ9Usx0I&amp;list=PLYqzmxXfTr4Q" data-yt="Dm4kJ9Usx0I" target="_blank" rel="noopener"><span class="lp-yt-img"><img src="assets/img/fde-series/Dm4kJ9Usx0I.jpg" alt="" width="640" height="360" loading="lazy"><span class="lp-yt-len">55 min</span></span><b>Wormhole vectors for search</b><span>Trey Grainger</span></a>
+<a class="lp-yt lp-yt--all" href="https://www.youtube.com/playlist?list=PLYqzmxXfTr4Q" target="_blank" rel="noopener"><span class="lp-yt-img"><span>All episodes<br>on YouTube ↗</span></span><b>The full series</b><span>New episodes as they air</span></a>
+</div>
+<dialog class="lp-yt-modal" aria-label="FDE Build Series episode"><button class="lp-yt-close" type="button" aria-label="Close">×</button><div class="lp-yt-frame"></div></dialog>
+</section>
+
 <section class="lp-section lp-faq" id="faq">
 <span class="lp-kicker">Questions</span>
 <h2 class="lp-h2">Before you <em>start</em></h2>
@@ -337,5 +354,5 @@ hide:
 <a class="lp-btn lp-btn--ghost" href="https://github.com/hamzafarooq/awesome-engineering-course">View on GitHub</a>
 </div>
 <p class="lp-small">Prefer to learn live? <a href="https://maven.com/boring-bot/ai-system-design" target="_blank" rel="noopener">Join Hamza's Forward Deployed Engineering Bootcamp ↗</a></p>
-<p class="lp-small">Preparing for interviews too? <a href="interview-prep.html">Optional interview prep</a>.</p>
+<p class="lp-small">Preparing for interviews too? <a href="https://fdebench.ai" target="_blank" rel="noopener">Practise on FDEBench ↗</a></p>
 </section>

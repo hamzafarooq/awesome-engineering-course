@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 
 {% block extrahead %}
+  {#- A page with `redirect:` in its front matter forwards there (old links to retired pages). -#}
+  {%- if page and page.meta and page.meta.redirect %}
+  <meta http-equiv="refresh" content="0; url={{ page.meta.redirect }}">
+  {%- endif %}
   {#- Link previews (LinkedIn, X, Slack, iMessage). Image URLs must be absolute, so they need site_url in mkdocs.yml. -#}
   {%- set title = (page.meta.title ~ " · " ~ config.site_name) if page and page.meta and page.meta.title and not page.is_homepage else config.site_name -%}
   {%- set description = (page.meta.description if page and page.meta and page.meta.description else config.site_description) -%}

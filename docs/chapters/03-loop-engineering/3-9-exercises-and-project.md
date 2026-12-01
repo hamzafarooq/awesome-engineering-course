@@ -39,7 +39,7 @@ Ticket T-06 asks to **hold a delivery**. Tick off each step as you go (saved in 
     **Stretch:** replace the claim patterns with a second model call. What does it catch, and what does it cost?
 
 ??? question "Interview practice (optional)"
-    Three questions with answers on the [Interview prep](../../interview-prep.md) page.
+    Practise interview questions on these ideas at [FDEBench](https://fdebench.ai).
 
 <div class="recap">
 <span class="recap-label">Recap</span>

@@ -53,7 +53,7 @@ Every page of the course website is a Markdown file in [`docs/`](docs/), and eve
 | 9. Evals for Agents | 🔒 locked |
 | 10. Observability & Tracing | 🔒 locked |
 | Capstone: Ship the Support Team | 🔒 locked |
-| Interview prep (optional) | [page](docs/interview-prep.md) |
+| Interview prep (optional) | [FDEBench](https://fdebench.ai) |
 
 ## Get started
 
