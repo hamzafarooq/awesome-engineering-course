@@ -325,12 +325,18 @@
   document.addEventListener('close', (e) => {
     const p = parts(e.target); if (!p) return;
     reset(p);
-    if (location.hash === '#film') history.replaceState(null, '', location.pathname + location.search);  // a reload shows the page, not the film again
+    if (wantsFilm()) {                       // a reload shows the page, not the film again
+      const q = new URLSearchParams(location.search); q.delete('film');
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+    }
   }, true);  // Esc, x, outside click
   // A shared link ending in #film (e.g. /awesome-engineering-course/#film) opens the page with the player
   // already up, paused on its play button: browsers block autoplay with sound, so one tap starts it.
+  // ?film does the same and is the one to put in emails: click trackers (Outlook Safe Links, newsletter
+  // tools) can drop the #part when they redirect, but they keep the query.
+  const wantsFilm = () => location.hash === '#film' || new URLSearchParams(location.search).has('film');
   const openFromHash = () => {
-    if (location.hash !== '#film') return;
+    if (!wantsFilm()) return;
     const dlg = document.querySelector('.lp-film-modal'), link = document.querySelector('.lp-film-link');
     if (!dlg || !dlg.showModal || !link || dlg.open) return;
     const v = dlg.querySelector('video');
@@ -340,4 +346,34 @@
   if (window.document$ && window.document$.subscribe) window.document$.subscribe(openFromHash);  // Material: every page load
   else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openFromHash);
   else openFromHash();
+  window.addEventListener('hashchange', openFromHash);   // link clicked into a tab already on the page: no reload
+})();
+
+// FDE Build Series tiles: play the episode in a pop-up. The iframe is made on open and removed on
+// close, so nothing loads from YouTube until a visitor asks for it and playback stops on close.
+// Capture-phase on the document, so it survives instant navigation. Modifier clicks still open YouTube.
+(function () {
+  if (window.__aecSeries) return; window.__aecSeries = true;
+  document.addEventListener('click', (e) => {
+    const t = e.target instanceof Element ? e.target : null; if (!t) return;
+    const tile = t.closest('a.lp-yt[data-yt]');
+    if (tile) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const dlg = document.querySelector('.lp-yt-modal'); if (!dlg || !dlg.showModal) return;
+      e.preventDefault(); e.stopPropagation();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(tile.dataset.yt)}?autoplay=1&rel=0`;
+      f.title = tile.querySelector('b') ? tile.querySelector('b').textContent : 'FDE Build Series';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      dlg.querySelector('.lp-yt-frame').replaceChildren(f);
+      dlg.showModal();
+      return;
+    }
+    const dlg = t.closest('.lp-yt-modal');
+    if (dlg && (t.closest('.lp-yt-close') || t === dlg)) dlg.close();
+  }, true);
+  document.addEventListener('close', (e) => {
+    if (e.target instanceof Element && e.target.matches('.lp-yt-modal')) e.target.querySelector('.lp-yt-frame').replaceChildren();
+  }, true);
 })();
