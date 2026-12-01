@@ -13,7 +13,7 @@ hide:
 <p class="lp-sub2">A hands-on course. Start with one model and one tool. Finish with a team of agents that is tested, traced and safe with real money.</p>
 <div class="lp-actions2">
 <a class="lp-btn2" href="chapters/01-foundations/index.html">Start the course</a>
-<a class="lp-film-link" href="#film" data-film="assets/video/course-film.mp4"><span class="lp-film-thumb"><img src="assets/video/course-film-thumb.jpg" alt="" width="480" height="270"><span class="lp-film-dot" aria-hidden="true"></span></span><span class="lp-film-text">Watch our<br>cinematic release<small>52 s · sound on</small></span></a>
+<a class="lp-film-link" href="#film" data-film="assets/video/course-film.mp4"><span class="lp-film-thumb"><img src="assets/video/course-film-thumb.jpg" alt="" width="480" height="270"><span class="lp-film-dot" aria-hidden="true"></span></span><span class="lp-film-text">Watch our<br>cinematic release<small>60 s · sound on</small></span></a>
 </div>
 <p class="lp-meta2">4 modules · 10 chapters · 8 projects · Python, no framework</p>
 </div>
