@@ -291,19 +291,36 @@
 
 // Cinematic release: the hero link opens a pop-up player, paused on the poster with a big play
 // button; it starts (with sound) only when that is pressed. Closing stops it and resets it.
+// Listeners sit on the document in the capture phase, so they work however the landing page arrived:
+// Material's instant navigation swaps page content without re-running this file, and its own link
+// handler would otherwise turn the click into a plain "#film" hash change.
 (function () {
-  const link = document.querySelector('.lp-film-link'), dlg = document.querySelector('.lp-film-modal');
-  if (!link || !dlg || !dlg.showModal) return;
-  const v = dlg.querySelector('video'), big = dlg.querySelector('.lp-film-bigplay');
-  const reset = () => { v.pause(); v.controls = false; dlg.classList.remove('is-playing'); try { v.currentTime = 0; } catch (e) {} };
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    if (!v.getAttribute('src')) { v.src = link.dataset.film; v.preload = 'metadata'; }
-    dlg.showModal();
-  });
-  big.addEventListener('click', () => { dlg.classList.add('is-playing'); v.controls = true; v.muted = false; v.play(); });
-  v.addEventListener('ended', reset);
-  dlg.querySelector('.lp-film-close').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // click outside the film
-  dlg.addEventListener('close', reset);                                          // Esc, x, outside click
+  if (window.__aecFilm) return;            // bind once, even if this file is loaded again
+  window.__aecFilm = true;
+  const parts = (el) => {
+    const dlg = el && el.closest('.lp-film-modal');
+    return dlg ? { dlg, v: dlg.querySelector('video') } : null;
+  };
+  const reset = ({ dlg, v }) => { v.pause(); v.controls = false; dlg.classList.remove('is-playing'); try { v.currentTime = 0; } catch (e) {} };
+  document.addEventListener('click', (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    const link = t.closest('.lp-film-link');
+    if (link) {
+      const dlg = document.querySelector('.lp-film-modal');
+      if (!dlg || !dlg.showModal) return;    // no dialog support: let the link do nothing harmful
+      e.preventDefault(); e.stopPropagation();
+      const v = dlg.querySelector('video');
+      if (!v.getAttribute('src')) { v.src = link.dataset.film; v.preload = 'metadata'; }
+      if (!dlg.open) dlg.showModal();
+      return;
+    }
+    const p = parts(t);
+    if (!p) return;
+    if (t.closest('.lp-film-bigplay')) { p.dlg.classList.add('is-playing'); p.v.controls = true; p.v.muted = false; p.v.play(); }
+    else if (t.closest('.lp-film-close') || t === p.dlg) p.dlg.close();     // x, or click outside the film
+  }, true);
+  // 'ended' and 'close' don't bubble, but capture-phase listeners on the document still see them.
+  document.addEventListener('ended', (e) => { const p = parts(e.target); if (p) reset(p); }, true);
+  document.addEventListener('close', (e) => { const p = parts(e.target); if (p) reset(p); }, true);  // Esc, x, outside click
 })();
