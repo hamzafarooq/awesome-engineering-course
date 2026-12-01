@@ -322,5 +322,22 @@
   }, true);
   // 'ended' and 'close' don't bubble, but capture-phase listeners on the document still see them.
   document.addEventListener('ended', (e) => { const p = parts(e.target); if (p) reset(p); }, true);
-  document.addEventListener('close', (e) => { const p = parts(e.target); if (p) reset(p); }, true);  // Esc, x, outside click
+  document.addEventListener('close', (e) => {
+    const p = parts(e.target); if (!p) return;
+    reset(p);
+    if (location.hash === '#film') history.replaceState(null, '', location.pathname + location.search);  // a reload shows the page, not the film again
+  }, true);  // Esc, x, outside click
+  // A shared link ending in #film (e.g. /awesome-engineering-course/#film) opens the page with the player
+  // already up, paused on its play button: browsers block autoplay with sound, so one tap starts it.
+  const openFromHash = () => {
+    if (location.hash !== '#film') return;
+    const dlg = document.querySelector('.lp-film-modal'), link = document.querySelector('.lp-film-link');
+    if (!dlg || !dlg.showModal || !link || dlg.open) return;
+    const v = dlg.querySelector('video');
+    if (!v.getAttribute('src')) { v.src = link.dataset.film; v.preload = 'metadata'; }
+    dlg.showModal();
+  };
+  if (window.document$ && window.document$.subscribe) window.document$.subscribe(openFromHash);  // Material: every page load
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openFromHash);
+  else openFromHash();
 })();

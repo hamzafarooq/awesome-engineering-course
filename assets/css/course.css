@@ -276,3 +276,6 @@ body, input { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 /* Chrome/Edge: drop the dark fade that rises over the picture, and draw the (white) controls dark on the light strip. */
 .md-typeset .video-block video:not(:fullscreen)::-webkit-media-controls-panel { background-image: none; background-color: transparent; }
 .md-typeset .video-block video:not(:fullscreen)::-webkit-media-controls-enclosure { filter: invert(1) hue-rotate(180deg); }
+
+/* footer: the cinematic release credit (licence asks for it on the site) */
+.md-copyright .aec-credit { display: inline-block; margin-top: .4rem; font-size: .62rem; opacity: .75; }
