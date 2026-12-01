@@ -234,6 +234,7 @@
         const m = (r + g + b) / 3, k = 1.35;
         rgb[i] = `rgb(${clamp(m + (r - m) * k)},${clamp(m + (g - m) * k)},${clamp(m + (b - m) * k)})`;
       }
+      kick();   // the ghost may have been asked to start before the colours arrived
     };
     const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
 
