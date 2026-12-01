@@ -18,7 +18,7 @@ hide:
 <p class="lp-meta2">4 modules · 10 chapters · 8 projects · Python, no framework</p>
 </div>
 <figure class="lp-hero2-art">
-<div class="lp-art-stack" data-halftone="assets/img/hero/agent-color.webp">
+<div class="lp-art-stack" data-halftone="assets/img/hero/agent-color.webp" data-auto>
 <img class="lp-art-ink" src="assets/img/hero/agent-halftone.webp" alt="A friendly retro robot, printed in black halftone dots" width="900" height="1097">
 </div>
 <figcaption class="lp-card2 lp-run">

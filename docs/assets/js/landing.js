@@ -215,7 +215,11 @@
     const canvas = el("canvas"); stack.append(canvas);
     const ctx = canvas.getContext("2d");
     const data = new Image(); data.src = stack.dataset.halftone;
-    let cols, rows, lum, rgb, pop, ptr = null, raf = 0;
+    // data-auto: when nobody is pointing at it, a ghost pointer drifts over the image on a slow loop,
+    // so the effect plays by itself (and on phones, which have no hover). A real pointer takes over.
+    const AUTO = "auto" in stack.dataset;
+    let cols, rows, lum, rgb, pop, ptr = null, raf = 0, ghost = null, onScreen = false, userUntil = 0;
+    const active = new Set();                    // cells still easing back: drawn even far from the pointer
 
     data.onload = () => {
       cols = Math.ceil(SRC_W / CELL); rows = Math.ceil((data.naturalHeight * SRC_W / data.naturalWidth) / CELL);
@@ -238,19 +242,37 @@
       canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    function frame() {
+    // The ghost's path: two slow, out-of-step sine waves per axis, kept over the robot's head and body.
+    function ghostAt(t) {
+      const w = stack.clientWidth, h = stack.clientHeight;
+      return { x: w * (0.5 + 0.27 * Math.sin(t * 0.42) + 0.07 * Math.sin(t * 1.27 + 0.6)),
+               y: h * (0.40 + 0.20 * Math.sin(t * 0.57 + 1.1) + 0.06 * Math.cos(t * 1.61)) };
+    }
+    function frame(now) {
       raf = 0;
       if (!lum || !document.body.contains(stack)) return;
       const w = stack.clientWidth, s = w / SRC_W, cell = CELL * s, reach = RADIUS;
+      const autoOn = AUTO && onScreen && !ptr && (now || performance.now()) > userUntil;
+      ghost = autoOn ? ghostAt((now || performance.now()) / 1000) : null;
+      const at = ptr || ghost;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Only the cells near the pointer, plus those still fading, need work.
+      const cand = new Set(active);
+      if (at) {
+        const x0 = Math.max(0, Math.floor((at.x - reach) / cell)), x1 = Math.min(cols - 1, Math.ceil((at.x + reach) / cell));
+        const y0 = Math.max(0, Math.floor((at.y - reach) / cell)), y1 = Math.min(rows - 1, Math.ceil((at.y + reach) / cell));
+        for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) cand.add(y * cols + x);
+      }
+      active.clear();
       let busy = false;
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const i = y * cols + x, cx = (x + 0.5) * cell, cy = (y + 0.5) * cell;
+      for (const i of cand) {
+        {
+          const x = i % cols, y = (i - x) / cols, cx = (x + 0.5) * cell, cy = (y + 0.5) * cell;
           let target = 0;
-          if (ptr) { const d = Math.hypot(cx - ptr.x, cy - ptr.y); if (d < reach) target = 1 - d / reach; }
+          if (at) { const d = Math.hypot(cx - at.x, cy - at.y); if (d < reach) target = 1 - d / reach; }
           pop[i] += (target - pop[i]) * 0.18;
           if (pop[i] < 0.02) { pop[i] = target > 0 ? pop[i] : 0; if (!target) continue; }
+          active.add(i);
           busy = busy || Math.abs(target - pop[i]) > 0.01 || pop[i] > 0.02;
           const f = pop[i] * pop[i] * (3 - 2 * pop[i]);              // smoothstep
           if (FLAT) {
@@ -267,11 +289,15 @@
         }
       }
       ctx.globalAlpha = 1;
-      if (busy || ptr) raf = requestAnimationFrame(frame);
+      if (busy || ptr || ghost || (AUTO && onScreen)) raf = requestAnimationFrame(frame);
     }
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
     stack.addEventListener("pointermove", e => { const r = stack.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; kick(); });
-    stack.addEventListener("pointerleave", () => { ptr = null; kick(); });
+    stack.addEventListener("pointerleave", () => { ptr = null; userUntil = performance.now() + 1200; kick(); });   // the ghost returns after a beat
+    if (AUTO && "IntersectionObserver" in window) {
+      // run the ghost only while the image is on screen
+      new IntersectionObserver(es => { onScreen = es.some(e => e.isIntersecting); if (onScreen) kick(); }).observe(stack);
+    }
     window.addEventListener("resize", () => { size(); kick(); });
     if (img.complete) size(); else img.addEventListener("load", size);
     size();
