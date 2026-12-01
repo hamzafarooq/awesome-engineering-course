@@ -12,7 +12,7 @@
         <meta name="author" content="Hamza Farooq">
       
       
-        <link rel="canonical" href="https://learn.fdebench.ai/chapters/03-loop-engineering/3-8-in-production.html">
+        <link rel="canonical" href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/03-loop-engineering/3-8-in-production.html">
       
       
         <link rel="prev" href="3-7-measure-it.html">
@@ -71,12 +71,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="3.8 In production · Awesome Agent Engineering Course">
   <meta name="twitter:description" content="Awesome Agent Engineering Course: ten concepts, from one agent to multi-agent systems. A free course by Hamza Farooq.">
-  <meta property="og:url" content="https://learn.fdebench.ai/chapters/03-loop-engineering/3-8-in-production.html">
-  <meta property="og:image" content="https://learn.fdebench.ai/assets/img/brand/social-card.png">
+  <meta property="og:url" content="https://hamzafarooq.github.io/awesome-engineering-course/chapters/03-loop-engineering/3-8-in-production.html">
+  <meta property="og:image" content="https://hamzafarooq.github.io/awesome-engineering-course/assets/img/brand/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Awesome Agent Engineering Course: build AI agents you can actually trust. By Hamza Farooq.">
-  <meta name="twitter:image" content="https://learn.fdebench.ai/assets/img/brand/social-card.png">
+  <meta name="twitter:image" content="https://hamzafarooq.github.io/awesome-engineering-course/assets/img/brand/social-card.png">
 
   </head>
   
@@ -196,6 +196,8 @@
 </a>
       </div>
     
+    
+      <a class="cta-pill" href="../../setup.html">Get started</a>
     
   </nav>
   
@@ -1509,22 +1511,13 @@
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Match each piece you built to the real system that does the same job.</p>
-<span class="outcome-meta">1 min clip · 2 min match</span>
+<span class="outcome-meta">1.5 min video · 2 min match</span>
 </div>
 
-<div class="clip" data-period="8" role="img" aria-label="Each piece you built maps to a production system: budgets to PreToolUse hooks, the evidence check to the Stop hook, keys to the payment provider, durable runs to a workflow engine.">
-<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="28" class="mono">what you built → where it lives</text>
-  <g class="pop" data-at="0.2"><rect x="40" y="50" width="200" height="34" rx="8" class="box"/><text x="56" y="72" class="mono-dark">Budget.blocks()</text></g>
-  <g class="pop" data-at="0.5"><rect x="40" y="94" width="200" height="34" rx="8" class="box"/><text x="56" y="116" class="mono-dark">evidence check</text></g>
-  <g class="pop" data-at="0.8"><rect x="40" y="138" width="200" height="34" rx="8" class="box"/><text x="56" y="160" class="mono-dark">refund_key()</text></g>
-  <g class="pop" data-at="1.1"><rect x="40" y="182" width="200" height="34" rx="8" class="box"/><text x="56" y="204" class="mono-dark">messages + receipts</text></g>
-  <path d="M240 67 L460 67 M240 111 L460 111 M240 155 L460 155 M240 199 L460 199" stroke="#111414" stroke-width="1.2" class="draw" data-at="1.8"/>
-  <g class="pop" data-at="2.6"><rect x="460" y="50" width="230" height="34" rx="8" fill="#E4F1EF"/><text x="476" y="72" class="mono-dark" style="fill:#165E68">PreToolUse hook</text></g>
-  <g class="pop" data-at="2.9"><rect x="460" y="94" width="230" height="34" rx="8" fill="#E4F1EF"/><text x="476" y="116" class="mono-dark" style="fill:#165E68">Stop hook</text></g>
-  <g class="pop" data-at="3.2"><rect x="460" y="138" width="230" height="34" rx="8" fill="#E4F1EF"/><text x="476" y="160" class="mono-dark" style="fill:#165E68">Idempotency-Key header</text></g>
-  <g class="pop" data-at="3.5"><rect x="460" y="182" width="230" height="34" rx="8" fill="#E4F1EF"/><text x="476" y="204" class="mono-dark" style="fill:#165E68">durable workflow state</text></g>
-</svg>
+<div class="video-block" id="watch">
+<video controls preload="metadata" poster="../../assets/video/clip-3-8-poster.jpg">
+  <source src="../../assets/video/clip-3-8.mp4" type="video/mp4">
+</video>
 </div>
 
 <div class="w" data-w="match-2-8"></div>
@@ -1535,7 +1528,7 @@
 <li><strong>Idempotency keys:</strong> payment providers like Stripe accept an <code>Idempotency-Key</code> header.</li>
 <li><strong>Model-call retries:</strong> the Anthropic SDK retries rate limits and server errors (<code>max_retries</code>). Tool writes are your job.</li>
 <li><strong>Claude Code hooks:</strong> <code>PreToolUse</code> can refuse a call; a <code>Stop</code> hook can send the agent back to work.</li>
-<li><strong>Evaluator pattern:</strong> see Anthropic's <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>. A model grader comes in <a href="../09-evals-for-agents.md">Chapter 9</a>.</li>
+<li><strong>Evaluator pattern:</strong> see Anthropic's <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>. A model grader comes in Chapter 9.</li>
 <li><strong>Crashes:</strong> workflow engines like Temporal save each step so a run resumes instead of repeating.</li>
 </ul>
 </details>
@@ -1662,6 +1655,8 @@
         <script src="../../assets/js/ch02-widgets.js"></script>
       
         <script src="../../assets/js/landing.js"></script>
+      
+        <script src="../../assets/js/progress.js"></script>
       
     
   </body>

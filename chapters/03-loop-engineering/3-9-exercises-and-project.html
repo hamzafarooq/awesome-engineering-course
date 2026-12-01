@@ -12,7 +12,7 @@
         <meta name="author" content="Hamza Farooq">
       
       
-        <link rel="canonical" href="https://learn.fdebench.ai/chapters/03-loop-engineering/3-9-exercises-and-project.html">
+        <link rel="canonical" href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/03-loop-engineering/3-9-exercises-and-project.html">
       
       
         <link rel="prev" href="3-8-in-production.html">
@@ -71,12 +71,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="3.9 Exercises and project · Awesome Agent Engineering Course">
   <meta name="twitter:description" content="Awesome Agent Engineering Course: ten concepts, from one agent to multi-agent systems. A free course by Hamza Farooq.">
-  <meta property="og:url" content="https://learn.fdebench.ai/chapters/03-loop-engineering/3-9-exercises-and-project.html">
-  <meta property="og:image" content="https://learn.fdebench.ai/assets/img/brand/social-card.png">
+  <meta property="og:url" content="https://hamzafarooq.github.io/awesome-engineering-course/chapters/03-loop-engineering/3-9-exercises-and-project.html">
+  <meta property="og:image" content="https://hamzafarooq.github.io/awesome-engineering-course/assets/img/brand/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Awesome Agent Engineering Course: build AI agents you can actually trust. By Hamza Farooq.">
-  <meta name="twitter:image" content="https://learn.fdebench.ai/assets/img/brand/social-card.png">
+  <meta name="twitter:image" content="https://hamzafarooq.github.io/awesome-engineering-course/assets/img/brand/social-card.png">
 
   </head>
   
@@ -196,6 +196,8 @@
 </a>
       </div>
     
+    
+      <a class="cta-pill" href="../../setup.html">Get started</a>
     
   </nav>
   
@@ -1509,7 +1511,7 @@
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Make a second action, holding a delivery, as safe as refunds, and prove it with numbers.</p>
-<span class="outcome-meta">1 min clip · 45 min project · chapter quiz (9 questions)</span>
+<span class="outcome-meta">short clip · 45 min project · chapter quiz (9 questions)</span>
 </div>
 
 <div class="clip" data-period="7" role="img" aria-label="A checklist ticks off: hold tool, budget rule, claim pattern, key decision, tests, eval cases, then PROJECT.md is pushed to GitHub.">
@@ -1524,7 +1526,7 @@
 </svg>
 </div>
 
-<p>Ticket T-06 asks to <strong>hold a delivery</strong>. Track your progress (saved in your browser):</p>
+<p>Ticket T-06 asks to <strong>hold a delivery</strong>. Tick off each step as you go (saved in your browser):</p>
 <div class="w" data-w="checklist-2-9"></div>
 
 <details class="info">
@@ -1532,8 +1534,8 @@
 <ul>
 <li><strong>Evidence check:</strong> delete the <code>follow_up</code> pattern and run <code>python run_evals.py --runs 3</code>. Which case shows it?</li>
 <li><strong>Rewrites:</strong> <code>MAX_REWRITES = 0</code>. How many more hand-offs?</li>
-<li><strong>Retries:</strong> <code>RETRY_DELAYS = ()</code>, run T-02 with <code>--fault timeout_after_commit</code>. Who cleans up?</li>
-<li><strong>The key:</strong> drop the ticket id from <code>refund_key()</code>. Which case breaks?</li>
+<li><strong>Retries:</strong> set <code>RETRY_DELAYS = ()</code> in <code>starter/agent.py</code>, then run <code>python starter/agent.py --ticket T-02 --fault timeout_after_commit</code>. Who cleans up?</li>
+<li><strong>The key:</strong> drop the ticket id from <code>refund_key()</code>. Which test fails, and why can't any eval case catch it?</li>
 <li><strong>Budgets:</strong> <code>MAX_COST_USD = 0.02</code>. Which cases hit it first?</li>
 </ul>
 </details>
@@ -1671,6 +1673,8 @@
         <script src="../../assets/js/ch02-widgets.js"></script>
       
         <script src="../../assets/js/landing.js"></script>
+      
+        <script src="../../assets/js/progress.js"></script>
       
     
   </body>

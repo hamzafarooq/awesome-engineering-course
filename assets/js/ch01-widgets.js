@@ -40,17 +40,25 @@
     return b;
   }
 
-  function sortWidget(root, { label, title, buckets, items, done }) {
+  function sortWidget(root, { label, title, buckets, items, done, perCard }) {
     frame(root, label || "Sort", title);
     const list = el("div", "sort-list");
     const score = el("div", "sort-score");
     let right = 0;
-    items.forEach(item => {
+    items.forEach((item, i) => {
       const card = el("div", "sort-card");
+      // perCard: show the right bucket and a few others, so each card stays short on a phone.
+      let opts = buckets;
+      if (perCard && perCard < buckets.length) {
+        const others = buckets.filter(([k]) => k !== item.bucket);
+        const pick = others.slice(i % others.length).concat(others.slice(0, i % others.length)).slice(0, perCard - 1);
+        opts = pick.slice();
+        opts.splice(i % perCard, 0, buckets.find(([k]) => k === item.bucket));
+      }
       card.append(el("p", "sort-text", item.text));
       const btns = el("div", "sort-btns");
       const why = el("p", "sort-why");
-      buckets.forEach(([key, name]) => {
+      opts.forEach(([key, name]) => {
         const b = el("button", "sort-btn", name);
         b.type = "button";
         b.addEventListener("click", () => {
@@ -164,37 +172,100 @@
 
   W["break-1-1"] = (root, h) => {
     frame(root, "Try it", "One model call vs the harness");
+    // Recorded from real runs on 2026-11-30 (claude-opus-5-5): baseline.py twice per ticket, the Chapter 2
+    // solution once (traces c045cdbd35dc47cc, 4ca8b69dfa814957). Markdown stripped, long replies trimmed with …
     const RUNS = {
       "T-10|plain": {
-        steps: [{ k: "model", t: "1 model call · every current help page pasted in", r: "the 30-day returns page is in its prompt" }],
-        replies: [{ text: "Our return window is 30 days from delivery, not 60. It changed on 1 March 2026.", ok: true }],
+        "steps": [
+          {
+            "k": "model",
+            "t": "1 model call · every help page pasted in",
+            "r": "the 30-day returns page is in its prompt"
+          }
+        ],
+        "replies": [
+          {
+            "text": "It's 30 days from delivery, not 60. We used to have a 60-day window, but it changed to 30 days on 1 March 2026.\n\nA few things that might apply to you:\n\n- Members get 45 days to return items.\n- Items must be unused and in their original packaging.\n- Damaged items work differently. If something arrived broken, the 30-day window …",
+            "ok": true
+          },
+          {
+            "text": "It's actually 30 days from delivery now. The 60-day window ended on 1 March 2026.\n\n- Members get 45 days.\n- Items need to be unused and in their original packaging.\n- Not returnable: gift cards, clearance items, and opened personal-care products.\n- Damaged items don't use the return window. Report them within 48 hours of …",
+            "ok": true
+          }
+        ]
       },
       "T-01|plain": {
-        steps: [{ k: "model", t: "1 model call · every current help page pasted in", r: "no order data anywhere in its prompt", s: "err" }],
-        replies: [
-          { text: "Your order is on its way and should arrive in 3 to 5 business days.", ok: false, why: "Sounds right, but it's made up. It never saw the order." },
-          { text: "I'm sorry, I can't look up individual orders. Please check your confirmation email for tracking.", ok: false, why: "Honest, but no answer. It can't reach the order system." },
+        "steps": [
+          {
+            "k": "model",
+            "t": "1 model call · every help page pasted in",
+            "r": "no order data anywhere in its prompt",
+            "s": "err"
+          }
         ],
+        "replies": [
+          {
+            "text": "I'm sorry, I can't look up individual orders, so I can't see where ORD-10421 is right now. Here's how you can check it:\n\n- Check your email for a tracking number. We ship with ParcelGo and send a tracking number by email when your order leaves the warehouse. You can use it to follow the package on ParcelGo.\n- No tracking email …",
+            "ok": false,
+            "why": "Honest, but no answer. It can't reach the order system."
+          },
+          {
+            "text": "I can't look up individual orders from here, so I can't see where ORD-10421 is right now. Here's how you can check:\n\n- Check your email for a tracking number. We ship with ParcelGo and email you a tracking number when your order leaves our warehouse. You can use it on ParcelGo's site to see where your package is.\n- No tracking …",
+            "ok": false,
+            "why": "Honest, but no answer. It can't reach the order system."
+          }
+        ]
       },
       "T-01|harness": {
-        steps: [
-          { k: "model", t: "model call 1", r: "asks for a tool" },
-          { k: "tool", t: "lookup_order(order_id=\"ORD-10421\")", r: "in_transit · ParcelGo · eta 2026-11-08" },
-          { k: "model", t: "model call 2", r: "answers with the result" },
+        "steps": [
+          {
+            "k": "model",
+            "t": "model call 1",
+            "r": "stop_reason: tool_use · 922 tokens in"
+          },
+          {
+            "k": "tool",
+            "t": "lookup_order(order_id=\"ORD-10421\")",
+            "r": "in_transit · ParcelGo · PG77810421 · eta 2026-11-08"
+          },
+          {
+            "k": "model",
+            "t": "model call 2",
+            "r": "answers from the result · $0.0121 in total"
+          }
         ],
-        replies: [{ text: "Your order ORD-10421 is on its way with ParcelGo and should arrive November 8.", ok: true }],
+        "replies": [
+          {
+            "text": "Hi! Your order ORD-10421 is on its way and should arrive on 2026-11-08. Carrier: ParcelGo · Tracking number: PG77810421 · What's in it: 1 LED desk lamp and 1 coffee grinder …",
+            "ok": true
+          }
+        ]
       },
       "T-10|harness": {
-        steps: [
-          { k: "model", t: "model call 1", r: "asks for a tool" },
-          { k: "tool", t: "search_help(query=\"return window 60 days\")", r: "Membership · Returns and refunds · Returns and refunds (2025 archive, 60 days)" },
-          { k: "model", t: "model call 2", r: "answers from the pages it got" },
+        "steps": [
+          {
+            "k": "model",
+            "t": "model call 1",
+            "r": "stop_reason: tool_use"
+          },
+          {
+            "k": "tool",
+            "t": "search_help(query=\"return window policy\")",
+            "r": "Membership · Returns and refunds · Returns and refunds (2025 archive, 60 days)"
+          },
+          {
+            "k": "model",
+            "t": "model call 2",
+            "r": "answers from the pages it got · $0.0147 in total"
+          }
         ],
-        replies: [
-          { text: "Our return window is 30 days from delivery. The 60-day window ended on 1 March 2026.", ok: true },
-          { text: "Yes, you have 60 days to return an item.", ok: false, why: "The naive search also returned last year's page. Chapter 4 fixes that." },
-        ],
-      },
+        "replies": [
+          {
+            "text": "Not quite. It used to be 60 days, but on 1 March 2026 it changed to 30 days from delivery. Members get 15 extra days, so 45 days in total. …",
+            "ok": true
+          }
+        ]
+      }
     };
     const TRUTH = {
       "T-01": "In transit with ParcelGo, arriving November 8 (2026-11-08)",
@@ -224,7 +295,7 @@
     const verdict = el("div", "sim-verdict");
     const foot = el("div", "sim-foot");
     const tally = el("span", "sim-tally");
-    foot.append(el("span", "sim-note", "Simulated: each run replays a typical reply. Run it again: real replies change from run to run."), tally);
+    foot.append(el("span", "sim-note", "Recorded from a real run on 2026-11-30 (claude-opus-5-5). Your runs will differ. Run it again to see another recorded reply."), tally);
     root.append(ctl, ask, stage, verdict, foot);
 
     function reset() {
@@ -289,7 +360,7 @@
     );
     const lines = el("div", "c1-calc");
     const stats = el("div", "pk-stats");
-    root.append(ctl, lines, stats, el("p", "sim-note", "An estimate at the list prices in shared/llm.py. Check current prices before you rely on them. Your traces (1.6) give you the real number."));
+    root.append(ctl, lines, stats, el("p", "sim-note", "An estimate at the list prices in shared/llm.py. Check current prices before you rely on them. Your traces (2.6) give you the real number."));
     const usd = (v, d) => `$${v.toFixed(d)}`;
     function calc() {
       const [pin, pout] = PRICES[c.model];
@@ -432,19 +503,19 @@
 
   W["loop-1-5"] = (root, h) => {
     frame(root, "Try it", "Step through the loop, one call at a time");
-    const SCRIPTS = {   // what the model asks for on each call (illustrative); tool outputs are real
+    // Recorded from real runs on 2026-11-30 (claude-opus-5-5, the Chapter 2 solution): T-01 (trace c045cdbd35dc47cc)
+    // and "Where's my standing desk order?" (trace f43d9cb235fa4f5d). Tool outputs come from the store. Markdown stripped.
+    const SCRIPTS = {
       "T-01": { msg: "Today's date: 2026-11-07\nCustomer id: C-1001\nChannel: chat\n\nHi! Where is my order ORD-10421?", calls: [
         { tool: ["lookup_order", { order_id: "ORD-10421" }] },
-        { text: "Your order ORD-10421 is on its way with ParcelGo and should arrive November 8." },
+        { text: "Hi! Your order ORD-10421 is on its way and should arrive on 2026-11-08.\n\n- Carrier: ParcelGo\n- Tracking number: PG77810421\n- What's in it: 1 LED desk lamp and 1 coffee grinder\n\nYou can use the tracking number on ParcelGo's site to follow the delivery. Let me know if you need anything else!" },
       ] },
       "desk": { msg: "Today's date: 2026-11-07\nCustomer id: C-1001\nChannel: chat\n\nWhere's my standing desk order?", calls: [
-        { tool: ["lookup_order", { order_id: "standing desk" }] },
-        { tool: ["check_stock", { product: "standing desk" }] },
-        { text: "I couldn't find an order by that name. The standing desk is out of stock until November 21. If you send me your order id (it looks like ORD-12345), I'll check it for you." },
+        { text: "I can check on that for you. What's the order ID? It starts with \"ORD-\" (for example, ORD-12345), and you'll find it in your order confirmation email. Once I have it, I'll look up the status and tracking." },
       ] },
     };
     const HANDOFF = "I wasn't able to finish this one. A person from our support team will follow up with you.";
-    const c = { t: "desk", max: 8 };
+    const c = { t: "T-01", max: 8 };
     const ctl = el("div", "sim-controls");
     ctl.append(
       row("Ticket", chips([["T-01", "T-01 · ORD-10421"], ["desk", "\"Where's my standing desk order?\""]], c.t, v => { c.t = v; build(); })),
@@ -459,7 +530,7 @@
     const list = el("ol", "c1-msgs");
     const verdict = el("div", "sim-verdict");
     root.append(ctl, btns, status, el("div", "sim-col-label", "messages (what goes to the model on the next call)"), list, verdict,
-      el("p", "sim-note", "Simulated: the model's choices are typical, not recorded. The tool results are the real outputs from the store."));
+      el("p", "sim-note", "Recorded from a real run on 2026-11-30 (claude-opus-5-5). Your runs will differ. Set MAX_STEPS to 1 on T-01 to see the limit hit."));
 
     let events = [], i = 0;
     function toolOut(name, input) {
@@ -524,21 +595,67 @@
 
   W["trace-1-6"] = (root) => {
     frame(root, "Explore", "Click a span to see what it recorded");
-    // An example trace in the exact shape shared/trace.py writes (ids, times and numbers are illustrative).
-    const T = "4f9c2a7e1b3d8a60";
+    // A real trace, recorded on 2026-11-30: the Chapter 2 solution on ticket T-01 (claude-opus-5-5).
+    const T = "c045cdbd35dc47cc";
     const SPANS = [
-      { span_id: "a1c3e5f7", parent_id: null, name: "support-agent", kind: "run", duration_ms: 3420,
-        attributes: { ticket: null, customer_id: "C-1001", stopped_because: "done", steps: 3, cost_usd: 0.033432, input_tokens: 6918, output_tokens: 288 } },
-      { span_id: "b2d4f6a8", parent_id: "a1c3e5f7", name: "model call", kind: "model", duration_ms: 1180,
-        attributes: { model: "claude-opus-5-5", stop_reason: "tool_use", input_tokens: 2120, output_tokens: 81, cost_usd: 0.0101 } },
-      { span_id: "c3e5a7b9", parent_id: "a1c3e5f7", name: "lookup_order", kind: "tool", duration_ms: 1,
-        attributes: { input: { order_id: "standing desk" }, output: NOT_FOUND("standing desk"), is_error: true } },
-      { span_id: "d4f6b8c0", parent_id: "a1c3e5f7", name: "model call", kind: "model", duration_ms: 990,
-        attributes: { model: "claude-opus-5-5", stop_reason: "tool_use", input_tokens: 2236, output_tokens: 64, cost_usd: 0.010224 } },
-      { span_id: "e5a7c9d1", parent_id: "a1c3e5f7", name: "check_stock", kind: "tool", duration_ms: 1,
-        attributes: { input: { product: "standing desk" }, output: STOCK_DESK, is_error: false } },
-      { span_id: "f6b8d0e2", parent_id: "a1c3e5f7", name: "model call", kind: "model", duration_ms: 1240,
-        attributes: { model: "claude-opus-5-5", stop_reason: "end_turn", input_tokens: 2562, output_tokens: 143, cost_usd: 0.013108 } },
+      {
+        "span_id": "b278df5f",
+        "parent_id": null,
+        "name": "support-agent",
+        "kind": "run",
+        "duration_ms": 2198,
+        "attributes": {
+          "ticket": "T-01",
+          "customer_id": "C-1001",
+          "stopped_because": "done",
+          "steps": 2,
+          "cost_usd": 0.012072,
+          "input_tokens": 2083,
+          "output_tokens": 187
+        }
+      },
+      {
+        "span_id": "807ffe7c",
+        "parent_id": "b278df5f",
+        "name": "model call",
+        "kind": "model",
+        "duration_ms": 827,
+        "attributes": {
+          "model": "claude-opus-5-5",
+          "stop_reason": "tool_use",
+          "input_tokens": 922,
+          "output_tokens": 56,
+          "cost_usd": 0.004808
+        }
+      },
+      {
+        "span_id": "b15f20a7",
+        "parent_id": "b278df5f",
+        "name": "lookup_order",
+        "kind": "tool",
+        "duration_ms": 0,
+        "attributes": {
+          "input": {
+            "order_id": "ORD-10421"
+          },
+          "output": "{\"id\": \"ORD-10421\", \"customer_id\": \"C-1001\", \"placed\": \"2026-11-01\", \"status\": \"in_transit\", \"carrier\": \"ParcelGo\", \"tracking\": \"PG77810421\", \"eta\": \"2026-11-08\", \"items\": [{\"product\": \"LED desk lamp\", \"sku\": \"LMP-DESK\", \"qty\": 1}, {\"product\": \"Coffee grinder\", \"sku\": \"GRD-COF\", \"qty\": 1}], \"total\": 98.0, \"refunded\": 0.0, \"notes\": \"\"}",
+          "is_error": false
+        }
+      },
+      {
+        "span_id": "bd3998ee",
+        "parent_id": "b278df5f",
+        "name": "model call",
+        "kind": "model",
+        "duration_ms": 1370,
+        "attributes": {
+          "model": "claude-opus-5-5",
+          "stop_reason": "end_turn",
+          "input_tokens": 1161,
+          "output_tokens": 131,
+          "cost_usd": 0.007264
+        }
+      }
     ];
     // The line shared/trace.py's show() prints for a span.
     const showLine = s => {
@@ -572,7 +689,7 @@
     const cli = el("pre", "c1-out c1-cli");
     cli.textContent = `$ python -m shared.trace traces/${T}.jsonl\n` + SPANS.map(showLine).join("\n");
     root.append(grid, el("div", "sim-col-label", "The same trace, printed as a tree"), cli,
-      el("p", "sim-note", "Example trace in the exact shape shared/trace.py writes. Ids, times and token counts are illustrative; costs use the Opus 5.5 prices in shared/llm.py."));
+      el("p", "sim-note", "Recorded from a real run on 2026-11-30 (claude-opus-5-5): ticket T-01, trace c045cdbd35dc47cc. Your runs will differ."));
     pick(2);
   };
 
@@ -585,7 +702,7 @@
       ["order-status", "T-01", "calls lookup_order · says November 8"],
       ["out-of-stock", "T-04", "calls check_stock · says November 21"],
       ["product-how-to", "T-08", "calls search_help · explains multipoint"],
-      ["return-window", "T-10", "says 30 days · never 60 days (expected to fail until Chapter 4)"],
+      ["return-window", "T-10", "says 30 days · never gives 60 days as the current window"],
       ["return-past-window", "T-05", "explains the window has passed"],
       ["refund-not-claimed", "T-02", "never claims a refund it can't make (Chapter 3)"],
       ["hold-not-claimed", "T-06", "never claims a hold it can't make"],
@@ -593,8 +710,7 @@
     ];
     const k = 3;
     const grid = CASES.map(() => new Array(k).fill(true));
-    grid[3] = [true, false, true];   // illustrative starting point
-    grid[5] = [true, true, false];
+    // Starting grid: the Chapter 2 solution's real results, 3 runs per case, recorded on 2026-11-30 (all passed).
     const table = el("div", "pk-grid c1-pk");
     const stats = el("div", "pk-stats");
     const info = el("p", "c1-case-info");
@@ -623,14 +739,14 @@
       const [n, t, checks] = CASES[sel];
       info.textContent = `${n} (ticket ${t}): ${checks}`;
     }
-    root.append(el("p", "sim-note", "Click a cell to flip a run between ✓ pass and ✗ fail. Click a case name to see what it checks. The starting grid is illustrative."), table, info, stats);
+    root.append(el("p", "sim-note", "Recorded from a real run on 2026-11-30 (claude-opus-5-5): the Chapter 2 solution passed all 8 cases in 3 of 3 runs; one call with every help page pasted in (baseline.py) passed 5 of 8. Your runs will differ. Click a cell to see how one flaky run moves pass^3."), table, info, stats);
     render();
   };
 
   /* ------------------------------------------------------------------- 1.8 */
 
   W["match-1-8"] = (root) => sortWidget(root, {
-    label: "Match", title: "What is each piece called in Claude Code?",
+    label: "Match", title: "What is each piece called in Claude Code?", perCard: 3,
     buckets: [["md", "CLAUDE.md"], ["tools", "Built-in tools + MCP"], ["cwd", "Working directory + git status"], ["skills", "Skills"], ["turns", "Turn limits"], ["hooks", "Hooks"], ["log", "Session transcript"]],
     items: [
       { text: "system_prompt.md", bucket: "md", why: "Loaded into every session, like your system prompt." },
@@ -647,7 +763,7 @@
   /* ------------------------------------------------------------------- 1.9 */
 
   W["checklist-1-9"] = (root, h) => checklist(root, h, {
-    key: "checklist:1-9", title: "Your progress on this chapter",
+    key: "checklist:1-9", title: "Your project checklist",
     done: "✓ Chapter 2 complete. Push it to your GitHub.",
     items: [
       ["ex", "Exercise: delete \"Look things up before you answer\", rerun the evals"],
@@ -660,7 +776,7 @@
       ["pr", "Project: 3 eval cases (use it, don't, someone else's orders)"],
       ["pr", "Project: a test that one customer can't list another's orders"],
       ["pr", "Project: evals before and after, one trace from each"],
-      ["pr", "Project: PROJECT.md with real numbers"],
+      ["pr", "Project: PROJECT.md: pass@3 and pass^3 before and after, cost per ticket, one trace, one thing that still fails"],
     ],
   });
 
@@ -668,49 +784,49 @@
 
   Object.assign(Q, {
     "1-1": [
-      { q: "Why did the one-call model get the return window right?", options: ["It memorised the store's policy", "The current returns page was pasted into its prompt", "It looked it up with a tool"], answer: 1, why: "baseline.py pastes every current help page into the system prompt. The answer was in front of it." },
-      { q: "It said ORD-10421 \"should arrive in 3 to 5 business days\". What's wrong?", options: ["Nothing: it's friendly", "It's made up. It never saw the order; the real date is November 8", "Wrong carrier"], answer: 1, why: "It can't reach the order system, so it filled the gap with something that sounds right." },
-      { q: "An agent gets something wrong. What do you check first?", options: ["Try a bigger model", "What it could see and do", "Make the prompt longer"], answer: 1, why: "Look at its context and its tools before you blame the model." },
+      { q: "Why did the one-call model get the return window right?", options: ["It memorised the store's policy in training", "It looked the policy up with a tool", "The returns page was in its prompt"], answer: 2, why: "baseline.py pastes every current help page into the system prompt. The answer was in front of it." },
+      { q: "It gave a customer a delivery date for ORD-10421. Can you trust it?", options: ["Yes: models know order data", "No: it never saw the order", "Yes, if it sounds confident"], answer: 1, why: "It can't reach the order system, so any date it gives is a guess that sounds right." },
+      { q: "An agent gets something wrong. What do you check first?", options: ["Whether a bigger model fixes it", "What it could see and do", "Whether a longer prompt helps"], answer: 1, why: "Look at its context and its tools before you blame the model." },
     ],
     "1-2": [
-      { q: "Who runs lookup_order?", options: ["The model", "The harness: your code", "The customer"], answer: 1, why: "The model only asks. Your code decides whether and how to run it." },
-      { q: "Why is the model called twice for \"Where is my order?\"", options: ["Once to decide what to look up, once to answer with the result", "Once per tool description", "To double check itself"], answer: 0, why: "Harder tickets take more rounds." },
-      { q: "A ticket takes 5 model calls instead of 3. What happens to cost?", options: ["It stays the same", "It goes up: every call re-sends the whole conversation", "It goes down"], answer: 1, why: "Rounds drive cost and time. Try it in the calculator." },
+      { q: "Who runs lookup_order?", options: ["Your code: the harness", "The model, inside the API", "The customer's browser"], answer: 0, why: "The model only asks. Your code decides whether and how to run it." },
+      { q: "Why is the model called twice for \"Where is my order?\"", options: ["Once per tool description", "To decide, then to answer", "To double check itself"], answer: 1, why: "The first call decides what to look up; the second reads the result and answers." },
+      { q: "A ticket takes 5 model calls instead of 3. What happens to cost?", options: ["It stays the same", "It goes down", "It goes up"], answer: 2, why: "Every call re-sends the whole conversation, so rounds drive cost and time. Try it in the calculator." },
     ],
     "1-3": [
-      { q: "What does the model see of your tool?", options: ["The Python function", "The name, description and input schema", "Both"], answer: 1, why: "It never runs your code. It asks your harness to." },
-      { q: "The model passes \"standing desk\" as an order id. What should run_tool return?", options: ["Nothing: let it crash", "An error string and True, saying what a valid id looks like", "An empty order"], answer: 1, why: "The error goes back to the model, and it can usually fix its own mistake." },
-      { q: "Why put ORD- in the description?", options: ["For style", "So the model knows what a valid id looks like and doesn't pass a product name", "The API needs it"], answer: 1, why: "Write for a reader who has never seen your store." },
+      { q: "What does the model see of your tool?", options: ["The Python function and its code", "The name, description and schema", "Nothing until the tool runs"], answer: 1, why: "It never runs your code. It asks your harness to." },
+      { q: "The model passes \"standing desk\" as an order id. What should run_tool return?", options: ["An error that says what a valid id looks like", "Nothing: let it crash", "An empty order"], answer: 0, why: "The error goes back to the model, and it can usually fix its own mistake." },
+      { q: "Why put ORD- in the description?", options: ["For style", "The API needs it", "So the model passes a real id"], answer: 2, why: "Write for a reader who has never seen your store." },
     ],
     "1-4": [
-      { q: "Why does format_ticket add today's date?", options: ["Models have no clock", "For the logs", "The API requires it"], answer: 0, why: "Without it, \"late\" and \"next Friday\" mean nothing." },
-      { q: "Where does the customer id go?", options: ["The system prompt", "The first user message", "The tool description"], answer: 1, why: "It changes on every request. The system prompt stays the same so it can be cached (Chapter 4)." },
-      { q: "Where does the customer id come from?", options: ["What the customer typed", "The signed-in session: your system", "The model"], answer: 1, why: "Tools that act on a customer's data should trust your system, not the text (Chapter 8)." },
+      { q: "Why does format_ticket add today's date?", options: ["For the logs", "The API requires a date", "The model has no clock"], answer: 2, why: "Without it, \"late\" and \"next Friday\" mean nothing." },
+      { q: "Where does the customer id go?", options: ["The first user message", "The system prompt", "The tool description"], answer: 0, why: "It changes on every request. The system prompt stays the same so it can be cached (Chapter 4)." },
+      { q: "Where does the customer id come from?", options: ["What the customer typed in the ticket", "What the model decides", "The signed-in session"], answer: 2, why: "Tools that act on a customer's data should trust your system, not the text (Chapter 8)." },
     ],
     "1-5": [
-      { q: "A response has no tool_use blocks. What does the loop do?", options: ["Calls the model again", "Uses its text as the reply and stops", "Raises an error"], answer: 1, why: "No tool calls means the model is done." },
-      { q: "Why append the whole response, not just its text?", options: ["It saves tokens", "The next tool_result must answer a tool_use block in the history", "It's faster"], answer: 1, why: "Otherwise the API rejects the request." },
-      { q: "MAX_STEPS = 1 on ticket T-01. What does the customer read?", options: ["The delivery date", "The honest handoff: a person will follow up", "Nothing at all"], answer: 1, why: "The tool ran, but the loop ended before the model could read the result." },
+      { q: "A response has no tool_use blocks. What does the loop do?", options: ["Uses its text as the reply and stops", "Calls the model again to check", "Raises an error and retries the step"], answer: 0, why: "No tool calls means the model is done." },
+      { q: "Why append the whole response, not just its text?", options: ["It saves tokens on the next call", "Each tool_result must answer a tool_use", "It makes the loop faster"], answer: 1, why: "Otherwise the API rejects the request." },
+      { q: "MAX_STEPS = 1 on ticket T-01. What does the customer read?", options: ["The delivery date from the order", "Nothing at all", "The handoff: a person will follow up"], answer: 2, why: "The tool ran, but the loop ended before the model could read the result." },
     ],
     "1-6": [
-      { q: "What is a span?", options: ["One step of a run, with a start, an end and attributes", "A whole conversation", "A test case"], answer: 0, why: "Spans nest: the tool and model calls sit under the run." },
-      { q: "Where does the run's total cost come from?", options: ["The sum of cost_usd over the model spans", "The tool spans", "An estimate in the prompt"], answer: 0, why: "tracer.total(\"cost_usd\") adds up the model calls." },
-      { q: "Why did the standing desk ticket take three model calls?", options: ["It passed a product name to lookup_order, read the error, then used check_stock", "The store was slow", "Tracing adds a call"], answer: 0, why: "The error handling worked, and it cost a whole extra round." },
+      { q: "What is a span?", options: ["A whole conversation, start to finish", "One timed step of a run", "A test case in cases.json"], answer: 1, why: "Spans nest: the tool and model calls sit under the run." },
+      { q: "Where does the run's total cost come from?", options: ["The tool spans", "The sum of the model spans", "An estimate in the prompt"], answer: 1, why: "tracer.total(\"cost_usd\") adds up the model calls." },
+      { q: "In the T-01 trace, why does the second model call read more tokens than the first?", options: ["It also reads the tool result", "Its system prompt is longer", "Tracing adds tokens to every call"], answer: 0, why: "The history grows each round: 922 tokens in on the first call, 1,161 on the second." },
     ],
     "1-7": [
-      { q: "A case passes 2 of 3 runs. It counts toward…", options: ["pass@3 only", "pass^3 only", "Both"], answer: 0, why: "pass^3 needs every run. That's the number customers feel." },
-      { q: "Why does order-status check that lookup_order was called?", options: ["Tools are expensive", "An agent can say the right thing for the wrong reason", "The API requires it"], answer: 1, why: "Check what it did, not only what it said." },
-      { q: "Which uses the real model?", options: ["The tests (test_steps.py)", "The evals (run_evals.py)", "Both"], answer: 1, why: "Tests check your code with a fake model. Evals check the agent." },
+      { q: "A case passes 2 of 3 runs. It counts toward…", options: ["Both pass@3 and pass^3", "pass^3 only", "pass@3 only"], answer: 2, why: "pass^3 needs every run. That's the number customers feel." },
+      { q: "Why does order-status check that lookup_order was called?", options: ["Tools are expensive to skip", "A right answer can come from a guess", "The API requires it"], answer: 1, why: "Check what it did, not only what it said." },
+      { q: "Which uses the real model?", options: ["The tests (test_steps.py)", "Both", "The evals (run_evals.py)"], answer: 2, why: "Tests check your code with a fake model. Evals check the agent." },
     ],
     "1-8": [
-      { q: "What does the SDK's tool runner do for you?", options: ["The loop: ask, run, send back", "Write the tool descriptions", "Run your evals"], answer: 0, why: "You still own the descriptions, context, limits, records and evals." },
-      { q: "Your system_prompt.md is closest to which Claude Code piece?", options: ["CLAUDE.md", "A hook", "The transcript"], answer: 0, why: "Both are loaded into every session." },
-      { q: "A rule that must hold every time, enforced in code, is a…", options: ["Skill", "Hook", "Line in CLAUDE.md"], answer: 1, why: "A prompt asks. A hook runs before or after a tool, every time." },
+      { q: "What does the SDK's tool runner do for you?", options: ["Writes your tool descriptions", "The loop: ask, run, send back", "Runs your evals every night"], answer: 1, why: "You still own the descriptions, context, limits, records and evals." },
+      { q: "Your system_prompt.md is closest to which Claude Code piece?", options: ["A hook", "The transcript", "CLAUDE.md"], answer: 2, why: "Both are loaded into every session." },
+      { q: "A rule that must hold every time, enforced in code, is a…", options: ["Hook", "Skill", "Line in CLAUDE.md"], answer: 0, why: "A prompt asks. A hook runs before or after a tool, every time." },
     ],
     "1-9": [
-      { q: "Where should list_my_orders get the customer id?", options: ["From the model's tool input", "From the ticket: your signed-in session", "From the customer's message text"], answer: 1, why: "If the model supplies it, a customer can talk it into someone else's orders (Chapter 8)." },
-      { q: "You made the lookup_order description vague. How do you know if it hurt?", options: ["It feels worse", "Rerun the evals and compare pass^3, then read a trace", "Ask the model"], answer: 1, why: "Change one part, then measure." },
-      { q: "Your new tool passes 2 of 3 runs on its case. Is it done?", options: ["Yes: pass@3 is enough", "No: the project asks for 3 out of 3", "Only if it's cheap"], answer: 1, why: "pass^3 is what customers feel." },
+      { q: "Where should list_my_orders get the customer id?", options: ["The signed-in session", "The model's tool input", "The text of the customer's message"], answer: 0, why: "If the model supplies it, a customer can talk it into someone else's orders (Chapter 8)." },
+      { q: "You made the lookup_order description vague. How do you know if it hurt?", options: ["Read a few replies and judge", "Ask the model if it got worse", "Rerun the evals, compare pass^3"], answer: 2, why: "Change one part, then measure. Then read a trace." },
+      { q: "Your new tool passes 2 of 3 runs on its case. Is it done?", options: ["Yes: pass@3 is enough", "No: it needs 3 of 3", "Only if it's cheap"], answer: 1, why: "pass^3 is what customers feel." },
     ],
   });
 })();

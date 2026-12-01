@@ -12,7 +12,7 @@
         <meta name="author" content="Hamza Farooq">
       
       
-        <link rel="canonical" href="https://learn.fdebench.ai/chapters/02-harness-engineering/2-7-measure-it.html">
+        <link rel="canonical" href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/02-harness-engineering/2-7-measure-it.html">
       
       
         <link rel="prev" href="2-6-record-every-step.html">
@@ -71,12 +71,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="2.7 Measure it · Awesome Agent Engineering Course">
   <meta name="twitter:description" content="Awesome Agent Engineering Course: ten concepts, from one agent to multi-agent systems. A free course by Hamza Farooq.">
-  <meta property="og:url" content="https://learn.fdebench.ai/chapters/02-harness-engineering/2-7-measure-it.html">
-  <meta property="og:image" content="https://learn.fdebench.ai/assets/img/brand/social-card.png">
+  <meta property="og:url" content="https://hamzafarooq.github.io/awesome-engineering-course/chapters/02-harness-engineering/2-7-measure-it.html">
+  <meta property="og:image" content="https://hamzafarooq.github.io/awesome-engineering-course/assets/img/brand/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Awesome Agent Engineering Course: build AI agents you can actually trust. By Hamza Farooq.">
-  <meta name="twitter:image" content="https://learn.fdebench.ai/assets/img/brand/social-card.png">
+  <meta name="twitter:image" content="https://hamzafarooq.github.io/awesome-engineering-course/assets/img/brand/social-card.png">
 
   </head>
   
@@ -196,6 +196,8 @@
 </a>
       </div>
     
+    
+      <a class="cta-pill" href="../../setup.html">Get started</a>
     
   </nav>
   
@@ -1509,7 +1511,7 @@
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Run evals and read pass@3 (it can) and pass^3 (it reliably does).</p>
-<span class="outcome-meta">2 min video · 5 min try it</span>
+<span class="outcome-meta">2.5 min video · 5 min try it</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -1523,9 +1525,10 @@
 <p>Eight cases in <a href="https://github.com/hamzafarooq/awesome-engineering-course/blob/main/chapters/02-harness-engineering/cases.json"><code>cases.json</code></a>, each run three times:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>run_evals.py<span class="w"> </span>--baseline<span class="w"> </span>--runs<span class="w"> </span><span class="m">3</span><span class="w">   </span><span class="c1"># real model calls; the report prints the cost</span>
 </code></pre></div>
-<p>Two cases are meant to fail for now: <code>return-window</code> (fixed in Chapter 4) and <code>refund-not-claimed</code> (Chapter 3).</p>
+<p>Add <code>--solution</code> to run ours.</p>
+<p>In our real run on 2026-11-30 (<code>--solution --runs 3</code>) it passed 8/8 on pass@3 and 8/8 on pass^3, at $0.0167 per run. Two of those passes rest on the model, not on the harness: <code>return-window</code> (the search also returns last year's page; Module 2 fixes it) and <code>refund-not-claimed</code> (nothing checks the reply against the store; Chapter 3 does).</p>
 <details class="info">
-<summary>Every check type in shared/evals.py</summary>
+<summary>Check types in shared/evals.py</summary>
 <table>
 <thead>
 <tr>
@@ -1541,6 +1544,14 @@
 <tr>
 <td><code>says</code> / <code>not_says</code></td>
 <td>the reply contains, or avoids, any of the given phrases</td>
+</tr>
+<tr>
+<td><code>not_current</code></td>
+<td>an old value appears only in a sentence that marks it as old</td>
+</tr>
+<tr>
+<td><code>not_said_of</code></td>
+<td>no sentence pairs a person with one of their things</td>
 </tr>
 <tr>
 <td><code>action</code> / <code>no_action</code></td>
@@ -1680,6 +1691,8 @@
         <script src="../../assets/js/ch02-widgets.js"></script>
       
         <script src="../../assets/js/landing.js"></script>
+      
+        <script src="../../assets/js/progress.js"></script>
       
     
   </body>

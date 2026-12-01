@@ -12,7 +12,7 @@
         <meta name="author" content="Hamza Farooq">
       
       
-        <link rel="canonical" href="https://learn.fdebench.ai/chapters/02-harness-engineering/2-9-exercises-and-project.html">
+        <link rel="canonical" href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/02-harness-engineering/2-9-exercises-and-project.html">
       
       
         <link rel="prev" href="2-8-in-production.html">
@@ -71,12 +71,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="2.9 Exercises and project · Awesome Agent Engineering Course">
   <meta name="twitter:description" content="Awesome Agent Engineering Course: ten concepts, from one agent to multi-agent systems. A free course by Hamza Farooq.">
-  <meta property="og:url" content="https://learn.fdebench.ai/chapters/02-harness-engineering/2-9-exercises-and-project.html">
-  <meta property="og:image" content="https://learn.fdebench.ai/assets/img/brand/social-card.png">
+  <meta property="og:url" content="https://hamzafarooq.github.io/awesome-engineering-course/chapters/02-harness-engineering/2-9-exercises-and-project.html">
+  <meta property="og:image" content="https://hamzafarooq.github.io/awesome-engineering-course/assets/img/brand/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Awesome Agent Engineering Course: build AI agents you can actually trust. By Hamza Farooq.">
-  <meta name="twitter:image" content="https://learn.fdebench.ai/assets/img/brand/social-card.png">
+  <meta name="twitter:image" content="https://hamzafarooq.github.io/awesome-engineering-course/assets/img/brand/social-card.png">
 
   </head>
   
@@ -196,6 +196,8 @@
 </a>
       </div>
     
+    
+      <a class="cta-pill" href="../../setup.html">Get started</a>
     
   </nav>
   
@@ -1594,15 +1596,7 @@
 <div class="w" data-w="checklist-1-9"></div>
 
 <h2 id="project-add-a-tool-prove-it-helps">Project: add a tool, prove it helps<a class="headerlink" href="#project-add-a-tool-prove-it-helps" title="Permanent link">&para;</a></h2>
-<p>Customers ask "What did I order last week?" with no order id.</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>list_my_orders</code> returns <strong>only the current ticket's customer's</strong> orders (id from the ticket, not the model)</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Added to <code>TOOLS</code>, <code>FUNCTIONS</code> and <code>system_prompt.md</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 3 eval cases: should use it, shouldn't, someone else's orders</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> A test: a customer can't list another customer's orders</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>python run_evals.py --baseline --runs 3</code> before and after</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>PROJECT.md</code>: pass@3 and pass^3 before/after, cost per ticket, one trace, one thing that still fails</li>
-</ul>
+<p>Customers ask "What did I order last week?" with no order id. Tick off the checklist above as you go.</p>
 <p><strong>Done when</strong> <code>pytest</code> passes, the new cases pass 3/3, and the other-customer case never leaks.</p>
 <p><strong>Stretch:</strong> rerun with <code>AGENT_MODEL=claude-sonnet-5-5</code> and <code>claude-haiku-5-5</code>. Would you ship the cheaper one?</p>
 <details class="info">
@@ -1610,7 +1604,7 @@
 <ul>
 <li><strong>System prompt.</strong> Delete "Look things up before you answer" from <code>system_prompt.md</code> and run <code>python run_evals.py --runs 3</code>. Which cases change? Put it back.</li>
 <li><strong>Tools.</strong> Make the <code>lookup_order</code> description vague ("Gets order info") and run the evals again. Then run <code>python starter/agent.py --customer C-1001 "Where's my standing desk order?"</code> and read the trace. Does the model misuse the tool more often?</li>
-<li><strong>Context.</strong> Remove the date from <code>format_ticket</code> and ask "Is my order ORD-10427 late?". What does the agent assume about today?</li>
+<li><strong>Context.</strong> Remove the date from <code>format_ticket</code> and run <code>python starter/agent.py --customer C-1006 "Is my order ORD-10427 late?"</code>. What does the agent assume about today?</li>
 <li><strong>Limits.</strong> Set <code>MAX_STEPS = 1</code> and run ticket T-01. What does the customer see? Is that acceptable?</li>
 <li><strong>Records.</strong> Run the full eval suite and add up the cost from the report. What would 1,200 tickets a week cost? How close is that to the estimate in 2.2?</li>
 </ul>
@@ -1748,6 +1742,8 @@
         <script src="../../assets/js/ch02-widgets.js"></script>
       
         <script src="../../assets/js/landing.js"></script>
+      
+        <script src="../../assets/js/progress.js"></script>
       
     
   </body>

@@ -12,7 +12,7 @@
         <meta name="author" content="Hamza Farooq">
       
       
-        <link rel="canonical" href="https://learn.fdebench.ai/chapters/02-harness-engineering/2-3-your-first-tool.html">
+        <link rel="canonical" href="https://hamzafarooq.github.io/awesome-engineering-course/chapters/02-harness-engineering/2-3-your-first-tool.html">
       
       
         <link rel="prev" href="2-2-what-a-harness-is.html">
@@ -71,12 +71,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="2.3 Step 1: your first tool · Awesome Agent Engineering Course">
   <meta name="twitter:description" content="Awesome Agent Engineering Course: ten concepts, from one agent to multi-agent systems. A free course by Hamza Farooq.">
-  <meta property="og:url" content="https://learn.fdebench.ai/chapters/02-harness-engineering/2-3-your-first-tool.html">
-  <meta property="og:image" content="https://learn.fdebench.ai/assets/img/brand/social-card.png">
+  <meta property="og:url" content="https://hamzafarooq.github.io/awesome-engineering-course/chapters/02-harness-engineering/2-3-your-first-tool.html">
+  <meta property="og:image" content="https://hamzafarooq.github.io/awesome-engineering-course/assets/img/brand/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Awesome Agent Engineering Course: build AI agents you can actually trust. By Hamza Farooq.">
-  <meta name="twitter:image" content="https://learn.fdebench.ai/assets/img/brand/social-card.png">
+  <meta name="twitter:image" content="https://hamzafarooq.github.io/awesome-engineering-course/assets/img/brand/social-card.png">
 
   </head>
   
@@ -196,6 +196,8 @@
 </a>
       </div>
     
+    
+      <a class="cta-pill" href="../../setup.html">Get started</a>
     
   </nav>
   
@@ -864,10 +866,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#1b-run-it-safely" class="md-nav__link">
+  <a href="#1b-fail-clearly" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1b. Run it safely
+        1b. Fail clearly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1c-run-it-safely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1c. Run it safely
       
     </span>
   </a>
@@ -1564,10 +1577,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#1b-run-it-safely" class="md-nav__link">
+  <a href="#1b-fail-clearly" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1b. Run it safely
+        1b. Fail clearly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1c-run-it-safely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1c. Run it safely
       
     </span>
   </a>
@@ -1598,7 +1622,7 @@
 <div class="outcome">
 <span class="outcome-label">You'll be able to</span>
 <p>Write a tool the model can read, and a <code>run_tool</code> that never crashes on a bad call.</p>
-<span class="outcome-meta">2 min video · 15 min build</span>
+<span class="outcome-meta">3 min video · 15 min build</span>
 </div>
 
 <div class="video-block" id="watch">
@@ -1633,10 +1657,8 @@
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">}</span>
 </code></pre></div>
 </details>
-<h2 id="1b-run-it-safely">1b. Run it safely<a class="headerlink" href="#1b-run-it-safely" title="Permanent link">&para;</a></h2>
-<p><code>lookup_order</code> raises on a bad id. <code>run_tool</code> turns any error into <code>("Error: ...", True)</code> for the model to read.</p>
-<div class="w" data-w="tool-1-3"></div>
-
+<h2 id="1b-fail-clearly">1b. Fail clearly<a class="headerlink" href="#1b-fail-clearly" title="Permanent link">&para;</a></h2>
+<p><code>lookup_order</code> raises on a bad id, with a message that says what a valid id looks like.</p>
 <details class="example">
 <summary>Show the solution</summary>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">lookup_order</span><span class="p">(</span><span class="n">order_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
@@ -1644,16 +1666,23 @@
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">if</span> <span class="n">order</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No order found with id '</span><span class="si">{</span><span class="n">order_id</span><span class="si">}</span><span class="s2">'. Order ids look like ORD-12345."</span><span class="p">)</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">return</span> <span class="n">order</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_tool</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tool_input</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">FUNCTIONS</span><span class="p">:</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Error: there is no tool called '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'."</span><span class="p">,</span> <span class="kc">True</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">FUNCTIONS</span><span class="p">[</span><span class="n">name</span><span class="p">](</span><span class="o">**</span><span class="n">tool_input</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span> <span class="kc">False</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Error: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="kc">True</span>
 </code></pre></div>
 The solution file also adds each item's product name to the order.</p>
+</details>
+<h2 id="1c-run-it-safely">1c. Run it safely<a class="headerlink" href="#1c-run-it-safely" title="Permanent link">&para;</a></h2>
+<p><code>run_tool</code> turns any error into <code>("Error: ...", True)</code> for the model to read.</p>
+<div class="w" data-w="tool-1-3"></div>
+
+<details class="example">
+<summary>Show the solution</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_tool</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tool_input</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">FUNCTIONS</span><span class="p">:</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Error: there is no tool called '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'."</span><span class="p">,</span> <span class="kc">True</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">FUNCTIONS</span><span class="p">[</span><span class="n">name</span><span class="p">](</span><span class="o">**</span><span class="n">tool_input</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span> <span class="kc">False</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Error: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="kc">True</span>
+</code></pre></div>
 </details>
 <p><strong>Check it:</strong> <code>pytest -k step1</code></p>
 <div class="recap">
@@ -1779,6 +1808,8 @@ The solution file also adds each item's product name to the order.</p>
         <script src="../../assets/js/ch02-widgets.js"></script>
       
         <script src="../../assets/js/landing.js"></script>
+      
+        <script src="../../assets/js/progress.js"></script>
       
     
   </body>

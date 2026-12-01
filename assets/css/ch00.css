@@ -6,7 +6,7 @@
 .c0-actions .sim-run { margin-top: 0; }
 .w .sim-run:disabled, .w .sim-chip:disabled { opacity: .45; cursor: default; transform: none; }
 
-/* 0.1 next-word toy */
+/* 1.1 next-word toy */
 .c0-text { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; font-size: .95rem; line-height: 1.9; min-height: 2.6rem; }
 .c0-prompt { color: var(--ink-2); margin-right: .3rem; }
 .c0-tok { display: inline-block; margin: 0 .2rem 0 0; padding: 0 .4rem; line-height: 1.5; border: 1px solid var(--coral); border-radius: 6px; background: #FFF1EC; color: var(--ink); animation: sim-in .3s var(--ease); }
@@ -26,13 +26,13 @@
 .md-typeset .c0-runs li::before { content: none; }
 .c0-run { background: #fff; border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; padding: .3rem .6rem; font-size: .78rem; animation: sim-in .3s var(--ease); }
 
-/* 0.2 request builder */
+/* 1.2 request builder */
 .c0-json { font-family: var(--mono); font-size: .68rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); background: var(--bg-soft); border-radius: 8px; padding: .6rem .7rem; }
 .c0-meta { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .7rem; }
 .c0-kv { font-family: var(--mono); font-size: .64rem; padding: .2rem .5rem; border-radius: 999px; background: var(--bg-soft); color: var(--ink-2); }
 .c0-kv b { color: var(--ink); font-weight: 700; }
 
-/* 0.4 handshake */
+/* 1.4 handshake */
 .sim-step.c0-model { border-left-color: var(--coral); }
 .sim-step.c0-code { border-left-color: var(--teal); }
 .md-typeset .sim-steps .c0-empty { background: none; border: 0; color: var(--ink-3); padding-left: 0; animation: none; }
@@ -46,7 +46,7 @@
 .c0-calls { font-family: var(--mono); font-size: .64rem; color: var(--coral); font-weight: 700; margin-top: .2rem; }
 .md-typeset .c0-note { margin: .3rem 0 0; font-size: .74rem; color: var(--teal-deep); }
 
-/* 0.7 flip cards */
+/* 1.7 flip cards */
 .c0-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
 .c0-card { position: relative; font: inherit; text-align: left; cursor: pointer; min-height: 7.5rem; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; perspective: 800px; }
 .c0-face { position: absolute; inset: 0; display: flex; align-items: center; padding: .8rem .9rem; border-radius: 12px; backface-visibility: hidden; transition: transform .45s var(--ease); font-size: .82rem; line-height: 1.4; }
@@ -77,3 +77,15 @@
 .md-typeset ol.sec-list span { color: #6b6d6f; font-size: .85rem; }
 /* Wide diagrams are unreadable at phone width; the widget below covers the same idea. */
 @media screen and (max-width: 44.9375em) { .md-typeset .clip.clip--desktop { display: none; } }
+
+/* Phones: 1.2 shows the reply first and scrolls the JSON sideways; 1.4 keeps its step button in view; the tour drops its arrows. */
+.c0 .sim-call { overflow-wrap: break-word; word-break: normal; }
+.c0 .sim-stage > .sim-col { min-width: 0; }
+@media (max-width: 760px) {
+  .c0 .c0-out { order: -1; }
+  .c0 .sim-steps .sim-call { font-size: .64rem !important; }
+  .c0-json { white-space: pre; overflow-wrap: normal; overflow-x: auto; font-size: .62rem; }
+  .c0 .c0-sticky { position: sticky; top: 4.2rem; z-index: 2; background: inherit; padding: .4rem 0; margin: .5rem 0; }
+  .md-typeset [data-w="ch0-tour"] .tour-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+  .md-typeset [data-w="ch0-tour"] .tour-arrow { display: none; }
+}
