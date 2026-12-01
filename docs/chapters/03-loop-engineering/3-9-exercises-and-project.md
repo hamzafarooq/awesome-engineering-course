@@ -52,4 +52,11 @@ Ticket T-06 asks to **hold a delivery**. Tick off each step as you go (saved in 
 
 <div class="quiz" data-quiz="2-1,2-2,2-3,2-4,2-5,2-6,2-7,2-8,2-9" data-quiz-key="ch3"></div>
 
+<div class="live-card">
+<span class="live-card-k">Learn it live</span>
+<p class="live-card-t">Want to build this with Hamza, live?</p>
+<p class="live-card-s">AI System Design is Hamza's live course on Maven: learn in real time and ask questions as you go.</p>
+<a class="md-button md-button--primary" href="https://maven.com/boring-bot/ai-system-design" target="_blank" rel="noopener">See the live course ↗</a>
+</div>
+
 <p class="module-end">🔒 <b>Module 2 · What it knows and can do</b> opens soon. You've finished Module 1: you built a harness from scratch.</p>

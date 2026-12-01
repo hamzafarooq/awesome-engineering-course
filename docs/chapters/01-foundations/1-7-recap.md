@@ -38,4 +38,11 @@ Flip each card. Say the answer before you look.
 
 <div class="quiz" data-quiz="0-1,0-2,0-3,0-4,0-5,0-6,0-7" data-quiz-key="ch1"></div>
 
+<div class="live-card">
+<span class="live-card-k">Learn it live</span>
+<p class="live-card-t">Want to build this with Hamza, live?</p>
+<p class="live-card-s">AI System Design is Hamza's live course on Maven: learn in real time and ask questions as you go.</p>
+<a class="md-button md-button--primary" href="https://maven.com/boring-bot/ai-system-design" target="_blank" rel="noopener">See the live course ↗</a>
+</div>
+
 [Next: Chapter 2 Harness Engineering →](../02-harness-engineering/index.md){ .next-locked-target .md-button }

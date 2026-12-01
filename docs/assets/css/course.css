@@ -256,3 +256,16 @@ body, input { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 .md-typeset .pb-label { min-width: 0; }
 .lp-hero2-copy { min-width: 0; }
 .lp-progress .pb { margin: 0; }
+
+/* Live course: top bar (announce block) and chapter-end card */
+.md-banner { background: #111414; }
+.md-banner .live-bar { display: block; text-align: center; color: #fff; font-size: .72rem; padding: .1rem 0; }
+.md-banner .live-bar b { color: #FF6A4D; font-weight: 700; }
+.md-banner .live-bar:hover { color: #fff; text-decoration: underline; }
+.md-typeset .live-card { margin: 2rem 0 1.4rem; padding: 1.3rem 1.4rem 1.4rem; border-radius: 16px; background: #111414; color: #fff; }
+.md-typeset .live-card-k { font-family: var(--mono, monospace); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: #FF6A4D; }
+.md-typeset .live-card-t { font-size: 1.15rem; font-weight: 700; margin: .4rem 0 .3rem; color: #fff; }
+.md-typeset .live-card-s { font-size: .8rem; line-height: 1.6; margin: 0 0 1rem; color: rgba(255,255,255,.78); }
+.md-typeset .live-card .md-button { margin: 0; }
+.md-banner .md-banner__button { color: #fff; }
+.md-banner .md-banner__inner { padding-right: 2.2rem; }

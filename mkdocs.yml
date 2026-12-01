@@ -14,6 +14,7 @@ theme:
   palette:
     scheme: default
   features:
+    - announce.dismiss
     - navigation.sections
     - navigation.indexes
     - navigation.footer

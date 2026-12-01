@@ -56,4 +56,11 @@ Customers ask "What did I order last week?" with no order id. Tick off the check
 
 <div class="quiz" data-quiz="1-1,1-2,1-3,1-4,1-5,1-6,1-7,1-8,1-9" data-quiz-key="ch2"></div>
 
+<div class="live-card">
+<span class="live-card-k">Learn it live</span>
+<p class="live-card-t">Want to build this with Hamza, live?</p>
+<p class="live-card-s">AI System Design is Hamza's live course on Maven: learn in real time and ask questions as you go.</p>
+<a class="md-button md-button--primary" href="https://maven.com/boring-bot/ai-system-design" target="_blank" rel="noopener">See the live course ↗</a>
+</div>
+
 [Next chapter: 3. Loop Engineering →](../03-loop-engineering/index.md){ .next-locked-target .md-button }

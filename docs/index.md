@@ -338,5 +338,6 @@ hide:
 <a class="lp-btn lp-btn--primary" href="setup.html">Set up and start →</a>
 <a class="lp-btn lp-btn--ghost" href="https://github.com/hamzafarooq/awesome-engineering-course">View on GitHub</a>
 </div>
+<p class="lp-small">Prefer to learn live? <a href="https://maven.com/boring-bot/ai-system-design" target="_blank" rel="noopener">Join Hamza's AI System Design course on Maven ↗</a></p>
 <p class="lp-small">Preparing for interviews too? <a href="interview-prep.html">Optional interview prep</a>.</p>
 </section>
