@@ -59,7 +59,7 @@ Customers ask "What did I order last week?" with no order id. Tick off the check
 <div class="live-card">
 <span class="live-card-k">Learn it live</span>
 <p class="live-card-t">Want to build this with Hamza, live?</p>
-<p class="live-card-s">AI System Design is Hamza's live course on Maven: learn in real time and ask questions as you go.</p>
+<p class="live-card-s">The Forward Deployed Engineering Bootcamp is Hamza's live course: learn in real time and ask questions as you go.</p>
 <a class="md-button md-button--primary" href="https://maven.com/boring-bot/ai-system-design" target="_blank" rel="noopener">See the live course ↗</a>
 </div>
 
