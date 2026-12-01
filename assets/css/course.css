@@ -284,3 +284,5 @@ body, input { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 .md-typeset .page-suggest-top svg { width: .95rem; height: .95rem; fill: currentColor; }
 .md-typeset .page-suggest-top:hover { color: var(--md-accent-fg-color); border-color: currentColor; }
 @media (max-width: 600px) { .md-typeset .page-suggest-top span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .md-typeset .page-suggest-top { padding: .3rem; margin-left: .6rem; } }
+/* Course pages: keep the header pill invisible until progress.js decides (no "Get started" flash inside the course) */
+html:not(:has(.lp-hero2)) .cta-pill:not([data-start-text]) { visibility: hidden; }
