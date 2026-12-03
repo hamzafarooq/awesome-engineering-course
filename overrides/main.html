@@ -31,7 +31,7 @@
 
 {#- Every page except the landing: a bulb "Suggest a change" link at the top right, and at the end "Suggest a change" opens this page's source in GitHub's editor
     (GitHub forks the repo and opens a pull request for the learner); "Report a problem" opens a new issue
-    with the page filled in. -#}
+    with the page filled in. On chapter pages the same row ends with "Enjoying it? Star the repo" (count filled by landing.js). -#}
 {% block content %}
   {%- if page and not page.is_homepage and page.edit_url %}
   <a class="page-suggest-top" href="{{ page.edit_url }}" target="_blank" rel="noopener" title="Edit this page on GitHub; your change becomes a pull request">{% include ".icons/material/lightbulb-on-outline.svg" %}<span>Suggest a change</span></a>
@@ -44,6 +44,9 @@
     <span>Spot a mistake?</span>
     <a href="{{ page.edit_url }}" target="_blank" rel="noopener">Suggest a change</a>
     <a href="{{ config.repo_url }}/issues/new?title={{ issue_title | urlencode }}&amp;body={{ issue_body | urlencode }}" target="_blank" rel="noopener">Report a problem</a>
+    {%- if page.url.startswith("chapters/") %}
+    <a class="page-star" href="{{ config.repo_url }}" target="_blank" rel="noopener">Enjoying it? <b><span class="page-star-ic" aria-hidden="true">★</span> Star the repo</b><span class="lp-star-n" data-star-count></span></a>
+    {%- endif %}
   </p>
   {%- endif %}
 {% endblock %}

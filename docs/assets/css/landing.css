@@ -535,3 +535,23 @@ html:has(.lp-yt-modal[open]), html:has(.lp-yt-modal[open]) body { overflow: hidd
   .md-typeset ol.wk-tl::before { left: .45rem; }
   .md-typeset ol.wk-tl > li.wk::before { left: calc(-1.8rem + .45rem - 7px + 1px); }
 }
+
+/* ---------------------------------------------------------- "Star on GitHub" asks (hero + final CTA); the count is filled by landing.js */
+.md-typeset .lp-star-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 1.1rem 0 0; }
+.md-typeset .lp-star {
+  display: inline-flex; align-items: center; gap: .45rem; padding: .42rem .5rem .42rem .75rem;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  font-size: .74rem; font-weight: 700; color: var(--ink); transition: border-color .15s var(--ease), transform .15s var(--ease);
+}
+.md-typeset .lp-star:hover { color: var(--ink); border-color: var(--ink); transform: translateY(-1px); }
+.md-typeset .lp-star .lp-star-ic { color: #E3B341; }
+.md-typeset .lp-star-n, .lp-cta .lp-star-n {
+  font-family: var(--mono); font-size: .68rem; font-weight: 600; padding: .12rem .5rem; border-radius: 999px;
+  background: var(--bg-soft); color: var(--ink-2);
+}
+.md-typeset .lp-star-n:empty, .lp-cta .lp-star-n:empty { display: none; }
+.md-typeset .lp-star-why { font-size: .72rem; color: var(--ink-3); }
+.lp-cta .lp-btn--star { display: inline-flex; align-items: center; gap: .5rem; }
+.lp-cta .lp-btn--star .lp-star-ic { color: #E3B341; }
+.lp-cta .lp-btn--star .lp-star-n { background: #2A3030; color: #fff; }
+.md-typeset .lp-cta .lp-star-ask { margin-top: 1rem; color: #C9D0D0; }

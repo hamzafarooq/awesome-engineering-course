@@ -16,6 +16,7 @@ hide:
 <a class="lp-film-link" href="#film" data-film="assets/video/course-film.mp4"><span class="lp-film-thumb"><img src="assets/video/course-film-thumb.jpg" alt="" width="480" height="270"><span class="lp-film-dot" aria-hidden="true"></span></span><span class="lp-film-text">Watch our<br>cinematic release<small>60 s · sound on</small></span></a>
 </div>
 <p class="lp-meta2">4 modules · 10 chapters · 8 projects · Python, no framework</p>
+<p class="lp-star-row"><a class="lp-star" href="https://github.com/hamzafarooq/awesome-engineering-course" target="_blank" rel="noopener"><svg class="lp-star-ic" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub<span class="lp-star-n" data-star-count></span></a><span class="lp-star-why">A star helps other engineers find the course.</span></p>
 </div>
 <figure class="lp-hero2-art">
 <div class="lp-art-stack" data-halftone="assets/img/hero/agent-color.webp" data-auto>
@@ -351,8 +352,9 @@ hide:
 <h2>Your first agent <em>starts here.</em></h2>
 <div class="lp-actions">
 <a class="lp-btn lp-btn--primary" href="setup.html">Set up and start →</a>
-<a class="lp-btn lp-btn--ghost" href="https://github.com/hamzafarooq/awesome-engineering-course">View on GitHub</a>
+<a class="lp-btn lp-btn--ghost lp-btn--star" href="https://github.com/hamzafarooq/awesome-engineering-course" target="_blank" rel="noopener"><svg class="lp-star-ic" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub<span class="lp-star-n" data-star-count></span></a>
 </div>
+<p class="lp-small lp-star-ask">Found it useful? A star on GitHub helps other engineers find it.</p>
 <p class="lp-small">Prefer to learn live? <a href="https://maven.com/boring-bot/ai-system-design" target="_blank" rel="noopener">Join Hamza's Forward Deployed Engineering Bootcamp ↗</a></p>
 <p class="lp-small">Preparing for interviews too? <a href="https://fdebench.ai" target="_blank" rel="noopener">Practise on FDEBench ↗</a></p>
 </section>

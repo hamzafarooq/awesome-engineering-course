@@ -286,3 +286,11 @@ body, input { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 @media (max-width: 600px) { .md-typeset .page-suggest-top span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .md-typeset .page-suggest-top { padding: .3rem; margin-left: .6rem; } }
 /* Course pages: keep the header pill invisible until progress.js decides (no "Get started" flash inside the course) */
 html:not(:has(.lp-hero2)) .cta-pill:not([data-start-text]) { visibility: hidden; }
+/* Chapter pages: "Enjoying it? Star the repo" at the right end of the Suggest-a-change row */
+.md-typeset .page-suggest .page-star { margin-left: auto; display: inline-flex; align-items: center; gap: .35rem; text-decoration: none; }
+.md-typeset .page-suggest .page-star b { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.md-typeset .page-suggest .page-star:hover b { color: var(--md-accent-fg-color); }
+.md-typeset .page-star .lp-star-n { font-family: var(--mono); font-size: .64rem; font-weight: 600; padding: .05rem .45rem; border-radius: 999px; background: var(--bg-soft); color: var(--ink-2); }
+.md-typeset .page-star .lp-star-n:empty { display: none; }
+@media (max-width: 600px) { .md-typeset .page-suggest .page-star { margin-left: 0; flex-basis: 100%; } }
+.md-typeset .page-star .page-star-ic { color: #E3B341; display: inline-block; text-decoration: none; }
