@@ -1,4 +1,4 @@
-# Private planning notes, not for the public repo
+# Local notes
 _planning/
 
 # Secrets and local media
@@ -18,7 +18,7 @@ __pycache__/
 # Lesson videos are published with the site (compressed copies, about 9 MB each)
 !docs/assets/video/*.mp4
 
-# Internal handoff notes (funnel, security flags about other repos): never public
+# Local handoff notes
 HANDOFF.md
 
 # Archives (e.g. video project exports) never belong in the course repo
