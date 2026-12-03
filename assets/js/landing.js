@@ -404,3 +404,23 @@
     if (e.target instanceof Element && e.target.matches('.lp-yt-modal')) e.target.querySelector('.lp-yt-frame').replaceChildren();
   }, true);
 })();
+
+// "Star on GitHub": fill the star count from the GitHub API (cached for the visit; if it fails the count stays hidden).
+(function () {
+  "use strict";
+  const REPO = "hamzafarooq/awesome-engineering-course", KEY = "aec-stars";
+  const show = n => document.querySelectorAll("[data-star-count]").forEach(e => { e.textContent = Number(n).toLocaleString(); });
+  function run() {
+    if (!document.querySelector("[data-star-count]")) return;
+    let cached = null; try { cached = sessionStorage.getItem(KEY); } catch (e) {}
+    if (cached) return show(cached);
+    fetch("https://api.github.com/repos/" + REPO).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d || typeof d.stargazers_count !== "number") return;
+      try { sessionStorage.setItem(KEY, d.stargazers_count); } catch (e) {}
+      show(d.stargazers_count);
+    }).catch(() => {});
+  }
+  if (window.document$ && typeof window.document$.subscribe === "function") window.document$.subscribe(run);
+  else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+})();

@@ -495,3 +495,63 @@ html:has(.lp-yt-modal[open]), html:has(.lp-yt-modal[open]) body { overflow: hidd
 .lp-yt-modal .lp-yt-frame { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; }
 .lp-yt-modal iframe { display: block; width: 100%; height: 100%; border: 0; }
 .lp-yt-modal .lp-yt-close { position: absolute; top: -44px; right: 0; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 24px; line-height: 36px; cursor: pointer; }
+
+/* ---------------------------------------------------------- review feedback (2026-12-01) */
+/* 1. No "//" before section labels */
+.md-typeset .lp-kicker::before { content: none; }
+
+/* 2. "Trusted by leaders at" in bold */
+.md-typeset .lp-strip-label--lead { font-family: var(--sans); font-size: .95rem; font-weight: 700; letter-spacing: .06em; color: var(--ink); }
+
+/* 3. Problem band in deep teal instead of black */
+.md-typeset .lp-band { background: var(--teal-deep); color: #EAF3F2; }
+.md-typeset .lp-band .lp-h2 em { color: #FFC4B5 !important; }
+.md-typeset .lp-band .lp-lead { color: rgba(255, 255, 255, .82); }
+.md-typeset .lp-band .lp-kicker { color: rgba(255, 255, 255, .7); }
+.md-typeset .lp-frags li { color: rgba(255, 255, 255, .88); border-top-color: rgba(255, 255, 255, .2); }
+.md-typeset .lp-frags li:last-child { border-bottom-color: rgba(255, 255, 255, .2); }
+
+/* 4. Reviews in the body sans: easier to read than a display serif at paragraph length */
+.md-typeset .lp-voice blockquote p { font-family: var(--sans) !important; font-weight: 400 !important; letter-spacing: 0 !important;
+  font-size: .9rem; line-height: 1.65; color: var(--ink-2); }
+.md-typeset .lp-voice blockquote p::before, .md-typeset .lp-voice blockquote p::after { content: none; }
+.md-typeset .lp-voice blockquote::before { content: "“"; display: block; height: 1.6rem; font-family: Georgia, serif; font-size: 2.6rem; line-height: 1; color: var(--teal); }
+.md-typeset .lp-voice .who b { font-size: .82rem; }
+
+/* 5. Modules as a vertical timeline */
+.md-typeset ol.wk-tl { list-style: none; position: relative; margin: 1.6rem 0 0 !important; padding: 0 0 0 2.6rem; }
+.md-typeset ol.wk-tl::before { content: ""; position: absolute; left: .7rem; top: 1.9rem; bottom: 2rem; width: 2px;
+  background: linear-gradient(180deg, var(--teal) 0 22%, var(--line) 22% 100%); }
+.md-typeset ol.wk-tl > li.wk { position: relative; margin: 0 0 1.2rem !important; overflow: visible; }
+.md-typeset ol.wk-tl > li.wk:last-child { margin-bottom: 0 !important; }
+.md-typeset ol.wk-tl > li.wk::before { content: ""; position: absolute; left: calc(-2.6rem + .7rem - 7px + 1px); top: 1.55rem;
+  width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--line-strong, #CFCBC2); box-sizing: border-box; }
+.md-typeset ol.wk-tl > li.wk--open::before { background: var(--teal); border-color: var(--teal); box-shadow: 0 0 0 5px rgba(29, 117, 129, .18); }
+.md-typeset ol.wk-tl > li.wk--open { border-color: rgba(29, 117, 129, .45); }
+.md-typeset ol.wk-tl .wk-out:last-child { border-radius: 0 0 var(--radius) var(--radius); margin-bottom: 0; }
+.md-typeset ol.wk-tl .wk-out + .lp-go { padding-bottom: 1.4rem; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset ol.wk-tl { padding-left: 1.8rem; }
+  .md-typeset ol.wk-tl::before { left: .45rem; }
+  .md-typeset ol.wk-tl > li.wk::before { left: calc(-1.8rem + .45rem - 7px + 1px); }
+}
+
+/* ---------------------------------------------------------- "Star on GitHub" asks (hero + final CTA); the count is filled by landing.js */
+.md-typeset .lp-star-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 1.1rem 0 0; }
+.md-typeset .lp-star {
+  display: inline-flex; align-items: center; gap: .45rem; padding: .42rem .5rem .42rem .75rem;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  font-size: .74rem; font-weight: 700; color: var(--ink); transition: border-color .15s var(--ease), transform .15s var(--ease);
+}
+.md-typeset .lp-star:hover { color: var(--ink); border-color: var(--ink); transform: translateY(-1px); }
+.md-typeset .lp-star .lp-star-ic { color: #E3B341; }
+.md-typeset .lp-star-n, .lp-cta .lp-star-n {
+  font-family: var(--mono); font-size: .68rem; font-weight: 600; padding: .12rem .5rem; border-radius: 999px;
+  background: var(--bg-soft); color: var(--ink-2);
+}
+.md-typeset .lp-star-n:empty, .lp-cta .lp-star-n:empty { display: none; }
+.md-typeset .lp-star-why { font-size: .72rem; color: var(--ink-3); }
+.lp-cta .lp-btn--star { display: inline-flex; align-items: center; gap: .5rem; }
+.lp-cta .lp-btn--star .lp-star-ic { color: #E3B341; }
+.lp-cta .lp-btn--star .lp-star-n { background: #2A3030; color: #fff; }
+.md-typeset .lp-cta .lp-star-ask { margin-top: 1rem; color: #C9D0D0; }
