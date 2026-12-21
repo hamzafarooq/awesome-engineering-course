@@ -1,6 +1,6 @@
 # Awesome Agent Engineering Course
 
-A free, hands-on course on building AI agents you can actually trust. You start with one model call and one tool, and build up, one idea at a time, to a team of agents running a complete customer support system. You write every line yourself, in plain Python with no framework, with a test for every step, evals that measure your work and a trace of every run.
+**Build the skills of a Forward Deployed Engineer.** A free, interactive course on building production-ready AI systems. Learn agent engineering from first principles, from your first model call to deploying reliable multi-agent systems: one support agent, grown one idea at a time into a team running a complete customer support system. You write every line yourself, in plain Python with no framework, with a test for every step, evals that measure your work and a trace of every run.
 
 <a href="https://hamzafarooq.github.io/awesome-engineering-course/?film"><img src="docs/assets/video/course-film-email.jpg" width="720" alt="Watch the 60-second course film"></a>
 
