@@ -1,6 +1,7 @@
 ---
 title: Awesome Agent Engineering Course
-description: "A free, hands-on course on engineering AI agents: build a support agent in Python, then grow it into a multi-agent system that is evaluated, traced and safe to ship."
+seo_title: Free Forward Deployed Engineering Course – Awesome Agent Engineering   # browser tab, search results, link previews (overrides/main.html); title stays the header name
+description: "Learn the technical foundations of Forward Deployed Engineering with a free, hands-on AI agent engineering course by Hamza Farooq."
 hide:
   - navigation
   - toc
@@ -8,9 +9,9 @@ hide:
 
 <section class="lp-hero2">
 <div class="lp-hero2-copy">
-<span class="lp-eyebrow2">Awesome Agent Engineering Course · free</span>
-<h1 class="lp-title2">Build AI agents you can actually trust.</h1>
-<p class="lp-sub2">A hands-on course. Start with one model and one tool. Finish with a team of agents that is tested, traced and safe with real money.</p>
+<span class="lp-eyebrow2">Awesome Agent Engineering Course</span>
+<h1 class="lp-title2">Build the skills of a Forward Deployed Engineer.</h1>
+<p class="lp-sub2">A free, interactive course on building production-ready AI systems. Learn agent engineering from first principles, from your first model call to deploying reliable multi-agent systems.</p>
 <div class="lp-actions2">
 <a class="lp-btn2" href="chapters/01-foundations/index.html">Start the course</a>
 <a class="lp-film-link" href="#film" data-film="assets/video/course-film.mp4"><span class="lp-film-thumb"><img src="assets/video/course-film-thumb.jpg" alt="" width="480" height="270"><span class="lp-film-dot" aria-hidden="true"></span></span><span class="lp-film-text">Watch our<br>cinematic release<small>60 s · sound on</small></span></a>
@@ -226,6 +227,30 @@ hide:
 <p class="wk-out"><b>You leave with</b> the whole support team, evaluated in CI, with a trace of every step.</p>
 </li>
 </ol>
+</section>
+
+<section class="lp-section lp-fde" id="fde-roadmap">
+<span class="lp-kicker">The role</span>
+<h2 class="lp-h2">The Forward Deployed Engineer <em>learning roadmap</em></h2>
+<p class="lp-lead">A forward deployed engineer works with a customer to turn a real problem into AI that runs in production. The job is part product manager, part software engineer and part AI engineer. Here is where the course teaches each part.</p>
+<div class="wk lp-fde-map">
+<ul class="wk-list">
+<li><span class="lp-fde-skill"><b>Scope the problem</b><small>Product</small></span><span>Decide what to build, and whether it should be an agent at all.<span class="lp-fde-ch"><a href="chapters/01-foundations/1-6-should-this-be-an-agent.html"><b>1</b>Foundations</a></span></span></li>
+<li><span class="lp-fde-skill"><b>Build the harness</b><small>AI · Software</small></span><span>Write the context, tools and loop yourself, so no framework hides how it works.<span class="lp-fde-ch"><a href="chapters/02-harness-engineering/index.html"><b>2</b>Harness Engineering</a><a href="chapters/03-loop-engineering/index.html"><b>3</b>Loop Engineering</a></span></span></li>
+<li><span class="lp-fde-skill"><b>Connect it to the customer's systems</b><small>AI · Software</small></span><span>Find the right document, call their tools over MCP and remember customers within limits.<span class="lp-fde-ch"><span class="wk-lk"><b>4</b>Context Engineering</span><span class="wk-lk"><b>5</b>Tool Design</span><span class="wk-lk"><b>6</b>Memory Architecture</span></span></span></li>
+<li><span class="lp-fde-skill"><b>Make real actions safe</b><small>Software · Product</small></span><span>Put refunds and other actions behind receipts, limits, guardrails and human sign-off.<span class="lp-fde-ch"><a href="chapters/03-loop-engineering/index.html"><b>3</b>Loop Engineering</a><span class="wk-lk"><b>8</b>Guardrails &amp; Human Approval</span></span></span></li>
+<li><span class="lp-fde-skill"><b>Grow one agent into a team</b><small>AI</small></span><span>Split the work across agents when one isn't enough, and keep it simple when it is.<span class="lp-fde-ch"><span class="wk-lk"><b>7</b>Orchestration Patterns</span></span></span></li>
+<li><span class="lp-fde-skill"><b>Prove it works in production</b><small>AI · Software</small></span><span>Evals in CI, a trace of every step and the cost of every answer, then ship the whole system.<span class="lp-fde-ch"><span class="wk-lk"><b>9</b>Evals for Agents</span><span class="wk-lk"><b>10</b>Observability &amp; Tracing</span><span class="wk-lk"><b>★</b>Capstone</span></span></span></li>
+</ul>
+</div>
+<div class="lp-fde-next">
+<span class="lp-strip-label lp-team-logos-label">Keep going on the FDE path</span>
+<div class="lp-books">
+<a class="lp-book" href="https://fdebench.ai" target="_blank" rel="noopener"><span class="lp-book-pub">Practise · FDEBench</span><b>Interview practice for forward deployed engineers</b><span class="lp-book-go">Practise on FDEBench ↗</span></a>
+<a class="lp-book" href="https://maven.com/boring-bot/ai-system-design" target="_blank" rel="noopener"><span class="lp-book-pub">Learn live · Maven</span><b>Forward Deployed Engineering Bootcamp with Hamza</b><span class="lp-book-go">See the bootcamp on Maven ↗</span></a>
+<a class="lp-book" href="#series"><span class="lp-book-pub">Watch · YouTube</span><b>FDE Build Series: talks with people who ship AI</b><span class="lp-book-go">See the episodes ↓</span></a>
+</div>
+</div>
 </section>
 
 <section class="lp-section">

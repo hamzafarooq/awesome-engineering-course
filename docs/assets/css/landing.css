@@ -555,3 +555,16 @@ html:has(.lp-yt-modal[open]), html:has(.lp-yt-modal[open]) body { overflow: hidd
 .lp-cta .lp-btn--star .lp-star-ic { color: #E3B341; }
 .lp-cta .lp-btn--star .lp-star-n { background: #2A3030; color: #fff; }
 .md-typeset .lp-cta .lp-star-ask { margin-top: 1rem; color: #C9D0D0; }
+
+/* ---------------------------------------------------------- FDE learning roadmap: the curriculum mapped to the role (reuses .wk, .wk-list, .wk-lk, .lp-books) */
+.md-typeset .lp-fde-map { padding-top: .5rem; }
+.md-typeset .lp-fde-map ul.wk-list { margin-bottom: .5rem !important; }
+.md-typeset .lp-fde-map .wk-list li { padding: .85rem 0; }
+.md-typeset .lp-fde-map .wk-list li:first-child { border-top: 0; }
+.md-typeset .wk-list .lp-fde-skill b { display: block; font-size: .92rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.md-typeset .wk-list .lp-fde-skill small { font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.md-typeset .wk-list .lp-fde-ch { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-top: .4rem; }
+.md-typeset .wk-list .lp-fde-ch > a, .md-typeset .wk-list .lp-fde-ch > .wk-lk { font-size: .8rem; font-weight: 600; color: var(--ink); }
+.md-typeset .wk-list .lp-fde-ch > .wk-lk { opacity: .55; }
+.md-typeset .wk-list .lp-fde-ch b { width: auto; margin-right: .35rem; }
+.md-typeset .lp-fde-next { margin-top: 1.6rem; }
