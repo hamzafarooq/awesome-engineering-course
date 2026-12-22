@@ -37,6 +37,8 @@ extra_css:
   - assets/css/ch01.css
 extra_javascript:
   - assets/js/course-widgets.js
+  - assets/js/pixel-clips.js
+  - assets/js/pixel-scenes.js
   - assets/js/ch00-widgets.js
   - assets/js/ch01-widgets.js
   - assets/js/ch02-widgets.js

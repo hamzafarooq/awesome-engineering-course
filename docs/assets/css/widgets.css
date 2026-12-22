@@ -246,3 +246,16 @@ a.is-locked::after { content: "  🔒"; }
   .md-typeset .clip { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .md-typeset .clip svg { min-width: 600px; }
 }
+
+/* ------------------------------------------------------------ pixel clips */
+/* Low-resolution looping animations (assets/js/pixel-clips.js): a small canvas scaled up with hard edges. */
+.pix {
+  margin: 1.2rem 0 1.6rem;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  display: flex;
+  justify-content: center;
+}
+.pix canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }

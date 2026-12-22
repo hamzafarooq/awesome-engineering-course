@@ -10,17 +10,7 @@ title: "3.9 Exercises and project"
 <span class="outcome-meta">short clip · 45 min project · chapter quiz (9 questions)</span>
 </div>
 
-<div class="clip" data-period="7" role="img" aria-label="A checklist ticks off: hold tool, budget rule, claim pattern, key decision, tests, eval cases, then PROJECT.md is pushed to GitHub.">
-<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
-  <text x="24" y="28" class="mono">project · make a second action safe</text>
-  <text x="40" y="66" class="mono-dark" data-at="0.3">✓ hold_delivery + receipt</text>
-  <text x="40" y="94" class="mono-dark" data-at="0.8">✓ one hold per order</text>
-  <text x="40" y="122" class="mono-dark" data-at="1.3">✓ hold claims checked</text>
-  <text x="40" y="150" class="mono-dark" data-at="1.8">✓ key: yes or no, and why</text>
-  <text x="40" y="178" class="mono-dark" data-at="2.3">✓ tests + 3 eval cases</text>
-  <g class="pop" data-at="3.2"><rect x="420" y="60" width="260" height="110" rx="12" fill="#111414"/><text x="440" y="92" class="mono" style="fill:#8A9494">$ git push</text><text x="440" y="120" class="mono" style="fill:#6FD3C3">PROJECT.md</text><text x="440" y="144" class="mono" style="fill:#E8ECEA">mismatch: before → after</text></g>
-</svg>
-</div>
+<div class="pix" data-scene="project-3-9" role="img" aria-label="A checklist ticks off: hold tool, budget rule, claim pattern, key decision, tests, eval cases, then PROJECT.md is pushed to GitHub."></div>
 
 Ticket T-06 asks to **hold a delivery**. Tick off each step as you go (saved in your browser):
 
